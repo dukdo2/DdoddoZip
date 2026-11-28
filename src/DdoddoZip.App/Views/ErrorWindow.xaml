@@ -8,7 +8,7 @@
                 <ColumnDefinition Width="Auto" />
                 <ColumnDefinition />
             </Grid.ColumnDefinitions>
-            <Border Width="28" Height="28" CornerRadius="14" Background="{StaticResource Danger}" VerticalAlignment="Top" Margin="0,0,12,0">
+            <Border Width="28" Height="28" CornerRadius="14" Background="{DynamicResource Danger}" VerticalAlignment="Top" Margin="0,0,12,0">
                 <TextBlock Text="!" Foreground="White" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" />
             </Border>
             <StackPanel Grid.Column="1">

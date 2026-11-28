@@ -190,6 +190,8 @@ public partial class MainWindow : Window
     private void About_Click(object sender, RoutedEventArgs e) =>
         AboutWindow.Show(this, _newer, focusSupport: false, StartUpdateAsync);
 
+    private void Settings_Click(object sender, RoutedEventArgs e) => SettingsWindow.Show(this);
+
     private void Support_Click(object sender, RoutedEventArgs e) =>
         AboutWindow.Show(this, _newer, focusSupport: true, StartUpdateAsync);
 

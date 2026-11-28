@@ -13,13 +13,13 @@
         </StackPanel>
 
         <!-- update -->
-        <Border BorderBrush="{StaticResource Line}" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,0,12">
+        <Border BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,0,12">
             <StackPanel>
                 <TextBlock Text="업데이트" Style="{StaticResource SubText}" FontWeight="SemiBold" Margin="0,0,0,8" />
                 <DockPanel>
                     <Button x:Name="UpdateButton" DockPanel.Dock="Right" Style="{StaticResource SmallButton}" Content="업데이트 확인" Click="UpdateButton_Click" />
                     <WrapPanel VerticalAlignment="Center" Margin="0,0,8,0">
-                        <TextBlock x:Name="UpdateStatus" TextWrapping="Wrap" Foreground="{StaticResource Sub}" VerticalAlignment="Center" />
+                        <TextBlock x:Name="UpdateStatus" TextWrapping="Wrap" Foreground="{DynamicResource Sub}" VerticalAlignment="Center" />
                         <Button x:Name="NotesLink" Style="{StaticResource TextLink}" Content="바뀐 점" Margin="8,0,0,0" VerticalAlignment="Center"
                                 Visibility="Collapsed" Click="NotesLink_Click" />
                     </WrapPanel>
@@ -29,7 +29,7 @@
         </Border>
 
         <!-- donation -->
-        <Border x:Name="SupportBox" BorderBrush="{StaticResource Line}" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,0,12">
+        <Border x:Name="SupportBox" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,0,12">
             <StackPanel>
                 <TextBlock Text="후원" Style="{StaticResource SubText}" FontWeight="SemiBold" Margin="0,0,0,8" />
                 <TextBlock Text="도움이 되셨다면 후원으로 응원해 주세요." TextWrapping="Wrap" />

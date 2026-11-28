@@ -4,29 +4,30 @@ using Microsoft.Win32;
 namespace DdoddoZip.App.Services;
 
 /// <summary>F17 theme. Swaps the color palette dictionary (Palette.Light/Dark.xaml) at runtime so
-/// every DynamicResource color in Theme.xaml updates live. "System" follows the Windows apps theme.</summary>
-public enum ThemeMode { System, Light, Dark }
+/// every DynamicResource color in Theme.xaml updates live. "System" follows the Windows apps theme.
+/// Named AppTheme to avoid the .NET 10 WPF System.Windows.ThemeMode type.</summary>
+public enum AppTheme { System, Light, Dark }
 
 public static class ThemeManager
 {
-    public static ThemeMode FromSetting(string? s) => s switch
+    public static AppTheme FromSetting(string? s) => s switch
     {
-        "light" => ThemeMode.Light,
-        "dark" => ThemeMode.Dark,
-        _ => ThemeMode.System,
+        "light" => AppTheme.Light,
+        "dark" => AppTheme.Dark,
+        _ => AppTheme.System,
     };
 
-    public static string ToSetting(ThemeMode m) => m switch
+    public static string ToSetting(AppTheme m) => m switch
     {
-        ThemeMode.Light => "light",
-        ThemeMode.Dark => "dark",
+        AppTheme.Light => "light",
+        AppTheme.Dark => "dark",
         _ => "system",
     };
 
     /// <summary>Loads the matching palette and replaces the palette dictionary (index 0 per App.xaml).</summary>
-    public static void Apply(ThemeMode mode)
+    public static void Apply(AppTheme mode)
     {
-        bool dark = mode == ThemeMode.Dark || (mode == ThemeMode.System && SystemUsesDark());
+        bool dark = mode == AppTheme.Dark || (mode == AppTheme.System && SystemUsesDark());
         var uri = new Uri(dark
             ? "pack://application:,,,/Palette.Dark.xaml"
             : "pack://application:,,,/Palette.Light.xaml");

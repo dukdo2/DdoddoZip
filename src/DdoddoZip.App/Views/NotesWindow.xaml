@@ -3,7 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Style="{StaticResource DialogWindow}" WindowStartupLocation="CenterOwner" Width="480">
     <StackPanel Margin="20,16">
-        <Border BorderBrush="{StaticResource Line}" BorderThickness="1" CornerRadius="6" Background="{StaticResource Pane}">
+        <Border BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="6" Background="{DynamicResource Pane}">
             <ScrollViewer MaxHeight="300" VerticalScrollBarVisibility="Auto" Padding="12,10">
                 <StackPanel x:Name="Notes" />
             </ScrollViewer>

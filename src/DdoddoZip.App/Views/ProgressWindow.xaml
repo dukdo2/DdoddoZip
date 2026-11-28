@@ -10,7 +10,7 @@
     <StackPanel Margin="20,16,20,16">
         <TextBlock x:Name="CurrentItem" Text="준비 중…" TextTrimming="CharacterEllipsis" />
         <ProgressBar x:Name="Bar" Height="6" Margin="0,10,0,8" Maximum="1000"
-                     Foreground="{StaticResource Accent}" Background="#E3E7EB" BorderThickness="0" />
+                     Foreground="{DynamicResource Accent}" Background="#E3E7EB" BorderThickness="0" />
         <Grid>
             <TextBlock x:Name="SizeText" Style="{StaticResource SubText}" HorizontalAlignment="Left" />
             <TextBlock x:Name="SpeedText" Style="{StaticResource SubText}" HorizontalAlignment="Right" />
