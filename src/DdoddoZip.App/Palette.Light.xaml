@@ -1,0 +1,18 @@
+<!-- Light theme palette (F17). Same keys as Palette.Dark.xaml; ThemeManager swaps the whole file. -->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <SolidColorBrush x:Key="Accent" Color="#12A38A" />
+    <SolidColorBrush x:Key="AccentDark" Color="#0E8571" />
+    <SolidColorBrush x:Key="AccentLight" Color="#E3F5F1" />
+    <SolidColorBrush x:Key="WindowBg" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="Surface" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="OnAccent" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="Pane" Color="#F7F8FA" />
+    <SolidColorBrush x:Key="Hover" Color="#EEF1F4" />
+    <SolidColorBrush x:Key="Line" Color="#E1E4E8" />
+    <SolidColorBrush x:Key="Text" Color="#1C1F23" />
+    <SolidColorBrush x:Key="Sub" Color="#626A73" />
+    <SolidColorBrush x:Key="Danger" Color="#C4314B" />
+    <SolidColorBrush x:Key="DropBg" Color="#FAFDFC" />
+    <SolidColorBrush x:Key="DropLine" Color="#BFD9D3" />
+</ResourceDictionary>

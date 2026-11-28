@@ -20,6 +20,10 @@ public sealed class AppSettings
     public string LastLevel { get; set; } = "Normal";
     public bool OpenFolderAfterExtract { get; set; }
 
+    // F17 theme / F21 language (1.2). "system"/"light"/"dark"; "auto"/"ko"/"en"/"zh-Hans"/"es"/"ja".
+    public string Theme { get; set; } = "system";
+    public string Language { get; set; } = "auto";
+
     // F20 auto update
     public bool AutoCheckUpdates { get; set; } = true;
     public DateTime? LastUpdateCheckUtc { get; set; }

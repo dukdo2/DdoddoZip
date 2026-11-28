@@ -26,6 +26,8 @@ public partial class App : Application
             catch { MessageBox.Show(a.Exception.ToString(), "또또집 오류", MessageBoxButton.OK, MessageBoxImage.Error); }
         };
 
+        ThemeManager.ApplyFromSettings();   // F17: apply saved light/dark theme before any window shows
+
         var args = e.Args;
         try
         {
