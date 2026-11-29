@@ -20,17 +20,17 @@ public partial class NotesWindow : Window
     /// <summary>Before updating. True when the person chose to update now.</summary>
     public static bool AskToUpdate(Window? owner, IReadOnlyList<ReleaseInfo> releases)
     {
-        var w = Create(owner, $"또또집 {releases[0].Display} 바뀐 점", releases);
+        var w = Create(owner, LocalizationManager.S("Notes_TitleBefore", releases[0].Display), releases);
         return w.ShowDialog() == true;
     }
 
     /// <summary>After updating: the changes of the versions just installed.</summary>
     public static void ShowInstalled(Window? owner, IReadOnlyList<ReleaseInfo> releases)
     {
-        var w = Create(owner, $"{releases[0].Display}에서 바뀐 점", releases);
+        var w = Create(owner, LocalizationManager.S("Notes_TitleAfter", releases[0].Display), releases);
         w.InstallNote.Visibility = Visibility.Collapsed;
         w.LaterButton.Visibility = Visibility.Collapsed;
-        w.OkButton.Content = "확인";
+        w.OkButton.Content = LocalizationManager.S("Common_Ok");
         w.OkButton.IsCancel = true;
         w.ShowDialog();
     }
@@ -49,7 +49,7 @@ public partial class NotesWindow : Window
                 var head = new TextBlock { Margin = new Thickness(0, w.Notes.Children.Count == 0 ? 0 : 10, 0, 2) };
                 head.Inlines.Add(new Run(r.Display) { FontWeight = FontWeights.SemiBold });
                 if (r.Published is { } p)
-                    head.Inlines.Add(new Run($"  {p.ToLocalTime():yyyy년 M월 d일}") { Foreground = (System.Windows.Media.Brush)Application.Current.Resources["Sub"], FontSize = 12 });
+                    head.Inlines.Add(new Run("  " + p.ToLocalTime().ToString(LocalizationManager.S("Notes_DateFormat"), LocalizationManager.Instance.Current)) { Foreground = (System.Windows.Media.Brush)Application.Current.Resources["Sub"], FontSize = 12 });
                 w.Notes.Children.Add(head);
             }
             AddMarkdown(w.Notes, UpdateService.ChangesSection(r.Notes));

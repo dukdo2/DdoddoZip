@@ -28,9 +28,9 @@ public partial class OverwriteWindow : Window
 
         // Highlight whichever copy is newer.
         if (r.NewModified is { } newTime && newTime > r.ExistingModified)
-            Highlight(w.NewCard, w.NewLabel, "압축 파일 안의 파일 (더 최신)");
+            Highlight(w.NewCard, w.NewLabel, LocalizationManager.S("Ovw_InArchiveNewer"));
         else if (r.NewModified is { } t && t < r.ExistingModified)
-            Highlight(w.OldCard, w.OldLabel, "지금 있는 파일 (더 최신)");
+            Highlight(w.OldCard, w.OldLabel, LocalizationManager.S("Ovw_ExistingNewer"));
 
         w.ShowDialog();
         return new OverwriteDecision(w._choice, w.ApplyAll.IsChecked == true);

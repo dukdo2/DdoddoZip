@@ -36,7 +36,7 @@ public static class PathGuard
                 continue;
             if (raw == "..")
             {
-                reason = "압축 파일 밖의 폴더로 나가는 경로(..)라서 차단했습니다";
+                reason = CoreStrings.S("Core_BlockEscape");
                 return null;
             }
             parts.Add(SanitizeSegment(raw));
@@ -44,7 +44,7 @@ public static class PathGuard
 
         if (parts.Count == 0)
         {
-            reason = "이름이 비어 있습니다";
+            reason = CoreStrings.S("Core_BlockEmptyName");
             return null;
         }
         return string.Join('\\', parts);
@@ -61,7 +61,7 @@ public static class PathGuard
         var full = Path.GetFullPath(Path.Combine(rootFull, rel));
         if (!full.StartsWith(rootFull, StringComparison.OrdinalIgnoreCase))
         {
-            reason = "풀 위치 밖을 가리키는 경로라서 차단했습니다";
+            reason = CoreStrings.S("Core_BlockOutside");
             return null;
         }
         return full;

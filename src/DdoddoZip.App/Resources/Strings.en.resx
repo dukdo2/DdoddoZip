@@ -1,0 +1,633 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Settings_Title" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="Settings_Language" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="Settings_LangAuto" xml:space="preserve">
+    <value>Automatic (system language)</value>
+  </data>
+  <data name="Settings_Theme" xml:space="preserve">
+    <value>Theme</value>
+  </data>
+  <data name="Settings_ThemeSystem" xml:space="preserve">
+    <value>System</value>
+  </data>
+  <data name="Settings_ThemeLight" xml:space="preserve">
+    <value>Light</value>
+  </data>
+  <data name="Settings_ThemeDark" xml:space="preserve">
+    <value>Dark</value>
+  </data>
+  <data name="Settings_Close" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="Settings_ApplyNote" xml:space="preserve">
+    <value>Changes apply immediately.</value>
+  </data>
+  <data name="Common_Close" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="Main_DropHint" xml:space="preserve">
+    <value>Drag files to compress, or an archive to open, here</value>
+  </data>
+  <data name="Main_OpenArchive" xml:space="preserve">
+    <value>Open archive</value>
+  </data>
+  <data name="Main_NewArchive" xml:space="preserve">
+    <value>New archive</value>
+  </data>
+  <data name="Main_RecentTitle" xml:space="preserve">
+    <value>Recently opened archives</value>
+  </data>
+  <data name="Main_Support" xml:space="preserve">
+    <value>Donate</value>
+  </data>
+  <data name="Main_SupportTip" xml:space="preserve">
+    <value>Support DdoddoZip</value>
+  </data>
+  <data name="Main_Settings" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="Main_SettingsTip" xml:space="preserve">
+    <value>Language, theme</value>
+  </data>
+  <data name="Main_About" xml:space="preserve">
+    <value>About</value>
+  </data>
+  <data name="Main_AboutTip" xml:space="preserve">
+    <value>Version, updates, license</value>
+  </data>
+  <data name="Main_OpenTip" xml:space="preserve">
+    <value>Open archive (Ctrl+O)</value>
+  </data>
+  <data name="Main_Open" xml:space="preserve">
+    <value>Open</value>
+  </data>
+  <data name="Main_ExtractTip" xml:space="preserve">
+    <value>Extract to a folder you choose</value>
+  </data>
+  <data name="Main_Extract" xml:space="preserve">
+    <value>Extract</value>
+  </data>
+  <data name="Main_ExtractHereTip" xml:space="preserve">
+    <value>Extract into the archive's folder</value>
+  </data>
+  <data name="Main_ExtractHere" xml:space="preserve">
+    <value>Extract here</value>
+  </data>
+  <data name="Main_TestTip" xml:space="preserve">
+    <value>Check for damage without extracting</value>
+  </data>
+  <data name="Main_Test" xml:space="preserve">
+    <value>Test</value>
+  </data>
+  <data name="Main_NewTip" xml:space="preserve">
+    <value>Create a new archive</value>
+  </data>
+  <data name="Main_Compress" xml:space="preserve">
+    <value>Compress</value>
+  </data>
+  <data name="Main_EncodingTip" xml:space="preserve">
+    <value>Try this when ZIP file names look garbled</value>
+  </data>
+  <data name="Main_Encoding" xml:space="preserve">
+    <value>Filename encoding ▾</value>
+  </data>
+  <data name="Main_EncAuto" xml:space="preserve">
+    <value>Automatic</value>
+  </data>
+  <data name="Main_EncKo" xml:space="preserve">
+    <value>Korean (CP949)</value>
+  </data>
+  <data name="Main_EncUtf8" xml:space="preserve">
+    <value>Unicode (UTF-8)</value>
+  </data>
+  <data name="Main_EncJa" xml:space="preserve">
+    <value>Japanese (Shift-JIS)</value>
+  </data>
+  <data name="Main_EncZhCn" xml:space="preserve">
+    <value>Chinese Simplified (GBK)</value>
+  </data>
+  <data name="Main_EncZhTw" xml:space="preserve">
+    <value>Chinese Traditional (Big5)</value>
+  </data>
+  <data name="Main_EncWest" xml:space="preserve">
+    <value>Western European (CP437)</value>
+  </data>
+  <data name="Main_BackTip" xml:space="preserve">
+    <value>Back (Backspace)</value>
+  </data>
+  <data name="Main_UpTip" xml:space="preserve">
+    <value>Up</value>
+  </data>
+  <data name="Main_ColName" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="Main_ColSize" xml:space="preserve">
+    <value>Size</value>
+  </data>
+  <data name="Main_ColPacked" xml:space="preserve">
+    <value>Packed size</value>
+  </data>
+  <data name="Main_ColType" xml:space="preserve">
+    <value>Type</value>
+  </data>
+  <data name="Main_ColModified" xml:space="preserve">
+    <value>Date modified</value>
+  </data>
+  <data name="Main_UpdatedTo" xml:space="preserve">
+    <value>Updated to version {0}.</value>
+  </data>
+  <data name="Main_BtnWhatsNew" xml:space="preserve">
+    <value>See what's new</value>
+  </data>
+  <data name="Main_WhatsNewTitle" xml:space="preserve">
+    <value>What's new</value>
+  </data>
+  <data name="Main_WhatsNewLoadFail" xml:space="preserve">
+    <value>Couldn't load what's new. Check your internet connection.</value>
+  </data>
+  <data name="Main_Opening" xml:space="preserve">
+    <value>Opening {0}</value>
+  </data>
+  <data name="Main_CantOpen" xml:space="preserve">
+    <value>Can't open</value>
+  </data>
+  <data name="Main_CantReadFile" xml:space="preserve">
+    <value>Couldn't read the file.</value>
+  </data>
+  <data name="Main_TitleWithFile" xml:space="preserve">
+    <value>{0} - DdoddoZip</value>
+  </data>
+  <data name="Main_FileCount" xml:space="preserve">
+    <value>{0} files</value>
+  </data>
+  <data name="Main_EncodingManual" xml:space="preserve">
+    <value>Encoding: CP{0} (manual)</value>
+  </data>
+  <data name="Main_EncodingAuto" xml:space="preserve">
+    <value>Encoding: automatic ({0})</value>
+  </data>
+  <data name="Main_HasPassword" xml:space="preserve">
+    <value>🔒 Password-protected</value>
+  </data>
+  <data name="Main_NoPassword" xml:space="preserve">
+    <value>No password</value>
+  </data>
+  <data name="Main_FileFolder" xml:space="preserve">
+    <value>File folder</value>
+  </data>
+  <data name="Main_SelectionCount" xml:space="preserve">
+    <value>{0} selected ({1})</value>
+  </data>
+  <data name="Main_Testing" xml:space="preserve">
+    <value>Testing {0}</value>
+  </data>
+  <data name="Main_TestIncomplete" xml:space="preserve">
+    <value>Couldn't finish testing</value>
+  </data>
+  <data name="Main_TestResult" xml:space="preserve">
+    <value>Test result</value>
+  </data>
+  <data name="Main_TestOk" xml:space="preserve">
+    <value>No problems found.
+All {0} files checked.</value>
+  </data>
+  <data name="Main_Extracting" xml:space="preserve">
+    <value>Extracting {0}</value>
+  </data>
+  <data name="Main_ExtractIncomplete" xml:space="preserve">
+    <value>Couldn't finish extracting</value>
+  </data>
+  <data name="Main_CantOpenFile" xml:space="preserve">
+    <value>Can't open the file</value>
+  </data>
+  <data name="Main_NoProgramForFile" xml:space="preserve">
+    <value>There's no program to open this file.</value>
+  </data>
+  <data name="Main_CantExtractOut" xml:space="preserve">
+    <value>Couldn't extract</value>
+  </data>
+  <data name="Main_PreparingDragOut" xml:space="preserve">
+    <value>Preparing files to drag out</value>
+  </data>
+  <data name="Main_SelectFilesTitle" xml:space="preserve">
+    <value>Select files to compress (drag folders onto the window)</value>
+  </data>
+  <data name="Main_AllFilesFilter" xml:space="preserve">
+    <value>All files|*.*</value>
+  </data>
+  <data name="Main_Compressing" xml:space="preserve">
+    <value>Compressing {0}</value>
+  </data>
+  <data name="Main_CompressFailed" xml:space="preserve">
+    <value>Couldn't compress</value>
+  </data>
+  <data name="Common_Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Comp_Title" xml:space="preserve">
+    <value>Compress</value>
+  </data>
+  <data name="Comp_NameLabel" xml:space="preserve">
+    <value>Archive name</value>
+  </data>
+  <data name="Comp_FolderLabel" xml:space="preserve">
+    <value>Save location</value>
+  </data>
+  <data name="Comp_Browse" xml:space="preserve">
+    <value>Browse…</value>
+  </data>
+  <data name="Comp_FormatLabel" xml:space="preserve">
+    <value>Format</value>
+  </data>
+  <data name="Comp_LevelLabel" xml:space="preserve">
+    <value>Compression level</value>
+  </data>
+  <data name="Comp_LevelStore" xml:space="preserve">
+    <value>Store</value>
+  </data>
+  <data name="Comp_LevelFast" xml:space="preserve">
+    <value>Fast</value>
+  </data>
+  <data name="Comp_LevelNormal" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="Comp_LevelMax" xml:space="preserve">
+    <value>Maximum</value>
+  </data>
+  <data name="Comp_UsePassword" xml:space="preserve">
+    <value>Set a password</value>
+  </data>
+  <data name="Comp_UsePasswordDisabled" xml:space="preserve">
+    <value>Set a password (ZIP, 7Z only)</value>
+  </data>
+  <data name="Comp_Password" xml:space="preserve">
+    <value>Password</value>
+  </data>
+  <data name="Comp_PasswordConfirm" xml:space="preserve">
+    <value>Confirm password</value>
+  </data>
+  <data name="Comp_EncryptNames" xml:space="preserve">
+    <value>Hide file names too (7Z only)</value>
+  </data>
+  <data name="Comp_Counting" xml:space="preserve">
+    <value>Counting files…</value>
+  </data>
+  <data name="Comp_OkCompress" xml:space="preserve">
+    <value>Compress</value>
+  </data>
+  <data name="Comp_Summary" xml:space="preserve">
+    <value>{0} files · {1} total</value>
+  </data>
+  <data name="Comp_HintZipAscii" xml:space="preserve">
+    <value>ZIP passwords can only use letters, digits and symbols. For a non-ASCII password, choose 7Z.</value>
+  </data>
+  <data name="Comp_HintMismatch" xml:space="preserve">
+    <value>The two passwords don't match.</value>
+  </data>
+  <data name="Comp_HintZipInfo" xml:space="preserve">
+    <value>ZIP uses AES-256. File names stay visible without the password.</value>
+  </data>
+  <data name="Comp_Hint7zInfo" xml:space="preserve">
+    <value>7Z uses AES-256.</value>
+  </data>
+  <data name="Comp_PickFolder" xml:space="preserve">
+    <value>Choose a folder to save in</value>
+  </data>
+  <data name="Comp_InvalidName" xml:space="preserve">
+    <value>The archive name contains characters that can't be used.</value>
+  </data>
+  <data name="Comp_NoFolder" xml:space="preserve">
+    <value>The save location folder doesn't exist.</value>
+  </data>
+  <data name="Comp_EnterPassword" xml:space="preserve">
+    <value>Please enter a password.</value>
+  </data>
+  <data name="Comp_MismatchCheck" xml:space="preserve">
+    <value>The two passwords don't match. Please check again.</value>
+  </data>
+  <data name="Comp_ZipAsciiLong" xml:space="preserve">
+    <value>ZIP passwords can only use letters, digits and symbols.
+To use another password, switch the format to 7Z.</value>
+  </data>
+  <data name="Comp_OverwriteAsk" xml:space="preserve">
+    <value>{0} already exists.
+Replace it?</value>
+  </data>
+  <data name="Common_Brand" xml:space="preserve">
+    <value>DdoddoZip</value>
+  </data>
+  <data name="About_Title" xml:space="preserve">
+    <value>About DdoddoZip</value>
+  </data>
+  <data name="About_UpdateSection" xml:space="preserve">
+    <value>Update</value>
+  </data>
+  <data name="About_SupportSection" xml:space="preserve">
+    <value>Support</value>
+  </data>
+  <data name="About_SupportBlurb" xml:space="preserve">
+    <value>If DdoddoZip helped you, please consider supporting it.</value>
+  </data>
+  <data name="About_KakaoPay" xml:space="preserve">
+    <value>Donate via KakaoPay</value>
+  </data>
+  <data name="About_Repo" xml:space="preserve">
+    <value>GitHub repository</value>
+  </data>
+  <data name="About_License" xml:space="preserve">
+    <value>License</value>
+  </data>
+  <data name="About_Report" xml:space="preserve">
+    <value>Report a problem (email)</value>
+  </data>
+  <data name="About_VersionTagline" xml:space="preserve">
+    <value>Version {0} · a light, ad-free archiver</value>
+  </data>
+  <data name="About_ReportSubject" xml:space="preserve">
+    <value>[DdoddoZip {0}] Problem report</value>
+  </data>
+  <data name="About_NoProgramForLink" xml:space="preserve">
+    <value>There's no program to open the link.</value>
+  </data>
+  <data name="Ext_Title" xml:space="preserve">
+    <value>Extract</value>
+  </data>
+  <data name="Ext_FolderLabel" xml:space="preserve">
+    <value>Extract to</value>
+  </data>
+  <data name="Ext_OpenAfter" xml:space="preserve">
+    <value>Open the folder when done</value>
+  </data>
+  <data name="Ext_OnConflict" xml:space="preserve">
+    <value>If a file with the same name exists</value>
+  </data>
+  <data name="Ext_Ask" xml:space="preserve">
+    <value>Ask</value>
+  </data>
+  <data name="Ext_Overwrite" xml:space="preserve">
+    <value>Overwrite</value>
+  </data>
+  <data name="Ext_Skip" xml:space="preserve">
+    <value>Skip</value>
+  </data>
+  <data name="Ext_Rename" xml:space="preserve">
+    <value>Rename</value>
+  </data>
+  <data name="Ext_MakeFolder" xml:space="preserve">
+    <value>Make a folder named after the archive ({0}\)</value>
+  </data>
+  <data name="Ext_AllFiles" xml:space="preserve">
+    <value>Extracting all {0} files</value>
+  </data>
+  <data name="Ext_SelectedFiles" xml:space="preserve">
+    <value>Extracting only the {0} selected files (of {1})</value>
+  </data>
+  <data name="Ext_PickFolder" xml:space="preserve">
+    <value>Choose where to extract</value>
+  </data>
+  <data name="Ext_FullPath" xml:space="preserve">
+    <value>Please enter the extract location as a full path.</value>
+  </data>
+  <data name="Common_Ok" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Err_DetailsDown" xml:space="preserve">
+    <value>Details ▾</value>
+  </data>
+  <data name="Err_DetailsUp" xml:space="preserve">
+    <value>Details ▴</value>
+  </data>
+  <data name="Err_Unexpected" xml:space="preserve">
+    <value>An unexpected error occurred.</value>
+  </data>
+  <data name="Err_UnexpectedAdvice" xml:space="preserve">
+    <value>If this keeps happening, copy the [Details] text and let us know.</value>
+  </data>
+  <data name="Err_WrongPassword" xml:space="preserve">
+    <value>Couldn't extract {0} files because the password is wrong.</value>
+  </data>
+  <data name="Err_WrongPasswordAdvice" xml:space="preserve">
+    <value>Check the password and try again.</value>
+  </data>
+  <data name="Err_Blocked" xml:space="preserve">
+    <value>Blocked {0} files with dangerous paths.</value>
+  </data>
+  <data name="Err_BlockedAdvice" xml:space="preserve">
+    <value>These items tried to write outside the extract folder. The other files were extracted normally.</value>
+  </data>
+  <data name="Err_SaveFail" xml:space="preserve">
+    <value>Couldn't save {0} files.</value>
+  </data>
+  <data name="Err_SaveFailAdvice" xml:space="preserve">
+    <value>Check that you have permission to write to the extract location and that the files aren't open in another program. The [Details] have more.</value>
+  </data>
+  <data name="Err_Corrupt" xml:space="preserve">
+    <value>The archive is damaged, so {0} files can't be extracted.</value>
+  </data>
+  <data name="Err_CorruptAdvice" xml:space="preserve">
+    <value>The other {0} were handled normally. Try downloading the file again.</value>
+  </data>
+  <data name="Err_LogFailed" xml:space="preserve">
+    <value>[Failed] {0}: {1}</value>
+  </data>
+  <data name="Err_LogBlocked" xml:space="preserve">
+    <value>[Blocked] {0}: path escaping the extract folder</value>
+  </data>
+  <data name="Ovw_Title" xml:space="preserve">
+    <value>A file with the same name exists</value>
+  </data>
+  <data name="Ovw_Existing" xml:space="preserve">
+    <value>Existing file</value>
+  </data>
+  <data name="Ovw_InArchive" xml:space="preserve">
+    <value>File in the archive</value>
+  </data>
+  <data name="Ovw_ApplyAll" xml:space="preserve">
+    <value>Apply to all remaining files</value>
+  </data>
+  <data name="Ovw_InArchiveNewer" xml:space="preserve">
+    <value>File in the archive (newer)</value>
+  </data>
+  <data name="Ovw_ExistingNewer" xml:space="preserve">
+    <value>Existing file (newer)</value>
+  </data>
+  <data name="Pwd_Title" xml:space="preserve">
+    <value>Enter password</value>
+  </data>
+  <data name="Pwd_IsProtectedSuffix" xml:space="preserve">
+    <value> is password-protected.</value>
+  </data>
+  <data name="Pwd_ShowTip" xml:space="preserve">
+    <value>Show password</value>
+  </data>
+  <data name="Pwd_Wrong" xml:space="preserve">
+    <value>The password is wrong. Please try again.</value>
+  </data>
+  <data name="Notes_InstallNote" xml:space="preserve">
+    <value>DdoddoZip will close briefly and reopen when it installs. If an administrator prompt appears, click [Yes].</value>
+  </data>
+  <data name="Notes_Later" xml:space="preserve">
+    <value>Later</value>
+  </data>
+  <data name="Notes_UpdateNow" xml:space="preserve">
+    <value>Update now</value>
+  </data>
+  <data name="Notes_TitleBefore" xml:space="preserve">
+    <value>What's new in DdoddoZip {0}</value>
+  </data>
+  <data name="Notes_TitleAfter" xml:space="preserve">
+    <value>What's new in {0}</value>
+  </data>
+  <data name="Notes_DateFormat" xml:space="preserve">
+    <value>MMMM d, yyyy</value>
+  </data>
+  <data name="Prog_Preparing" xml:space="preserve">
+    <value>Preparing…</value>
+  </data>
+  <data name="Prog_SpeedEta" xml:space="preserve">
+    <value>{0}/s · {1} left</value>
+  </data>
+  <data name="Prog_CancelAsk" xml:space="preserve">
+    <value>Cancel this task?
+If compressing, the archive being made is deleted; if extracting, already-extracted files remain.</value>
+  </data>
+  <data name="Prog_Cancelling" xml:space="preserve">
+    <value>Cancelling…</value>
+  </data>
+  <data name="Common_AllFiles" xml:space="preserve">
+    <value>All files</value>
+  </data>
+  <data name="Types_Archives" xml:space="preserve">
+    <value>Archives</value>
+  </data>
+  <data name="Fmt_Today" xml:space="preserve">
+    <value>Today</value>
+  </data>
+  <data name="Fmt_Yesterday" xml:space="preserve">
+    <value>Yesterday</value>
+  </data>
+  <data name="Fmt_DaysAgo" xml:space="preserve">
+    <value>{0} days ago</value>
+  </data>
+  <data name="Fmt_MonthDay" xml:space="preserve">
+    <value>MMMM d</value>
+  </data>
+  <data name="Fmt_DurSec" xml:space="preserve">
+    <value>about {0}s</value>
+  </data>
+  <data name="Fmt_DurMinSec" xml:space="preserve">
+    <value>about {0}m {1}s</value>
+  </data>
+  <data name="Fmt_DurHourMin" xml:space="preserve">
+    <value>about {0}h {1}m</value>
+  </data>
+  <data name="Fmt_FileType" xml:space="preserve">
+    <value>{0} file</value>
+  </data>
+  <data name="Op_IoError" xml:space="preserve">
+    <value>Couldn't read or write the file.</value>
+  </data>
+  <data name="Op_NotArchive" xml:space="preserve">
+    <value>This isn't an archive, or it's damaged or in an unsupported format.</value>
+  </data>
+  <data name="Op_WrongPassword" xml:space="preserve">
+    <value>The password is wrong.</value>
+  </data>
+  <data name="Op_EngineMissing" xml:space="preserve">
+    <value>The compression engine file (7z.dll) is missing. Please reinstall DdoddoZip.</value>
+  </data>
+  <data name="Upd_CheckFailNet" xml:space="preserve">
+    <value>Couldn't check for updates. Check your internet connection.</value>
+  </data>
+  <data name="Upd_NotOfficialUrl" xml:space="preserve">
+    <value>The address isn't the official repository, so nothing was downloaded.</value>
+  </data>
+  <data name="Upd_NoHash" xml:space="preserve">
+    <value>This release has no hash to verify the file, so it wasn't downloaded. Please download it from the repository.</value>
+  </data>
+  <data name="Upd_BadFile" xml:space="preserve">
+    <value>The downloaded file was invalid and has been deleted. Please try again later.</value>
+  </data>
+  <data name="Upd_HashDetails" xml:space="preserve">
+    <value>Expected SHA-256: {0}
+Received file:    {1}</value>
+  </data>
+  <data name="Upd_DownloadFailNet" xml:space="preserve">
+    <value>Couldn't download the update. Check your internet connection.</value>
+  </data>
+  <data name="ShellCmd_ExtractingBatch" xml:space="preserve">
+    <value>({0}/{1}) Extracting {2}</value>
+  </data>
+  <data name="ShellCmd_ExtractFailNamed" xml:space="preserve">
+    <value>{0}: couldn't finish extracting</value>
+  </data>
+  <data name="App_FatalErrorTitle" xml:space="preserve">
+    <value>DdoddoZip error</value>
+  </data>
+  <data name="About_AutoUpdateNote" xml:space="preserve">
+    <value>New versions are installed automatically.</value>
+  </data>
+</root>

@@ -24,11 +24,7 @@ public sealed class AppSettings
     public string Theme { get; set; } = "system";
     public string Language { get; set; } = "auto";
 
-    // F20 auto update
-    public bool AutoCheckUpdates { get; set; } = true;
-    public DateTime? LastUpdateCheckUtc { get; set; }
-    /// <summary>Version the person chose to skip ("이 버전 건너뛰기"), e.g. "1.1.1".</summary>
-    public string? SkippedVersion { get; set; }
+    // F20 auto update: fully automatic in 1.2 (no daily gate, no skip, no toggle).
     /// <summary>Version that ran last time: tells the first run after an update apart.</summary>
     public string? LastRunVersion { get; set; }
 
@@ -73,8 +69,8 @@ public static class ArchiveTypes
         ".001", ".udf",
     };
 
-    public const string OpenFilter =
-        "압축 파일|*.zip;*.7z;*.rar;*.tar;*.gz;*.tgz;*.bz2;*.tbz2;*.xz;*.txz;*.zst;*.iso;*.cab;*.wim;*.lzh;*.arj;*.cpio;*.rpm;*.deb;*.jar;*.apk;*.001|모든 파일|*.*";
+    public static string OpenFilter =>
+        $"{LocalizationManager.S("Types_Archives")}|*.zip;*.7z;*.rar;*.tar;*.gz;*.tgz;*.bz2;*.tbz2;*.xz;*.txz;*.zst;*.iso;*.cab;*.wim;*.lzh;*.arj;*.cpio;*.rpm;*.deb;*.jar;*.apk;*.001|{LocalizationManager.S("Common_AllFiles")}|*.*";
 
     public static bool LooksLikeArchive(string path) => File.Exists(path) && Extensions.Contains(Path.GetExtension(path));
 }
@@ -145,17 +141,17 @@ public static class Fmt
         var days = (DateTime.Today - local.Date).Days;
         return days switch
         {
-            0 => "오늘",
-            1 => "어제",
-            < 7 => $"{days}일 전",
-            _ => local.ToString("M월 d일"),
+            0 => LocalizationManager.S("Fmt_Today"),
+            1 => LocalizationManager.S("Fmt_Yesterday"),
+            < 7 => LocalizationManager.S("Fmt_DaysAgo", days),
+            _ => local.ToString(LocalizationManager.S("Fmt_MonthDay"), LocalizationManager.Instance.Current),
         };
     }
 
     public static string Duration(TimeSpan t) =>
-        t.TotalSeconds < 60 ? $"약 {Math.Max(1, (int)t.TotalSeconds)}초" :
-        t.TotalMinutes < 60 ? $"약 {(int)t.TotalMinutes}분 {t.Seconds}초" :
-        $"약 {(int)t.TotalHours}시간 {t.Minutes}분";
+        t.TotalSeconds < 60 ? LocalizationManager.S("Fmt_DurSec", Math.Max(1, (int)t.TotalSeconds)) :
+        t.TotalMinutes < 60 ? LocalizationManager.S("Fmt_DurMinSec", (int)t.TotalMinutes, t.Seconds) :
+        LocalizationManager.S("Fmt_DurHourMin", (int)t.TotalHours, t.Minutes);
 }
 
 /// <summary>Windows shell helpers: file-type icons and names, showing a file in Explorer.</summary>
@@ -209,7 +205,9 @@ public static class ShellNative
             icon.Freeze();
             DestroyIcon(info.hIcon);
         }
-        var typeName = string.IsNullOrEmpty(info.szTypeName) ? (isFolder ? "파일 폴더" : key.TrimStart('.').ToUpperInvariant() + " 파일") : info.szTypeName;
+        var typeName = string.IsNullOrEmpty(info.szTypeName)
+            ? (isFolder ? LocalizationManager.S("Main_FileFolder") : LocalizationManager.S("Fmt_FileType", key.TrimStart('.').ToUpperInvariant()))
+            : info.szTypeName;
         return Cache[key] = (icon, typeName);
     }
 

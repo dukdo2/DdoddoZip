@@ -46,7 +46,7 @@ public static class Operation
         catch (Exception e) when (e is IOException or UnauthorizedAccessException)
         {
             progressWindow.CloseQuietly();
-            ErrorWindow.Show(owner, failureTitle, "파일을 읽거나 쓸 수 없습니다. " + e.Message, e.ToString());
+            ErrorWindow.Show(owner, failureTitle, LocalizationManager.S("Op_IoError") + " " + e.Message, e.ToString());
             return null;
         }
         finally
@@ -62,9 +62,9 @@ public static class Operation
 
     public static string Friendly(ArchiveException e) => e.Kind switch
     {
-        ArchiveErrorKind.NotArchive => "압축 파일이 아니거나, 손상되었거나, 지원하지 않는 형식입니다.",
-        ArchiveErrorKind.WrongPassword => "암호가 맞지 않습니다.",
-        ArchiveErrorKind.EngineMissing => "압축 엔진 파일(7z.dll)이 없습니다. 또또집을 다시 설치해 주세요.",
+        ArchiveErrorKind.NotArchive => LocalizationManager.S("Op_NotArchive"),
+        ArchiveErrorKind.WrongPassword => LocalizationManager.S("Op_WrongPassword"),
+        ArchiveErrorKind.EngineMissing => LocalizationManager.S("Op_EngineMissing"),
         _ => e.Message,
     };
 }

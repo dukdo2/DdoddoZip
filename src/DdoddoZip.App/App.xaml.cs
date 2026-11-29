@@ -23,9 +23,10 @@ public partial class App : Application
         {
             a.Handled = true;
             try { ErrorWindow.ShowException(Current.MainWindow, a.Exception); }
-            catch { MessageBox.Show(a.Exception.ToString(), "또또집 오류", MessageBoxButton.OK, MessageBoxImage.Error); }
+            catch { MessageBox.Show(a.Exception.ToString(), LocalizationManager.S("App_FatalErrorTitle"), MessageBoxButton.OK, MessageBoxImage.Error); }
         };
 
+        LocalizationManager.Instance.ApplyFromSettings();   // F21: set UI language before any window shows
         ThemeManager.ApplyFromSettings();   // F17: apply saved light/dark theme before any window shows
 
         var args = e.Args;

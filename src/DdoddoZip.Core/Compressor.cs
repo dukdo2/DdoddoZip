@@ -42,13 +42,13 @@ public static class Compressor
         CancellationToken ct = default)
     {
         if (sources.Count == 0)
-            throw new ArgumentException("압축할 항목이 없습니다.", nameof(sources));
+            throw new ArgumentException(CoreStrings.S("Core_NoItems"), nameof(sources));
 
         if (options.Password is { } pw && options.Kind == ArchiveKind.Zip && !pw.All(c => c is >= ' ' and <= '~'))
             throw new ArchiveException(ArchiveErrorKind.Unsupported,
-                "ZIP 암호에는 영문, 숫자, 기호만 쓸 수 있습니다. 한글 암호를 쓰려면 7Z 형식을 선택하세요.");
+                CoreStrings.S("Core_ZipAsciiPassword"));
         if (options.Password is { Length: 0 })
-            throw new ArchiveException(ArchiveErrorKind.Unsupported, "암호가 비어 있습니다.");
+            throw new ArchiveException(ArchiveErrorKind.Unsupported, CoreStrings.S("Core_EmptyPassword"));
 
         destination = Path.GetFullPath(destination);
         var lib = SevenZipLibrary.Instance;
@@ -125,11 +125,11 @@ public static class Compressor
             if (callback.FatalError is not null)
                 throw new ArchiveException(ArchiveErrorKind.Io, callback.FatalError.Message, callback.FatalError);
             if (output.Error is { } writeError)
-                throw new ArchiveException(ArchiveErrorKind.Io, $"압축 파일을 쓰지 못했습니다 (디스크 공간이 부족할 수 있습니다): {writeError.Message}", writeError);
+                throw new ArchiveException(ArchiveErrorKind.Io, CoreStrings.S("Core_ArchiveWriteFailDisk", writeError.Message), writeError);
             if (hr == unchecked((int)0x8007000E)) // E_OUTOFMEMORY: the engine could not get its work buffers
-                throw new ArchiveException(ArchiveErrorKind.Unknown, "메모리가 부족해 압축하지 못했습니다. 다른 프로그램을 닫거나 압축 수준을 낮춰 다시 해 보세요.");
+                throw new ArchiveException(ArchiveErrorKind.Unknown, CoreStrings.S("Core_OutOfMemory"));
             if (hr != HResult.S_OK)
-                throw new ArchiveException(ArchiveErrorKind.Unknown, $"압축 중 오류가 났습니다 (0x{hr:X8}).");
+                throw new ArchiveException(ArchiveErrorKind.Unknown, CoreStrings.S("Core_CompressError", $"0x{hr:X8}"));
         }
         finally
         {
@@ -192,14 +192,14 @@ public static class Compressor
             var full = Path.TrimEndingDirectorySeparator(Path.GetFullPath(raw));
             var name = Path.GetFileName(full);
             if (string.IsNullOrEmpty(name))
-                throw new ArchiveException(ArchiveErrorKind.Io, $"드라이브 전체는 압축할 수 없습니다: {raw}");
+                throw new ArchiveException(ArchiveErrorKind.Io, CoreStrings.S("Core_NoWholeDrive", raw));
 
             if (Directory.Exists(full))
                 AddDirectory(new DirectoryInfo(full), name, items, destination, ct);
             else if (File.Exists(full))
                 AddFile(new FileInfo(full), name, items, destination);
             else
-                throw new ArchiveException(ArchiveErrorKind.Io, $"파일이나 폴더를 찾을 수 없습니다: {raw}");
+                throw new ArchiveException(ArchiveErrorKind.Io, CoreStrings.S("Core_NotFound", raw));
         }
         return items;
     }
@@ -216,7 +216,7 @@ public static class Compressor
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException)
         {
-            throw new ArchiveException(ArchiveErrorKind.Io, $"폴더를 읽을 수 없습니다: {dir.FullName} ({e.Message})", e);
+            throw new ArchiveException(ArchiveErrorKind.Io, CoreStrings.S("Core_FolderReadFail", dir.FullName, e.Message), e);
         }
 
         foreach (var child in children)

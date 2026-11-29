@@ -44,15 +44,15 @@ public partial class MainWindow : Window
 
     // ───────────────────────── update (F20) ─────────────────────────
 
-    private enum BannerMode { None, NewVersion, JustUpdated }
+    private enum BannerMode { None, JustUpdated }
 
     private BannerMode _banner;
-    private List<ReleaseInfo>? _newer;
     private Version? _updatedFrom;
 
     /// <summary>
-    /// After the window shows: once after an update, say so; otherwise, at most once a day,
-    /// ask GitHub for a newer version. Failures stay silent (no internet is normal).
+    /// After the window shows: if this is the first run after an update, show the "what's new"
+    /// banner. Otherwise check GitHub for a newer version and, if there is one, download and
+    /// install it in the background (one admin prompt, then the app reopens). Failures stay silent.
     /// </summary>
     private async Task StartupUpdateCheckAsync()
     {
@@ -65,103 +65,37 @@ public partial class MainWindow : Window
         if (lastRun is not null && lastRun < current)
         {
             _updatedFrom = lastRun;
-            ShowBanner(BannerMode.JustUpdated, $"{current.ToString(3)} 버전으로 업데이트했습니다.");
+            ShowBanner(LocalizationManager.S("Main_UpdatedTo", current.ToString(3)));
             return;
         }
 
-        if (!UpdateService.DueForCheck(settings)) return;
         try
         {
             var newer = await UpdateService.GetNewerAsync();
-            settings.LastUpdateCheckUtc = DateTime.UtcNow;
-            settings.Save();
-            if (newer.Count > 0 && newer[0].Display != settings.SkippedVersion)
-            {
-                _newer = newer;
-                ShowBanner(BannerMode.NewVersion, $"새 버전이 나왔습니다: 또또집 {newer[0].Display}");
-            }
+            if (newer.Count > 0)
+                await AutoUpdateAsync(newer[0]);
         }
         catch (Exception e) when (e is UpdateException or System.Text.Json.JsonException or OperationCanceledException) { }
     }
 
-    private void ShowBanner(BannerMode mode, string text)
+    /// <summary>
+    /// Downloads the release in the background (reusing an already-verified file if present),
+    /// checks its SHA-256, then runs the silent installer. Windows shows one admin prompt and the
+    /// setup reopens DdoddoZip afterwards. Declining the prompt or any failure is silent, and the
+    /// next launch tries again. Nothing is shown while downloading.
+    /// </summary>
+    private async Task AutoUpdateAsync(ReleaseInfo release)
     {
-        _banner = mode;
-        BannerText.Text = text;
-        BannerText.FontWeight = FontWeights.SemiBold;
-        if (mode == BannerMode.NewVersion)
-        {
-            BannerPrimary.Content = "업데이트";
-            BannerPrimary.Visibility = Visibility.Visible;
-            BannerSecondary.Content = "이 버전 건너뛰기";
-            BannerSecondary.Style = (Style)FindResource("SmallButton");
-        }
-        else
-        {
-            BannerPrimary.Visibility = Visibility.Collapsed;
-            BannerSecondary.Content = "바뀐 점 보기";
-        }
-        UpdateBanner.Visibility = Visibility.Visible;
-    }
-
-    private void HideBanner()
-    {
-        _banner = BannerMode.None;
-        UpdateBanner.Visibility = Visibility.Collapsed;
-    }
-
-    private async void BannerPrimary_Click(object sender, RoutedEventArgs e)
-    {
-        if (_newer is { Count: > 0 } newer && NotesWindow.AskToUpdate(this, newer))
-            await StartUpdateAsync(newer);
-    }
-
-    private async void BannerSecondary_Click(object sender, RoutedEventArgs e)
-    {
-        if (_banner == BannerMode.NewVersion && _newer is { Count: > 0 } newer)
-        {
-            AppSettings.Current.SkippedVersion = newer[0].Display;
-            AppSettings.Current.Save();
-            HideBanner();
-        }
-        else if (_banner == BannerMode.JustUpdated && _updatedFrom is { } from)
-        {
-            HideBanner();
-            try
-            {
-                Mouse.OverrideCursor = Cursors.Wait;
-                var installed = await UpdateService.GetInstalledSinceAsync(from);
-                Mouse.OverrideCursor = null;
-                if (installed.Count > 0) NotesWindow.ShowInstalled(this, installed);
-                else ShellNative.OpenWithShell(UpdateService.RepositoryUrl + "/releases");
-            }
-            catch (Exception ex) when (ex is UpdateException or System.Text.Json.JsonException)
-            {
-                Mouse.OverrideCursor = null;
-                ErrorWindow.Show(this, "바뀐 점", "바뀐 점을 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.", ex.Message);
-            }
-        }
-    }
-
-    private void BannerClose_Click(object sender, RoutedEventArgs e) => HideBanner();
-
-    /// <summary>Downloads the newest release (progress window), checks it, starts the setup file and closes.</summary>
-    private async Task StartUpdateAsync(IReadOnlyList<ReleaseInfo> newer)
-    {
-        var release = newer[0];
-        string? setup;
+        string setup;
         try
         {
-            setup = await Operation.RunAsync(this, $"또또집 {release.Display} 받는 중",
-                (p, _, ct) => UpdateService.DownloadAsync(release, p, ct).GetAwaiter().GetResult(), "업데이트하지 못했습니다");
+            setup = await UpdateService.CachedVerifiedPathAsync(release)
+                    ?? await UpdateService.DownloadAsync(release, null, System.Threading.CancellationToken.None);
         }
-        catch (UpdateException ex)
+        catch (UpdateException)
         {
-            ErrorWindow.Show(this, "업데이트하지 못했습니다", ex.Message, ex.Details,
-                "지금 쓰는 또또집은 그대로 쓸 수 있습니다.");
-            return;
+            return; // no internet, bad file, etc.: stay silent and retry next launch
         }
-        if (setup is null) return; // cancelled
 #if DEBUG
         // Development check of the download and hash steps without installing anything.
         if (Environment.GetEnvironmentVariable("DDZ_NO_INSTALL") == "1")
@@ -174,26 +108,57 @@ public partial class MainWindow : Window
         {
             UpdateService.StartInstaller(setup);
         }
-        catch (Win32Exception ex) when (ex.NativeErrorCode == 1223) // the person said no to the admin prompt
+        catch (Win32Exception) // declined the admin prompt (1223) or could not start: try again next launch
         {
             return;
         }
-        catch (Win32Exception ex)
-        {
-            ErrorWindow.Show(this, "업데이트하지 못했습니다", "설치 파일을 실행하지 못했습니다.", ex.Message);
-            return;
-        }
-        HideBanner();
         Application.Current.Shutdown();
     }
 
+    private void ShowBanner(string text)
+    {
+        _banner = BannerMode.JustUpdated;
+        BannerText.Text = text;
+        BannerText.FontWeight = FontWeights.SemiBold;
+        BannerSecondary.Content = LocalizationManager.S("Main_BtnWhatsNew");
+        UpdateBanner.Visibility = Visibility.Visible;
+    }
+
+    private void HideBanner()
+    {
+        _banner = BannerMode.None;
+        UpdateBanner.Visibility = Visibility.Collapsed;
+    }
+
+    /// <summary>"바뀐 점 보기" on the post-update banner: shows the notes of the versions just installed.</summary>
+    private async void BannerSecondary_Click(object sender, RoutedEventArgs e)
+    {
+        if (_banner != BannerMode.JustUpdated || _updatedFrom is not { } from) return;
+        HideBanner();
+        try
+        {
+            Mouse.OverrideCursor = Cursors.Wait;
+            var installed = await UpdateService.GetInstalledSinceAsync(from);
+            Mouse.OverrideCursor = null;
+            if (installed.Count > 0) NotesWindow.ShowInstalled(this, installed);
+            else ShellNative.OpenWithShell(UpdateService.RepositoryUrl + "/releases");
+        }
+        catch (Exception ex) when (ex is UpdateException or System.Text.Json.JsonException)
+        {
+            Mouse.OverrideCursor = null;
+            ErrorWindow.Show(this, LocalizationManager.S("Main_WhatsNewTitle"), LocalizationManager.S("Main_WhatsNewLoadFail"), ex.Message);
+        }
+    }
+
+    private void BannerClose_Click(object sender, RoutedEventArgs e) => HideBanner();
+
     private void About_Click(object sender, RoutedEventArgs e) =>
-        AboutWindow.Show(this, _newer, focusSupport: false, StartUpdateAsync);
+        AboutWindow.Show(this, focusSupport: false);
 
     private void Settings_Click(object sender, RoutedEventArgs e) => SettingsWindow.Show(this);
 
     private void Support_Click(object sender, RoutedEventArgs e) =>
-        AboutWindow.Show(this, _newer, focusSupport: true, StartUpdateAsync);
+        AboutWindow.Show(this, focusSupport: true);
 
     // ───────────────────────── opening ─────────────────────────
 
@@ -213,8 +178,8 @@ public partial class MainWindow : Window
 
         if (ArchiveSession.IsCompoundTar(path) && SafeLength(path) > CompoundTarProgressLimit)
         {
-            var opened = await Operation.RunAsync(this, $"{Path.GetFileName(path)} 여는 중",
-                (p, ia, ct) => Load(ArchiveSession.Open(path, options, ia, ct, p)), "열 수 없습니다");
+            var opened = await Operation.RunAsync(this, LocalizationManager.S("Main_Opening", Path.GetFileName(path)),
+                (p, ia, ct) => Load(ArchiveSession.Open(path, options, ia, ct, p)), LocalizationManager.S("Main_CantOpen"));
             if (opened is not null) Show(opened, codePage);
             return;
         }
@@ -232,13 +197,13 @@ public partial class MainWindow : Window
         catch (ArchiveException e)
         {
             Mouse.OverrideCursor = null;
-            ErrorWindow.Show(this, "열 수 없습니다", Operation.Friendly(e), e.ToString(),
+            ErrorWindow.Show(this, LocalizationManager.S("Main_CantOpen"), Operation.Friendly(e), e.ToString(),
                 e.Kind == ArchiveErrorKind.NotArchive ? Path.GetFileName(path) : null);
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException)
         {
             Mouse.OverrideCursor = null;
-            ErrorWindow.Show(this, "열 수 없습니다", "파일을 읽을 수 없습니다. " + e.Message, e.ToString());
+            ErrorWindow.Show(this, LocalizationManager.S("Main_CantOpen"), LocalizationManager.S("Main_CantReadFile") + " " + e.Message, e.ToString());
         }
         finally
         {
@@ -275,7 +240,7 @@ public partial class MainWindow : Window
         _current = null;
         Navigate(_root, push: false);
 
-        Title = $"{archiveName} - 또또집";
+        Title = LocalizationManager.S("Main_TitleWithFile", archiveName);
         EmptyView.Visibility = Visibility.Collapsed;
         ArchiveView.Visibility = Visibility.Visible;
 
@@ -283,7 +248,7 @@ public partial class MainWindow : Window
         var archiveSize = (ulong)new FileInfo(session.ArchivePath).Length;
         var total = session.TotalSize;
         FormatText.Text = session.FormatName;
-        CountText.Text = $"파일 {files:N0}개";
+        CountText.Text = LocalizationManager.S("Main_FileCount", files.ToString("N0"));
         RatioText.Text = total > 0
             ? $"{Fmt.Bytes(total)} → {Fmt.Bytes(archiveSize)} ({100.0 * archiveSize / total:N0}%)"
             : Fmt.Bytes(archiveSize);
@@ -291,14 +256,14 @@ public partial class MainWindow : Window
         if (session.NameEncoding is { Kind: not NameEncodingKind.Unknown } enc)
         {
             EncodingTag.Visibility = Visibility.Visible;
-            EncodingText.Text = _codePage is int cp ? $"인코딩: CP{cp} (직접 지정)" : $"인코딩: 자동 ({enc.Display})";
+            EncodingText.Text = _codePage is int cp ? LocalizationManager.S("Main_EncodingManual", cp) : LocalizationManager.S("Main_EncodingAuto", enc.Display);
         }
         else
         {
             EncodingTag.Visibility = Visibility.Collapsed;
         }
         EncodingButton.IsEnabled = session.NameEncoding is not null;
-        CryptText.Text = session.HasEncryptedEntries ? "🔒 암호 있음" : "암호 없음";
+        CryptText.Text = session.HasEncryptedEntries ? LocalizationManager.S("Main_HasPassword") : LocalizationManager.S("Main_NoPassword");
     }
 
     // ───────────────────────── navigation ─────────────────────────
@@ -317,7 +282,7 @@ public partial class MainWindow : Window
         {
             rows.Add(new ItemRow
             {
-                Name = f.Name, IsFolder = true, Icon = _folderIcon, TypeName = "파일 폴더",
+                Name = f.Name, IsFolder = true, Icon = _folderIcon, TypeName = LocalizationManager.S("Main_FileFolder"),
                 Modified = f.Entry?.Modified, Folder = f, Entry = f.Entry,
             });
         }
@@ -393,7 +358,7 @@ public partial class MainWindow : Window
         }
         ulong size = 0;
         foreach (var i in CollectEntries(rows)) size += i.Size;
-        SelectionText.Text = $"{rows.Count:N0}개 선택 ({Fmt.Bytes(size)})";
+        SelectionText.Text = LocalizationManager.S("Main_SelectionCount", rows.Count.ToString("N0"), Fmt.Bytes(size));
     }
 
     private void FileList_Sorting(object sender, DataGridSortingEventArgs e)
@@ -463,15 +428,15 @@ public partial class MainWindow : Window
         if (_session is null) return;
         var session = _session;
         var name = Path.GetFileName(session.ArchivePath);
-        var result = await Operation.RunAsync(this, $"{name} 검사 중",
-            (p, ia, ct) => session.Test(ia, p, ct), "검사를 끝내지 못했습니다");
+        var result = await Operation.RunAsync(this, LocalizationManager.S("Main_Testing", name),
+            (p, ia, ct) => session.Test(ia, p, ct), LocalizationManager.S("Main_TestIncomplete"));
         if (result is null) return;
 
         var total = session.Entries.Count(x => !x.IsDirectory);
         if (result.HasProblems)
-            ErrorWindow.ShowProblems(this, "검사 결과", result, total);
+            ErrorWindow.ShowProblems(this, LocalizationManager.S("Main_TestResult"), result, total);
         else
-            MessageBox.Show(this, $"이상 없습니다.\n파일 {result.FilesTested:N0}개를 모두 확인했습니다.", "검사 결과",
+            MessageBox.Show(this, LocalizationManager.S("Main_TestOk", result.FilesTested.ToString("N0")), LocalizationManager.S("Main_TestResult"),
                 MessageBoxButton.OK, MessageBoxImage.Information);
     }
 
@@ -488,12 +453,12 @@ public partial class MainWindow : Window
     {
         var session = _session!;
         var name = Path.GetFileName(session.ArchivePath);
-        var result = await Operation.RunAsync(this, $"{name} 푸는 중",
-            (p, ia, ct) => session.Extract(options, ia, p, ct), "풀기를 끝내지 못했습니다");
+        var result = await Operation.RunAsync(this, LocalizationManager.S("Main_Extracting", name),
+            (p, ia, ct) => session.Extract(options, ia, p, ct), LocalizationManager.S("Main_ExtractIncomplete"));
         if (result is null) return;
 
         if (result.HasProblems)
-            ErrorWindow.ShowProblems(this, "풀기를 끝내지 못했습니다", result, result.FilesWritten + result.Skipped + result.Failures.Count + result.BlockedPaths.Count);
+            ErrorWindow.ShowProblems(this, LocalizationManager.S("Main_ExtractIncomplete"), result, result.FilesWritten + result.Skipped + result.Failures.Count + result.BlockedPaths.Count);
         if (openAfter && Directory.Exists(result.OutputDirectory))
             Process.Start(new ProcessStartInfo("explorer.exe", $"\"{result.OutputDirectory}\"") { UseShellExecute = true });
     }
@@ -504,23 +469,23 @@ public partial class MainWindow : Window
         var session = _session!;
         var temp = TempFiles.NewFolder();
         var parent = Path.GetDirectoryName(entry.Path) ?? "";
-        var result = await Operation.RunAsync(this, $"{entry.Name} 여는 중",
+        var result = await Operation.RunAsync(this, LocalizationManager.S("Main_Opening", entry.Name),
             (p, ia, ct) => session.Extract(new ExtractOptions
             {
                 Destination = temp, Indices = [entry.Index], BaseFolder = parent,
                 FolderMode = FolderMode.Never, Overwrite = OverwriteMode.Overwrite,
-            }, ia, p, ct), "파일을 열 수 없습니다");
+            }, ia, p, ct), LocalizationManager.S("Main_CantOpenFile"));
         if (result is null) return;
         if (result.HasProblems)
         {
-            ErrorWindow.ShowProblems(this, "파일을 열 수 없습니다", result, 1);
+            ErrorWindow.ShowProblems(this, LocalizationManager.S("Main_CantOpenFile"), result, 1);
             return;
         }
 
         var file = Directory.EnumerateFiles(temp).FirstOrDefault();
         if (file is null) return;
         try { ShellNative.OpenWithShell(file); }
-        catch (Win32Exception ex) { ErrorWindow.Show(this, "파일을 열 수 없습니다", "이 파일을 열 프로그램이 없습니다.", ex.Message); }
+        catch (Win32Exception ex) { ErrorWindow.Show(this, LocalizationManager.S("Main_CantOpenFile"), LocalizationManager.S("Main_NoProgramForFile"), ex.Message); }
     }
 
     // ───────────────────────── drag out ─────────────────────────
@@ -556,12 +521,12 @@ public partial class MainWindow : Window
         if (size <= DragOutWithoutProgressLimit && !entries.Any(x => x.IsEncrypted))
         {
             try { result = await Task.Run(() => session.Extract(options)); }
-            catch (ArchiveException ex) { ErrorWindow.Show(this, "꺼내지 못했습니다", Operation.Friendly(ex), ex.ToString()); return; }
+            catch (ArchiveException ex) { ErrorWindow.Show(this, LocalizationManager.S("Main_CantExtractOut"), Operation.Friendly(ex), ex.ToString()); return; }
         }
         else
         {
-            result = await Operation.RunAsync(this, "끌어 놓을 파일 준비 중",
-                (p, ia, ct) => session.Extract(options, ia, p, ct), "꺼내지 못했습니다");
+            result = await Operation.RunAsync(this, LocalizationManager.S("Main_PreparingDragOut"),
+                (p, ia, ct) => session.Extract(options, ia, p, ct), LocalizationManager.S("Main_CantExtractOut"));
         }
         if (result is null || result.FilesWritten + rows.Count(r => r.IsFolder) == 0) return;
 
@@ -605,9 +570,9 @@ public partial class MainWindow : Window
     {
         var dlg = new OpenFileDialog
         {
-            Title = "압축할 파일 선택 (폴더는 창에 끌어다 놓으세요)",
+            Title = LocalizationManager.S("Main_SelectFilesTitle"),
             Multiselect = true,
-            Filter = "모든 파일|*.*",
+            Filter = LocalizationManager.S("Main_AllFilesFilter"),
         };
         if (dlg.ShowDialog(this) == true && dlg.FileNames.Length > 0)
             StartCompress(dlg.FileNames);
@@ -617,8 +582,8 @@ public partial class MainWindow : Window
     {
         var req = CompressWindow.Ask(this, sources);
         if (req is null) return;
-        var result = await Operation.RunAsync(this, $"{Path.GetFileName(req.Destination)} 압축 중",
-            (p, ia, ct) => Compressor.Compress(sources, req.Destination, req.Options, p, ct), "압축하지 못했습니다");
+        var result = await Operation.RunAsync(this, LocalizationManager.S("Main_Compressing", Path.GetFileName(req.Destination)),
+            (p, ia, ct) => Compressor.Compress(sources, req.Destination, req.Options, p, ct), LocalizationManager.S("Main_CompressFailed"));
         if (result is not null)
             ShellNative.SelectInExplorer(result.OutputPath);
     }
@@ -627,7 +592,7 @@ public partial class MainWindow : Window
 
     private void Open_Click(object sender, RoutedEventArgs e)
     {
-        var dlg = new OpenFileDialog { Title = "압축 파일 열기", Filter = ArchiveTypes.OpenFilter };
+        var dlg = new OpenFileDialog { Title = LocalizationManager.S("Main_OpenArchive"), Filter = ArchiveTypes.OpenFilter };
         if (dlg.ShowDialog(this) == true)
             OpenArchive(dlg.FileName);
     }

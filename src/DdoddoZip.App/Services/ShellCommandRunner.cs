@@ -60,9 +60,9 @@ public static class ShellCommandRunner
 
     private static async Task QuickCompress(List<string> sources, ArchiveKind kind)
     {
-        var title = NamePolicy.QuickArchiveBaseName(sources) + ArchiveKindInfo.Extension(kind) + " 압축 중";
+        var title = LocalizationManager.S("Main_Compressing", NamePolicy.QuickArchiveBaseName(sources) + ArchiveKindInfo.Extension(kind));
         var result = await Operation.RunAsync(null, title,
-            (p, _, ct) => Compressor.QuickArchive(sources, kind, p, ct), "압축하지 못했습니다");
+            (p, _, ct) => Compressor.QuickArchive(sources, kind, p, ct), LocalizationManager.S("Main_CompressFailed"));
         if (result is not null)
             ShellNative.SelectInExplorer(result.OutputPath);
     }
@@ -71,8 +71,8 @@ public static class ShellCommandRunner
     {
         var req = CompressWindow.Ask(null, sources);
         if (req is null) return;
-        var result = await Operation.RunAsync(null, $"{Path.GetFileName(req.Destination)} 압축 중",
-            (p, _, ct) => Compressor.Compress(sources, req.Destination, req.Options, p, ct), "압축하지 못했습니다");
+        var result = await Operation.RunAsync(null, LocalizationManager.S("Main_Compressing", Path.GetFileName(req.Destination)),
+            (p, _, ct) => Compressor.Compress(sources, req.Destination, req.Options, p, ct), LocalizationManager.S("Main_CompressFailed"));
         if (result is not null)
             ShellNative.SelectInExplorer(result.OutputPath);
     }
@@ -97,7 +97,7 @@ public static class ShellCommandRunner
         }
         catch (ArchiveException e)
         {
-            ErrorWindow.Show(null, "열 수 없습니다", Operation.Friendly(e), e.ToString(), Path.GetFileName(first));
+            ErrorWindow.Show(null, LocalizationManager.S("Main_CantOpen"), Operation.Friendly(e), e.ToString(), Path.GetFileName(first));
             return;
         }
 
@@ -117,7 +117,9 @@ public static class ShellCommandRunner
         {
             var archive = archives[i];
             var name = Path.GetFileName(archive);
-            var title = archives.Count > 1 ? $"({i + 1}/{archives.Count}) {name} 푸는 중" : $"{name} 푸는 중";
+            var title = archives.Count > 1
+                ? LocalizationManager.S("ShellCmd_ExtractingBatch", i + 1, archives.Count, name)
+                : LocalizationManager.S("Main_Extracting", name);
             var options = new ExtractOptions
             {
                 Destination = destination ?? Path.GetDirectoryName(Path.GetFullPath(archive))!,
@@ -131,12 +133,12 @@ public static class ShellCommandRunner
                 using var session = ArchiveSession.Open(archive, openOptions, ia, ct, p);
                 var r = session.Extract(options, ia, p, ct);
                 return new Outcome(r, session.Entries.Count(e => !e.IsDirectory));
-            }, $"{name}: 풀기를 끝내지 못했습니다");
+            }, LocalizationManager.S("ShellCmd_ExtractFailNamed", name));
 
             if (result is null) return; // cancelled or failed: stop the batch
             lastOutput = result.Result.OutputDirectory;
             if (result.Result.HasProblems)
-                ErrorWindow.ShowProblems(null, $"{name}: 풀기를 끝내지 못했습니다", result.Result, result.TotalFiles);
+                ErrorWindow.ShowProblems(null, LocalizationManager.S("ShellCmd_ExtractFailNamed", name), result.Result, result.TotalFiles);
         }
 
         if (openAfter && lastOutput is not null && Directory.Exists(lastOutput))

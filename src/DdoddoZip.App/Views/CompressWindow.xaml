@@ -1,9 +1,10 @@
 <Window x:Class="DdoddoZip.App.Views.CompressWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Style="{StaticResource DialogWindow}" WindowStartupLocation="CenterOwner" Title="압축하기" Width="520">
+        xmlns:loc="clr-namespace:DdoddoZip.App.Services"
+        Style="{StaticResource DialogWindow}" WindowStartupLocation="CenterOwner" Title="{loc:Str Comp_Title}" Width="520">
     <StackPanel Margin="20,16">
-        <TextBlock Text="압축 파일 이름" Style="{StaticResource FieldLabel}" />
+        <TextBlock Text="{loc:Str Comp_NameLabel}" Style="{StaticResource FieldLabel}" />
         <Grid>
             <Grid.ColumnDefinitions>
                 <ColumnDefinition />
@@ -14,17 +15,17 @@
                        VerticalAlignment="Center" Margin="8,0,0,0" MinWidth="52" />
         </Grid>
 
-        <TextBlock Text="저장 위치" Style="{StaticResource FieldLabel}" Margin="0,12,0,4" />
+        <TextBlock Text="{loc:Str Comp_FolderLabel}" Style="{StaticResource FieldLabel}" Margin="0,12,0,4" />
         <Grid>
             <Grid.ColumnDefinitions>
                 <ColumnDefinition />
                 <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
             <TextBox x:Name="FolderBox" />
-            <Button Grid.Column="1" Content="찾아보기…" Margin="8,0,0,0" Click="Browse_Click" />
+            <Button Grid.Column="1" Content="{loc:Str Comp_Browse}" Margin="8,0,0,0" Click="Browse_Click" />
         </Grid>
 
-        <TextBlock Text="형식" Style="{StaticResource FieldLabel}" Margin="0,12,0,4" />
+        <TextBlock Text="{loc:Str Comp_FormatLabel}" Style="{StaticResource FieldLabel}" Margin="0,12,0,4" />
         <Border Style="{StaticResource SegmentBox}">
             <UniformGrid Rows="1" x:Name="FormatGroup">
                 <RadioButton Style="{StaticResource Segment}" GroupName="fmt" Content="ZIP" Tag="Zip" Checked="Format_Checked" />
@@ -36,18 +37,18 @@
             </UniformGrid>
         </Border>
 
-        <TextBlock x:Name="LevelLabel" Text="압축 수준" Style="{StaticResource FieldLabel}" Margin="0,12,0,4" />
+        <TextBlock x:Name="LevelLabel" Text="{loc:Str Comp_LevelLabel}" Style="{StaticResource FieldLabel}" Margin="0,12,0,4" />
         <Border x:Name="LevelBox" Style="{StaticResource SegmentBox}">
             <UniformGrid Rows="1" x:Name="LevelGroup">
-                <RadioButton Style="{StaticResource Segment}" GroupName="lvl" Content="저장만" Tag="Store" />
-                <RadioButton Style="{StaticResource Segment}" GroupName="lvl" Content="빠름" Tag="Fast" />
-                <RadioButton Style="{StaticResource Segment}" GroupName="lvl" Content="보통" Tag="Normal" />
-                <RadioButton Style="{StaticResource Segment}" GroupName="lvl" Content="최고" Tag="Maximum" />
+                <RadioButton Style="{StaticResource Segment}" GroupName="lvl" Content="{loc:Str Comp_LevelStore}" Tag="Store" />
+                <RadioButton Style="{StaticResource Segment}" GroupName="lvl" Content="{loc:Str Comp_LevelFast}" Tag="Fast" />
+                <RadioButton Style="{StaticResource Segment}" GroupName="lvl" Content="{loc:Str Comp_LevelNormal}" Tag="Normal" />
+                <RadioButton Style="{StaticResource Segment}" GroupName="lvl" Content="{loc:Str Comp_LevelMax}" Tag="Maximum" />
             </UniformGrid>
         </Border>
 
         <!-- F13: password -->
-        <CheckBox x:Name="UsePassword" Content="암호 걸기" Margin="0,14,0,0" Checked="UsePassword_Changed" Unchecked="UsePassword_Changed" />
+        <CheckBox x:Name="UsePassword" Content="{loc:Str Comp_UsePassword}" Margin="0,14,0,0" Checked="UsePassword_Changed" Unchecked="UsePassword_Changed" />
         <StackPanel x:Name="PasswordPanel" Visibility="Collapsed" Margin="22,6,0,0">
             <Grid>
                 <Grid.ColumnDefinitions>
@@ -56,25 +57,25 @@
                     <ColumnDefinition />
                 </Grid.ColumnDefinitions>
                 <StackPanel>
-                    <TextBlock Text="암호" Style="{StaticResource FieldLabel}" />
+                    <TextBlock Text="{loc:Str Comp_Password}" Style="{StaticResource FieldLabel}" />
                     <PasswordBox x:Name="Password1" PasswordChanged="Password_Changed" />
                 </StackPanel>
                 <StackPanel Grid.Column="2">
-                    <TextBlock Text="암호 확인" Style="{StaticResource FieldLabel}" />
+                    <TextBlock Text="{loc:Str Comp_PasswordConfirm}" Style="{StaticResource FieldLabel}" />
                     <PasswordBox x:Name="Password2" PasswordChanged="Password_Changed" />
                 </StackPanel>
             </Grid>
-            <CheckBox x:Name="EncryptNames" Content="파일 이름도 숨기기 (7Z만 가능)" Margin="0,8,0,0" />
+            <CheckBox x:Name="EncryptNames" Content="{loc:Str Comp_EncryptNames}" Margin="0,8,0,0" />
             <TextBlock x:Name="PasswordHint" Style="{StaticResource SubText}" TextWrapping="Wrap" Margin="0,4,0,0" />
         </StackPanel>
 
         <Border Style="{StaticResource Note}" Margin="0,14,0,0">
-            <TextBlock x:Name="SummaryText" Style="{StaticResource SubText}" Text="담길 파일을 세는 중…" />
+            <TextBlock x:Name="SummaryText" Style="{StaticResource SubText}" Text="{loc:Str Comp_Counting}" />
         </Border>
 
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0">
-            <Button Content="압축" Style="{StaticResource PrimaryButton}" IsDefault="True" Click="Ok_Click" />
-            <Button Content="취소" IsCancel="True" Margin="8,0,0,0" />
+            <Button Content="{loc:Str Comp_OkCompress}" Style="{StaticResource PrimaryButton}" IsDefault="True" Click="Ok_Click" />
+            <Button Content="{loc:Str Common_Cancel}" IsCancel="True" Margin="8,0,0,0" />
         </StackPanel>
     </StackPanel>
 </Window>

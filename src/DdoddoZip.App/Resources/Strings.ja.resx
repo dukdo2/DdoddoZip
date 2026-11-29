@@ -1,0 +1,633 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Settings_Title" xml:space="preserve">
+    <value>設定</value>
+  </data>
+  <data name="Settings_Language" xml:space="preserve">
+    <value>言語</value>
+  </data>
+  <data name="Settings_LangAuto" xml:space="preserve">
+    <value>自動（システム言語）</value>
+  </data>
+  <data name="Settings_Theme" xml:space="preserve">
+    <value>テーマ</value>
+  </data>
+  <data name="Settings_ThemeSystem" xml:space="preserve">
+    <value>システム</value>
+  </data>
+  <data name="Settings_ThemeLight" xml:space="preserve">
+    <value>ライト</value>
+  </data>
+  <data name="Settings_ThemeDark" xml:space="preserve">
+    <value>ダーク</value>
+  </data>
+  <data name="Settings_Close" xml:space="preserve">
+    <value>閉じる</value>
+  </data>
+  <data name="Settings_ApplyNote" xml:space="preserve">
+    <value>変更するとすぐに反映されます。</value>
+  </data>
+  <data name="Common_Close" xml:space="preserve">
+    <value>閉じる</value>
+  </data>
+  <data name="Main_DropHint" xml:space="preserve">
+    <value>圧縮するファイルや開く圧縮ファイルをここにドラッグしてください</value>
+  </data>
+  <data name="Main_OpenArchive" xml:space="preserve">
+    <value>圧縮ファイルを開く</value>
+  </data>
+  <data name="Main_NewArchive" xml:space="preserve">
+    <value>新しく圧縮</value>
+  </data>
+  <data name="Main_RecentTitle" xml:space="preserve">
+    <value>最近開いた圧縮ファイル</value>
+  </data>
+  <data name="Main_Support" xml:space="preserve">
+    <value>寄付</value>
+  </data>
+  <data name="Main_SupportTip" xml:space="preserve">
+    <value>DdoddoZip を支援</value>
+  </data>
+  <data name="Main_Settings" xml:space="preserve">
+    <value>設定</value>
+  </data>
+  <data name="Main_SettingsTip" xml:space="preserve">
+    <value>言語・テーマ</value>
+  </data>
+  <data name="Main_About" xml:space="preserve">
+    <value>情報</value>
+  </data>
+  <data name="Main_AboutTip" xml:space="preserve">
+    <value>バージョン・更新・ライセンス</value>
+  </data>
+  <data name="Main_OpenTip" xml:space="preserve">
+    <value>圧縮ファイルを開く (Ctrl+O)</value>
+  </data>
+  <data name="Main_Open" xml:space="preserve">
+    <value>開く</value>
+  </data>
+  <data name="Main_ExtractTip" xml:space="preserve">
+    <value>場所を選んで解凍</value>
+  </data>
+  <data name="Main_Extract" xml:space="preserve">
+    <value>解凍</value>
+  </data>
+  <data name="Main_ExtractHereTip" xml:space="preserve">
+    <value>圧縮ファイルのあるフォルダーに解凍</value>
+  </data>
+  <data name="Main_ExtractHere" xml:space="preserve">
+    <value>ここに解凍</value>
+  </data>
+  <data name="Main_TestTip" xml:space="preserve">
+    <value>解凍せずに破損の有無だけ検査</value>
+  </data>
+  <data name="Main_Test" xml:space="preserve">
+    <value>検査</value>
+  </data>
+  <data name="Main_NewTip" xml:space="preserve">
+    <value>新しい圧縮ファイルを作成</value>
+  </data>
+  <data name="Main_Compress" xml:space="preserve">
+    <value>圧縮</value>
+  </data>
+  <data name="Main_EncodingTip" xml:space="preserve">
+    <value>ZIP のファイル名が文字化けするときに変えてみてください</value>
+  </data>
+  <data name="Main_Encoding" xml:space="preserve">
+    <value>ファイル名エンコード ▾</value>
+  </data>
+  <data name="Main_EncAuto" xml:space="preserve">
+    <value>自動</value>
+  </data>
+  <data name="Main_EncKo" xml:space="preserve">
+    <value>韓国語 (CP949)</value>
+  </data>
+  <data name="Main_EncUtf8" xml:space="preserve">
+    <value>Unicode (UTF-8)</value>
+  </data>
+  <data name="Main_EncJa" xml:space="preserve">
+    <value>日本語 (Shift-JIS)</value>
+  </data>
+  <data name="Main_EncZhCn" xml:space="preserve">
+    <value>簡体字中国語 (GBK)</value>
+  </data>
+  <data name="Main_EncZhTw" xml:space="preserve">
+    <value>繁体字中国語 (Big5)</value>
+  </data>
+  <data name="Main_EncWest" xml:space="preserve">
+    <value>西ヨーロッパ (CP437)</value>
+  </data>
+  <data name="Main_BackTip" xml:space="preserve">
+    <value>戻る (Backspace)</value>
+  </data>
+  <data name="Main_UpTip" xml:space="preserve">
+    <value>上へ</value>
+  </data>
+  <data name="Main_ColName" xml:space="preserve">
+    <value>名前</value>
+  </data>
+  <data name="Main_ColSize" xml:space="preserve">
+    <value>サイズ</value>
+  </data>
+  <data name="Main_ColPacked" xml:space="preserve">
+    <value>圧縮後サイズ</value>
+  </data>
+  <data name="Main_ColType" xml:space="preserve">
+    <value>種類</value>
+  </data>
+  <data name="Main_ColModified" xml:space="preserve">
+    <value>更新日時</value>
+  </data>
+  <data name="Main_UpdatedTo" xml:space="preserve">
+    <value>バージョン {0} に更新しました。</value>
+  </data>
+  <data name="Main_BtnWhatsNew" xml:space="preserve">
+    <value>変更点を見る</value>
+  </data>
+  <data name="Main_WhatsNewTitle" xml:space="preserve">
+    <value>変更点</value>
+  </data>
+  <data name="Main_WhatsNewLoadFail" xml:space="preserve">
+    <value>変更点を読み込めませんでした。インターネット接続を確認してください。</value>
+  </data>
+  <data name="Main_Opening" xml:space="preserve">
+    <value>{0} を開いています</value>
+  </data>
+  <data name="Main_CantOpen" xml:space="preserve">
+    <value>開けません</value>
+  </data>
+  <data name="Main_CantReadFile" xml:space="preserve">
+    <value>ファイルを読み取れませんでした。</value>
+  </data>
+  <data name="Main_TitleWithFile" xml:space="preserve">
+    <value>{0} - DdoddoZip</value>
+  </data>
+  <data name="Main_FileCount" xml:space="preserve">
+    <value>ファイル {0} 個</value>
+  </data>
+  <data name="Main_EncodingManual" xml:space="preserve">
+    <value>エンコード: CP{0}（手動指定）</value>
+  </data>
+  <data name="Main_EncodingAuto" xml:space="preserve">
+    <value>エンコード: 自動（{0}）</value>
+  </data>
+  <data name="Main_HasPassword" xml:space="preserve">
+    <value>🔒 パスワードあり</value>
+  </data>
+  <data name="Main_NoPassword" xml:space="preserve">
+    <value>パスワードなし</value>
+  </data>
+  <data name="Main_FileFolder" xml:space="preserve">
+    <value>ファイル フォルダー</value>
+  </data>
+  <data name="Main_SelectionCount" xml:space="preserve">
+    <value>{0} 件選択 ({1})</value>
+  </data>
+  <data name="Main_Testing" xml:space="preserve">
+    <value>{0} を検査中</value>
+  </data>
+  <data name="Main_TestIncomplete" xml:space="preserve">
+    <value>検査を完了できませんでした</value>
+  </data>
+  <data name="Main_TestResult" xml:space="preserve">
+    <value>検査結果</value>
+  </data>
+  <data name="Main_TestOk" xml:space="preserve">
+    <value>問題はありません。
+ファイル {0} 個をすべて確認しました。</value>
+  </data>
+  <data name="Main_Extracting" xml:space="preserve">
+    <value>{0} を解凍中</value>
+  </data>
+  <data name="Main_ExtractIncomplete" xml:space="preserve">
+    <value>解凍を完了できませんでした</value>
+  </data>
+  <data name="Main_CantOpenFile" xml:space="preserve">
+    <value>ファイルを開けません</value>
+  </data>
+  <data name="Main_NoProgramForFile" xml:space="preserve">
+    <value>このファイルを開くプログラムがありません。</value>
+  </data>
+  <data name="Main_CantExtractOut" xml:space="preserve">
+    <value>取り出せませんでした</value>
+  </data>
+  <data name="Main_PreparingDragOut" xml:space="preserve">
+    <value>ドラッグするファイルを準備中</value>
+  </data>
+  <data name="Main_SelectFilesTitle" xml:space="preserve">
+    <value>圧縮するファイルを選択（フォルダーはウィンドウにドラッグ）</value>
+  </data>
+  <data name="Main_AllFilesFilter" xml:space="preserve">
+    <value>すべてのファイル|*.*</value>
+  </data>
+  <data name="Main_Compressing" xml:space="preserve">
+    <value>{0} を圧縮中</value>
+  </data>
+  <data name="Main_CompressFailed" xml:space="preserve">
+    <value>圧縮できませんでした</value>
+  </data>
+  <data name="Common_Cancel" xml:space="preserve">
+    <value>キャンセル</value>
+  </data>
+  <data name="Comp_Title" xml:space="preserve">
+    <value>圧縮</value>
+  </data>
+  <data name="Comp_NameLabel" xml:space="preserve">
+    <value>圧縮ファイル名</value>
+  </data>
+  <data name="Comp_FolderLabel" xml:space="preserve">
+    <value>保存場所</value>
+  </data>
+  <data name="Comp_Browse" xml:space="preserve">
+    <value>参照…</value>
+  </data>
+  <data name="Comp_FormatLabel" xml:space="preserve">
+    <value>形式</value>
+  </data>
+  <data name="Comp_LevelLabel" xml:space="preserve">
+    <value>圧縮レベル</value>
+  </data>
+  <data name="Comp_LevelStore" xml:space="preserve">
+    <value>保存のみ</value>
+  </data>
+  <data name="Comp_LevelFast" xml:space="preserve">
+    <value>高速</value>
+  </data>
+  <data name="Comp_LevelNormal" xml:space="preserve">
+    <value>標準</value>
+  </data>
+  <data name="Comp_LevelMax" xml:space="preserve">
+    <value>最高</value>
+  </data>
+  <data name="Comp_UsePassword" xml:space="preserve">
+    <value>パスワードを設定</value>
+  </data>
+  <data name="Comp_UsePasswordDisabled" xml:space="preserve">
+    <value>パスワードを設定（ZIP・7Z のみ）</value>
+  </data>
+  <data name="Comp_Password" xml:space="preserve">
+    <value>パスワード</value>
+  </data>
+  <data name="Comp_PasswordConfirm" xml:space="preserve">
+    <value>パスワード確認</value>
+  </data>
+  <data name="Comp_EncryptNames" xml:space="preserve">
+    <value>ファイル名も隠す（7Z のみ）</value>
+  </data>
+  <data name="Comp_Counting" xml:space="preserve">
+    <value>ファイルを数えています…</value>
+  </data>
+  <data name="Comp_OkCompress" xml:space="preserve">
+    <value>圧縮</value>
+  </data>
+  <data name="Comp_Summary" xml:space="preserve">
+    <value>ファイル {0} 個 · 合計 {1}</value>
+  </data>
+  <data name="Comp_HintZipAscii" xml:space="preserve">
+    <value>ZIP のパスワードは英数字と記号のみ使えます。それ以外は 7Z を選んでください。</value>
+  </data>
+  <data name="Comp_HintMismatch" xml:space="preserve">
+    <value>2 つのパスワードが一致しません。</value>
+  </data>
+  <data name="Comp_HintZipInfo" xml:space="preserve">
+    <value>ZIP は AES-256 で暗号化します。ファイル名はパスワードなしでも見えます。</value>
+  </data>
+  <data name="Comp_Hint7zInfo" xml:space="preserve">
+    <value>7Z は AES-256 で暗号化します。</value>
+  </data>
+  <data name="Comp_PickFolder" xml:space="preserve">
+    <value>保存するフォルダーを選択</value>
+  </data>
+  <data name="Comp_InvalidName" xml:space="preserve">
+    <value>圧縮ファイル名に使えない文字が含まれています。</value>
+  </data>
+  <data name="Comp_NoFolder" xml:space="preserve">
+    <value>保存場所のフォルダーがありません。</value>
+  </data>
+  <data name="Comp_EnterPassword" xml:space="preserve">
+    <value>パスワードを入力してください。</value>
+  </data>
+  <data name="Comp_MismatchCheck" xml:space="preserve">
+    <value>2 つのパスワードが一致しません。もう一度確認してください。</value>
+  </data>
+  <data name="Comp_ZipAsciiLong" xml:space="preserve">
+    <value>ZIP のパスワードは英数字と記号のみ使えます。
+他の文字を使うには形式を 7Z に変えてください。</value>
+  </data>
+  <data name="Comp_OverwriteAsk" xml:space="preserve">
+    <value>{0} は既に存在します。
+置き換えますか？</value>
+  </data>
+  <data name="Common_Brand" xml:space="preserve">
+    <value>DdoddoZip</value>
+  </data>
+  <data name="About_Title" xml:space="preserve">
+    <value>DdoddoZip について</value>
+  </data>
+  <data name="About_UpdateSection" xml:space="preserve">
+    <value>更新</value>
+  </data>
+  <data name="About_SupportSection" xml:space="preserve">
+    <value>支援</value>
+  </data>
+  <data name="About_SupportBlurb" xml:space="preserve">
+    <value>お役に立てたら、ぜひ支援で応援してください。</value>
+  </data>
+  <data name="About_KakaoPay" xml:space="preserve">
+    <value>KakaoPay で寄付</value>
+  </data>
+  <data name="About_Repo" xml:space="preserve">
+    <value>GitHub リポジトリ</value>
+  </data>
+  <data name="About_License" xml:space="preserve">
+    <value>ライセンス</value>
+  </data>
+  <data name="About_Report" xml:space="preserve">
+    <value>問題を報告（メール）</value>
+  </data>
+  <data name="About_VersionTagline" xml:space="preserve">
+    <value>バージョン {0} · 広告のない軽量な圧縮ソフト</value>
+  </data>
+  <data name="About_ReportSubject" xml:space="preserve">
+    <value>[DdoddoZip {0}] 問題報告</value>
+  </data>
+  <data name="About_NoProgramForLink" xml:space="preserve">
+    <value>リンクを開くプログラムがありません。</value>
+  </data>
+  <data name="Ext_Title" xml:space="preserve">
+    <value>解凍</value>
+  </data>
+  <data name="Ext_FolderLabel" xml:space="preserve">
+    <value>解凍先</value>
+  </data>
+  <data name="Ext_OpenAfter" xml:space="preserve">
+    <value>解凍後にフォルダーを開く</value>
+  </data>
+  <data name="Ext_OnConflict" xml:space="preserve">
+    <value>同じ名前のファイルがある場合</value>
+  </data>
+  <data name="Ext_Ask" xml:space="preserve">
+    <value>確認する</value>
+  </data>
+  <data name="Ext_Overwrite" xml:space="preserve">
+    <value>上書き</value>
+  </data>
+  <data name="Ext_Skip" xml:space="preserve">
+    <value>スキップ</value>
+  </data>
+  <data name="Ext_Rename" xml:space="preserve">
+    <value>名前を変更</value>
+  </data>
+  <data name="Ext_MakeFolder" xml:space="preserve">
+    <value>圧縮ファイル名でフォルダーを作成（{0}\）</value>
+  </data>
+  <data name="Ext_AllFiles" xml:space="preserve">
+    <value>全 {0} 個を解凍します</value>
+  </data>
+  <data name="Ext_SelectedFiles" xml:space="preserve">
+    <value>選択した {0} 個のみ解凍します（全 {1} 個中）</value>
+  </data>
+  <data name="Ext_PickFolder" xml:space="preserve">
+    <value>解凍先を選択</value>
+  </data>
+  <data name="Ext_FullPath" xml:space="preserve">
+    <value>解凍先をフルパスで入力してください。</value>
+  </data>
+  <data name="Common_Ok" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Err_DetailsDown" xml:space="preserve">
+    <value>詳細 ▾</value>
+  </data>
+  <data name="Err_DetailsUp" xml:space="preserve">
+    <value>詳細 ▴</value>
+  </data>
+  <data name="Err_Unexpected" xml:space="preserve">
+    <value>予期しないエラーが発生しました。</value>
+  </data>
+  <data name="Err_UnexpectedAdvice" xml:space="preserve">
+    <value>問題が続く場合は[詳細]の内容をコピーしてお知らせください。</value>
+  </data>
+  <data name="Err_WrongPassword" xml:space="preserve">
+    <value>パスワードが正しくないため、{0} 個のファイルを解凍できませんでした。</value>
+  </data>
+  <data name="Err_WrongPasswordAdvice" xml:space="preserve">
+    <value>パスワードを確認してからもう一度お試しください。</value>
+  </data>
+  <data name="Err_Blocked" xml:space="preserve">
+    <value>危険なパスを含む {0} 個のファイルをブロックしました。</value>
+  </data>
+  <data name="Err_BlockedAdvice" xml:space="preserve">
+    <value>これらは解凍先の外にファイルを書き込もうとしました。他のファイルは正常に解凍しました。</value>
+  </data>
+  <data name="Err_SaveFail" xml:space="preserve">
+    <value>{0} 個のファイルを保存できませんでした。</value>
+  </data>
+  <data name="Err_SaveFailAdvice" xml:space="preserve">
+    <value>解凍先に書き込む権限があるか、同じファイルが他のプログラムで開かれていないか確認してください。詳しい理由は[詳細]にあります。</value>
+  </data>
+  <data name="Err_Corrupt" xml:space="preserve">
+    <value>圧縮ファイルが破損しているため、{0} 個のファイルを解凍できません。</value>
+  </data>
+  <data name="Err_CorruptAdvice" xml:space="preserve">
+    <value>残りの {0} 個は正常に処理しました。ファイルを再度ダウンロードしてみてください。</value>
+  </data>
+  <data name="Err_LogFailed" xml:space="preserve">
+    <value>[失敗] {0}: {1}</value>
+  </data>
+  <data name="Err_LogBlocked" xml:space="preserve">
+    <value>[ブロック] {0}: 解凍先の外へ出るパス</value>
+  </data>
+  <data name="Ovw_Title" xml:space="preserve">
+    <value>同じ名前のファイルがあります</value>
+  </data>
+  <data name="Ovw_Existing" xml:space="preserve">
+    <value>現在のファイル</value>
+  </data>
+  <data name="Ovw_InArchive" xml:space="preserve">
+    <value>圧縮ファイル内のファイル</value>
+  </data>
+  <data name="Ovw_ApplyAll" xml:space="preserve">
+    <value>残りのファイルすべてに適用</value>
+  </data>
+  <data name="Ovw_InArchiveNewer" xml:space="preserve">
+    <value>圧縮ファイル内のファイル（新しい）</value>
+  </data>
+  <data name="Ovw_ExistingNewer" xml:space="preserve">
+    <value>現在のファイル（新しい）</value>
+  </data>
+  <data name="Pwd_Title" xml:space="preserve">
+    <value>パスワード入力</value>
+  </data>
+  <data name="Pwd_IsProtectedSuffix" xml:space="preserve">
+    <value> はパスワードで保護されています。</value>
+  </data>
+  <data name="Pwd_ShowTip" xml:space="preserve">
+    <value>パスワードを表示</value>
+  </data>
+  <data name="Pwd_Wrong" xml:space="preserve">
+    <value>パスワードが正しくありません。もう一度入力してください。</value>
+  </data>
+  <data name="Notes_InstallNote" xml:space="preserve">
+    <value>インストール時に DdoddoZip は一時的に閉じて再び開きます。管理者の確認画面が出たら[はい]をクリックしてください。</value>
+  </data>
+  <data name="Notes_Later" xml:space="preserve">
+    <value>後で</value>
+  </data>
+  <data name="Notes_UpdateNow" xml:space="preserve">
+    <value>今すぐ更新</value>
+  </data>
+  <data name="Notes_TitleBefore" xml:space="preserve">
+    <value>DdoddoZip {0} の変更点</value>
+  </data>
+  <data name="Notes_TitleAfter" xml:space="preserve">
+    <value>{0} の変更点</value>
+  </data>
+  <data name="Notes_DateFormat" xml:space="preserve">
+    <value>yyyy年M月d日</value>
+  </data>
+  <data name="Prog_Preparing" xml:space="preserve">
+    <value>準備中…</value>
+  </data>
+  <data name="Prog_SpeedEta" xml:space="preserve">
+    <value>{0}/s · 残り {1}</value>
+  </data>
+  <data name="Prog_CancelAsk" xml:space="preserve">
+    <value>作業をキャンセルしますか？
+圧縮中なら作成中の圧縮ファイルは削除され、解凍中なら解凍済みのファイルは残ります。</value>
+  </data>
+  <data name="Prog_Cancelling" xml:space="preserve">
+    <value>キャンセル中…</value>
+  </data>
+  <data name="Common_AllFiles" xml:space="preserve">
+    <value>すべてのファイル</value>
+  </data>
+  <data name="Types_Archives" xml:space="preserve">
+    <value>圧縮ファイル</value>
+  </data>
+  <data name="Fmt_Today" xml:space="preserve">
+    <value>今日</value>
+  </data>
+  <data name="Fmt_Yesterday" xml:space="preserve">
+    <value>昨日</value>
+  </data>
+  <data name="Fmt_DaysAgo" xml:space="preserve">
+    <value>{0} 日前</value>
+  </data>
+  <data name="Fmt_MonthDay" xml:space="preserve">
+    <value>M月d日</value>
+  </data>
+  <data name="Fmt_DurSec" xml:space="preserve">
+    <value>約 {0} 秒</value>
+  </data>
+  <data name="Fmt_DurMinSec" xml:space="preserve">
+    <value>約 {0} 分 {1} 秒</value>
+  </data>
+  <data name="Fmt_DurHourMin" xml:space="preserve">
+    <value>約 {0} 時間 {1} 分</value>
+  </data>
+  <data name="Fmt_FileType" xml:space="preserve">
+    <value>{0} ファイル</value>
+  </data>
+  <data name="Op_IoError" xml:space="preserve">
+    <value>ファイルを読み書きできませんでした。</value>
+  </data>
+  <data name="Op_NotArchive" xml:space="preserve">
+    <value>圧縮ファイルではないか、破損しているか、対応していない形式です。</value>
+  </data>
+  <data name="Op_WrongPassword" xml:space="preserve">
+    <value>パスワードが正しくありません。</value>
+  </data>
+  <data name="Op_EngineMissing" xml:space="preserve">
+    <value>圧縮エンジンファイル（7z.dll）がありません。DdoddoZip を再インストールしてください。</value>
+  </data>
+  <data name="Upd_CheckFailNet" xml:space="preserve">
+    <value>更新を確認できませんでした。インターネット接続を確認してください。</value>
+  </data>
+  <data name="Upd_NotOfficialUrl" xml:space="preserve">
+    <value>公式リポジトリではないアドレスのため、ダウンロードしませんでした。</value>
+  </data>
+  <data name="Upd_NoHash" xml:space="preserve">
+    <value>このリリースにはファイルを確認するハッシュがないため、ダウンロードしませんでした。リポジトリから直接ダウンロードしてください。</value>
+  </data>
+  <data name="Upd_BadFile" xml:space="preserve">
+    <value>受け取ったファイルが正しくないため削除しました。しばらくしてからもう一度お試しください。</value>
+  </data>
+  <data name="Upd_HashDetails" xml:space="preserve">
+    <value>期待した SHA-256: {0}
+受け取ったファイル: {1}</value>
+  </data>
+  <data name="Upd_DownloadFailNet" xml:space="preserve">
+    <value>更新をダウンロードできませんでした。インターネット接続を確認してください。</value>
+  </data>
+  <data name="ShellCmd_ExtractingBatch" xml:space="preserve">
+    <value>({0}/{1}) {2} を解凍中</value>
+  </data>
+  <data name="ShellCmd_ExtractFailNamed" xml:space="preserve">
+    <value>{0}: 解凍を完了できませんでした</value>
+  </data>
+  <data name="App_FatalErrorTitle" xml:space="preserve">
+    <value>DdoddoZip エラー</value>
+  </data>
+  <data name="About_AutoUpdateNote" xml:space="preserve">
+    <value>新しいバージョンが出ると自動的にインストールされます。</value>
+  </data>
+</root>

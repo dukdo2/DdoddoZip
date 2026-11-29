@@ -13,7 +13,7 @@ public static class NamePolicy
     public static string QuickArchiveBaseName(IReadOnlyList<string> paths)
     {
         if (paths.Count == 0)
-            throw new ArgumentException("선택한 항목이 없습니다.", nameof(paths));
+            throw new ArgumentException(CoreStrings.S("Core_NoSelection"), nameof(paths));
 
         if (paths.Count == 1)
             return SingleItemName(paths[0]);
@@ -29,13 +29,13 @@ public static class NamePolicy
         if (Directory.Exists(full))
         {
             var name = Path.GetFileName(full);
-            return string.IsNullOrEmpty(name) ? "압축" : name; // drive root such as "E:\"
+            return string.IsNullOrEmpty(name) ? CoreStrings.S("Core_DefaultArchiveName") : name; // drive root such as "E:\"
         }
 
         var stem = Path.GetFileNameWithoutExtension(full);
         if (string.IsNullOrEmpty(stem))
             stem = Path.GetFileName(full).TrimStart('.'); // ".gitignore" → "gitignore"
-        return string.IsNullOrEmpty(stem) ? "압축" : stem;
+        return string.IsNullOrEmpty(stem) ? CoreStrings.S("Core_DefaultArchiveName") : stem;
     }
 
     /// <summary>"docs.zip", or "docs (2).zip", "docs (3).zip"… when taken.</summary>
@@ -62,7 +62,7 @@ public static class NamePolicy
         var part = stem.LastIndexOf(".part", StringComparison.OrdinalIgnoreCase);
         if (part > 0 && stem[(part + 5)..].All(char.IsAsciiDigit) && stem.Length > part + 5)
             stem = stem[..part];
-        return string.IsNullOrWhiteSpace(stem) ? "압축 풀기" : stem;
+        return string.IsNullOrWhiteSpace(stem) ? CoreStrings.S("Core_DefaultExtractName") : stem;
     }
 
     private static (string Stem, string Ext) SplitExtension(string fileName)

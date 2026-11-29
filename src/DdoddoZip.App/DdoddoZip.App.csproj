@@ -8,6 +8,8 @@
     <RootNamespace>DdoddoZip.App</RootNamespace>
     <ApplicationIcon>Assets\app.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!-- F21: neutral (fallback) resource language is Korean; satellite .resx add en/zh-Hans/es/ja. -->
+    <NeutralLanguage>ko</NeutralLanguage>
     <!-- Precompile for a fast start (used by dotnet publish -r win-x64). -->
     <PublishReadyToRun>true</PublishReadyToRun>
     <TieredPGO>true</TieredPGO>

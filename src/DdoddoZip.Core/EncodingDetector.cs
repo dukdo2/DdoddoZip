@@ -21,10 +21,10 @@ public sealed record NameEncodingInfo(NameEncodingKind Kind, int? CodePage)
 {
     public string Display => Kind switch
     {
-        NameEncodingKind.Ascii => "영문",
+        NameEncodingKind.Ascii => CoreStrings.S("Core_EncAscii"),
         NameEncodingKind.Utf8 => "UTF-8",
-        NameEncodingKind.Legacy => CodePage == 949 ? "CP949 (한국어)" : $"CP{CodePage}",
-        _ => "알 수 없음",
+        NameEncodingKind.Legacy => CodePage == 949 ? CoreStrings.S("Core_EncCp949") : $"CP{CodePage}",
+        _ => CoreStrings.S("Core_EncUnknown"),
     };
 }
 

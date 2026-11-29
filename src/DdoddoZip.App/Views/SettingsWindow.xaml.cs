@@ -1,9 +1,10 @@
 using System.Windows;
+using System.Windows.Controls;
 using DdoddoZip.App.Services;
 
 namespace DdoddoZip.App.Views;
 
-/// <summary>Settings dialog (1.2). Theme now; language is added with the localization work.</summary>
+/// <summary>Settings dialog (1.2): language (F21) and theme (F17). Both apply live on change.</summary>
 public partial class SettingsWindow : Window
 {
     private bool _ready;
@@ -11,6 +12,16 @@ public partial class SettingsWindow : Window
     public SettingsWindow()
     {
         InitializeComponent();
+
+        // Language: select the item whose Tag matches the saved value ("auto" by default).
+        string lang = AppSettings.Current.Language is { Length: > 0 } s ? s : "auto";
+        foreach (ComboBoxItem item in LangBox.Items)
+        {
+            if ((string)item.Tag == lang) { item.IsSelected = true; break; }
+        }
+        if (LangBox.SelectedItem is null) LangBox.SelectedIndex = 0; // fall back to "auto"
+
+        // Theme radio.
         var mode = ThemeManager.FromSetting(AppSettings.Current.Theme);
         (mode switch
         {
@@ -18,6 +29,7 @@ public partial class SettingsWindow : Window
             AppTheme.Dark => ThemeDark,
             _ => ThemeSystem,
         }).IsChecked = true;
+
         _ready = true;
     }
 
@@ -25,6 +37,16 @@ public partial class SettingsWindow : Window
     {
         var w = new SettingsWindow { Owner = owner };
         w.ShowDialog();
+    }
+
+    private void Lang_Changed(object sender, SelectionChangedEventArgs e)
+    {
+        if (!_ready) return;
+        if (LangBox.SelectedItem is not ComboBoxItem item) return;
+        string lang = (string)item.Tag;
+        AppSettings.Current.Language = lang;
+        AppSettings.Current.Save();
+        LocalizationManager.Instance.SetCulture(LocalizationManager.Resolve(lang));
     }
 
     private void Theme_Changed(object sender, RoutedEventArgs e)

@@ -163,7 +163,7 @@ internal sealed class ExtractCallback : IArchiveExtractCallback, ICryptoGetTextP
             if (_writer?.DiskFull is { } diskFull)
             {
                 FatalError = new ArchiveException(ArchiveErrorKind.Io,
-                    $"파일을 쓰지 못했습니다 (디스크 공간이 부족할 수 있습니다): {diskFull.Message}", diskFull);
+                    CoreStrings.S("Core_WriteFailDisk", diskFull.Message), diskFull);
                 return HResult.E_FAIL;
             }
 
@@ -186,7 +186,7 @@ internal sealed class ExtractCallback : IArchiveExtractCallback, ICryptoGetTextP
                     case OverwriteChoice.Overwrite:
                         if (Directory.Exists(full))
                         {
-                            Fail(item.Entry.Path, ArchiveErrorKind.Io, "같은 이름의 폴더가 있어 파일을 만들 수 없습니다");
+                            Fail(item.Entry.Path, ArchiveErrorKind.Io, CoreStrings.S("Core_FolderSameName"));
                             return HResult.S_OK;
                         }
                         var attr = File.GetAttributes(full);
@@ -307,7 +307,7 @@ internal sealed class ExtractCallback : IArchiveExtractCallback, ICryptoGetTextP
             {
                 if (onDisk) TryDelete(path);
                 FatalError = new ArchiveException(ArchiveErrorKind.Io,
-                    $"파일을 쓰지 못했습니다 (디스크 공간이 부족할 수 있습니다): {writeError.Message}", writeError);
+                    CoreStrings.S("Core_WriteFailDisk", writeError.Message), writeError);
                 return HResult.E_FAIL;
             }
 
@@ -330,7 +330,7 @@ internal sealed class ExtractCallback : IArchiveExtractCallback, ICryptoGetTextP
             if (maybePassword)
             {
                 WrongPasswordIndices.Add(_currentIndex);
-                Fail(entry.Path, ArchiveErrorKind.WrongPassword, "암호가 맞지 않습니다");
+                Fail(entry.Path, ArchiveErrorKind.WrongPassword, CoreStrings.S("Core_WrongPassword"));
             }
             else
             {
@@ -395,7 +395,7 @@ internal sealed class ExtractCallback : IArchiveExtractCallback, ICryptoGetTextP
         }
         if (_writer.DiskFull is { } full && FatalError is null)
             FatalError = new ArchiveException(ArchiveErrorKind.Io,
-                $"파일을 쓰지 못했습니다 (디스크 공간이 부족할 수 있습니다): {full.Message}", full);
+                CoreStrings.S("Core_WriteFailDisk", full.Message), full);
     }
 
     /// <summary>
@@ -439,16 +439,16 @@ internal sealed class ExtractCallback : IArchiveExtractCallback, ICryptoGetTextP
 
     private static string Describe(OperationResult r) => r switch
     {
-        OperationResult.UnsupportedMethod => "지원하지 않는 압축 방식입니다",
-        OperationResult.DataError => "데이터가 손상되었습니다",
-        OperationResult.CrcError => "파일 검사값(CRC)이 맞지 않습니다. 손상된 파일입니다",
-        OperationResult.Unavailable => "필요한 데이터를 찾을 수 없습니다 (분할 파일 일부가 없을 수 있습니다)",
-        OperationResult.UnexpectedEnd => "압축 파일이 중간에 끊겼습니다",
-        OperationResult.DataAfterEnd => "압축 파일 끝에 알 수 없는 데이터가 있습니다",
-        OperationResult.IsNotArc => "압축 파일 형식이 아닙니다",
-        OperationResult.HeadersError => "압축 파일 머리 정보가 손상되었습니다",
-        OperationResult.WrongPassword => "암호가 맞지 않습니다",
-        _ => $"알 수 없는 오류 ({(int)r})",
+        OperationResult.UnsupportedMethod => CoreStrings.S("Core_UnsupportedMethod"),
+        OperationResult.DataError => CoreStrings.S("Core_DataError"),
+        OperationResult.CrcError => CoreStrings.S("Core_CrcError"),
+        OperationResult.Unavailable => CoreStrings.S("Core_Unavailable"),
+        OperationResult.UnexpectedEnd => CoreStrings.S("Core_UnexpectedEnd"),
+        OperationResult.DataAfterEnd => CoreStrings.S("Core_DataAfterEnd"),
+        OperationResult.IsNotArc => CoreStrings.S("Core_IsNotArc"),
+        OperationResult.HeadersError => CoreStrings.S("Core_HeadersError"),
+        OperationResult.WrongPassword => CoreStrings.S("Core_WrongPassword"),
+        _ => CoreStrings.S("Core_UnknownError", (int)r),
     };
 }
 
@@ -489,7 +489,7 @@ internal sealed class UpdateCallback(
             foreach (var s in _open)
             {
                 if (s.Error is { } readError)
-                    FatalError ??= new ArchiveException(ArchiveErrorKind.Io, $"파일을 읽는 중 오류가 났습니다: {readError.Message}", readError);
+                    FatalError ??= new ArchiveException(ArchiveErrorKind.Io, CoreStrings.S("Core_ReadError", readError.Message), readError);
                 s.Dispose();
             }
             _open.Clear();
@@ -563,7 +563,7 @@ internal sealed class UpdateCallback(
         catch (Exception e)
         {
             FatalError = new ArchiveException(ArchiveErrorKind.Io,
-                $"파일을 읽을 수 없습니다 (다른 프로그램이 사용 중일 수 있습니다): {item.SourcePath}", e);
+                CoreStrings.S("Core_ReadFailInUse", item.SourcePath), e);
             return HResult.E_FAIL;
         }
     }

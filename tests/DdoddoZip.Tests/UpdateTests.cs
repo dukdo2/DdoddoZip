@@ -64,7 +64,6 @@ public class UpdateTests
     {
         // Touches every static field (version, HTTP client): a bad start-up order once crashed the app.
         Assert.True(UpdateService.Current >= new Version(0, 0, 0));
-        Assert.False(UpdateService.DueForCheck(new AppSettings { AutoCheckUpdates = false }));
     }
 
     [Fact]

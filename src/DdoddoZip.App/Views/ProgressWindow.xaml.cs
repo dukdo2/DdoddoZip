@@ -75,7 +75,7 @@ public partial class ProgressWindow : Window, IProgress<ArchiveProgress>
         {
             var speed = (p.CompletedBytes - first.Bytes) / seconds;
             var left = p.TotalBytes > p.CompletedBytes ? TimeSpan.FromSeconds((p.TotalBytes - p.CompletedBytes) / speed) : TimeSpan.Zero;
-            SpeedText.Text = $"{Fmt.Bytes((ulong)speed)}/s · 남은 시간 {Fmt.Duration(left)}";
+            SpeedText.Text = LocalizationManager.S("Prog_SpeedEta", Fmt.Bytes((ulong)speed), Fmt.Duration(left));
         }
     }
 
@@ -84,12 +84,12 @@ public partial class ProgressWindow : Window, IProgress<ArchiveProgress>
     private void AskCancel()
     {
         if (_cancelRequested) return;
-        var answer = MessageBox.Show(this, "작업을 취소할까요?\n압축 중이면 만들던 압축 파일은 지워지고, 푸는 중이면 이미 푼 파일은 남습니다.", "또또집",
+        var answer = MessageBox.Show(this, LocalizationManager.S("Prog_CancelAsk"), LocalizationManager.S("Common_Brand"),
             MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.No);
         if (answer != MessageBoxResult.Yes) return;
         _cancelRequested = true;
         CancelButton.IsEnabled = false;
-        CancelButton.Content = "취소하는 중…";
+        CancelButton.Content = LocalizationManager.S("Prog_Cancelling");
         Taskbar.ProgressState = TaskbarItemProgressState.Paused;
         CancelRequested?.Invoke();
     }

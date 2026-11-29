@@ -33,7 +33,7 @@ internal sealed class SevenZipLibrary
     {
         var path = Path.Combine(AppContext.BaseDirectory, "7z.dll");
         if (!File.Exists(path))
-            throw new ArchiveException(ArchiveErrorKind.EngineMissing, $"압축 엔진(7z.dll)을 찾을 수 없습니다: {path}");
+            throw new ArchiveException(ArchiveErrorKind.EngineMissing, CoreStrings.S("Core_EngineNotFound", path));
 
         var handle = NativeLibrary.Load(path);
         _createObject = Marshal.GetDelegateForFunctionPointer<CreateObjectFn>(NativeLibrary.GetExport(handle, "CreateObject"));
@@ -77,7 +77,7 @@ internal sealed class SevenZipLibrary
 
     public FormatEntry GetFormat(string name) =>
         Formats.FirstOrDefault(f => f.Name.Equals(name, StringComparison.OrdinalIgnoreCase))
-        ?? throw new ArchiveException(ArchiveErrorKind.Unsupported, $"압축 엔진이 '{name}' 형식을 지원하지 않습니다.");
+        ?? throw new ArchiveException(ArchiveErrorKind.Unsupported, CoreStrings.S("Core_FormatUnsupported", name));
 
     /// <summary>Formats to try for a file: ones matching its extension first, then common formats.</summary>
     public IEnumerable<FormatEntry> GetOpenCandidates(string path)
@@ -104,7 +104,7 @@ internal sealed class SevenZipLibrary
         var iid = typeof(T).GUID;
         int hr = _createObject(ref classId, ref iid, out var ptr);
         if (hr != HResult.S_OK || ptr == IntPtr.Zero)
-            throw new ArchiveException(ArchiveErrorKind.Unsupported, $"압축 엔진 객체를 만들 수 없습니다 (0x{hr:X8}).");
+            throw new ArchiveException(ArchiveErrorKind.Unsupported, CoreStrings.S("Core_CreateObjectFail", $"0x{hr:X8}"));
         try
         {
             return (T)Marshal.GetObjectForIUnknown(ptr);
@@ -126,7 +126,7 @@ internal sealed class SevenZipLibrary
     {
         if (props.Count == 0) return;
         if (handler is not ISetProperties setter)
-            throw new ArchiveException(ArchiveErrorKind.Unsupported, "이 형식은 설정을 바꿀 수 없습니다.");
+            throw new ArchiveException(ArchiveErrorKind.Unsupported, CoreStrings.S("Core_NoSettings"));
 
         var names = props.Select(p => p.Name).ToArray();
         var values = props.Select(p => p.Value).ToArray();
@@ -135,7 +135,7 @@ internal sealed class SevenZipLibrary
         {
             int hr = setter.SetProperties(names, handle.AddrOfPinnedObject(), (uint)values.Length);
             if (hr != HResult.S_OK)
-                throw new ArchiveException(ArchiveErrorKind.Unsupported, $"압축 설정을 적용하지 못했습니다 ({string.Join(", ", names)}, 0x{hr:X8}).");
+                throw new ArchiveException(ArchiveErrorKind.Unsupported, CoreStrings.S("Core_SettingsFail", string.Join(", ", names), $"0x{hr:X8}"));
         }
         finally
         {

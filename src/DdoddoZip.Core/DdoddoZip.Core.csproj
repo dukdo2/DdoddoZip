@@ -4,6 +4,8 @@
     <TargetFramework>net10.0-windows</TargetFramework>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <RootNamespace>DdoddoZip.Core</RootNamespace>
+    <!-- F21: neutral (fallback) resource language is Korean; satellite .resx add en/zh-Hans/es/ja. -->
+    <NeutralLanguage>ko</NeutralLanguage>
   </PropertyGroup>
 
   <ItemGroup>

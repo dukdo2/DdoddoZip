@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Core_WriteFailDisk" xml:space="preserve">
+    <value>ファイルを書き込めませんでした（ディスク容量が不足している可能性があります）: {0}</value>
+  </data>
+  <data name="Core_FolderSameName" xml:space="preserve">
+    <value>同じ名前のフォルダーがあるため、ファイルを作成できません</value>
+  </data>
+  <data name="Core_WrongPassword" xml:space="preserve">
+    <value>パスワードが正しくありません</value>
+  </data>
+  <data name="Core_UnsupportedMethod" xml:space="preserve">
+    <value>対応していない圧縮方式です</value>
+  </data>
+  <data name="Core_DataError" xml:space="preserve">
+    <value>データが破損しています</value>
+  </data>
+  <data name="Core_CrcError" xml:space="preserve">
+    <value>チェックサム（CRC）が一致しません。破損したファイルです</value>
+  </data>
+  <data name="Core_Unavailable" xml:space="preserve">
+    <value>必要なデータが見つかりません（分割ファイルの一部が欠けている可能性があります）</value>
+  </data>
+  <data name="Core_UnexpectedEnd" xml:space="preserve">
+    <value>圧縮ファイルが途中で途切れています</value>
+  </data>
+  <data name="Core_DataAfterEnd" xml:space="preserve">
+    <value>圧縮ファイルの末尾に不明なデータがあります</value>
+  </data>
+  <data name="Core_IsNotArc" xml:space="preserve">
+    <value>圧縮ファイル形式ではありません</value>
+  </data>
+  <data name="Core_HeadersError" xml:space="preserve">
+    <value>圧縮ファイルのヘッダー情報が破損しています</value>
+  </data>
+  <data name="Core_UnknownError" xml:space="preserve">
+    <value>不明なエラー（{0}）</value>
+  </data>
+  <data name="Core_ReadError" xml:space="preserve">
+    <value>ファイルの読み取り中にエラーが発生しました: {0}</value>
+  </data>
+  <data name="Core_ReadFailInUse" xml:space="preserve">
+    <value>ファイルを読み取れませんでした（他のプログラムが使用中の可能性があります）: {0}</value>
+  </data>
+  <data name="Core_NoItems" xml:space="preserve">
+    <value>圧縮する項目がありません。</value>
+  </data>
+  <data name="Core_ZipAsciiPassword" xml:space="preserve">
+    <value>ZIP のパスワードは英数字と記号のみ使えます。他の文字を使うには 7Z 形式を選んでください。</value>
+  </data>
+  <data name="Core_EmptyPassword" xml:space="preserve">
+    <value>パスワードが空です。</value>
+  </data>
+  <data name="Core_ArchiveWriteFailDisk" xml:space="preserve">
+    <value>圧縮ファイルを書き込めませんでした（ディスク容量が不足している可能性があります）: {0}</value>
+  </data>
+  <data name="Core_OutOfMemory" xml:space="preserve">
+    <value>メモリが不足して圧縮できませんでした。他のプログラムを閉じるか、圧縮レベルを下げてもう一度お試しください。</value>
+  </data>
+  <data name="Core_CompressError" xml:space="preserve">
+    <value>圧縮中にエラーが発生しました（{0}）。</value>
+  </data>
+  <data name="Core_NoWholeDrive" xml:space="preserve">
+    <value>ドライブ全体は圧縮できません: {0}</value>
+  </data>
+  <data name="Core_NotFound" xml:space="preserve">
+    <value>ファイルまたはフォルダーが見つかりません: {0}</value>
+  </data>
+  <data name="Core_FolderReadFail" xml:space="preserve">
+    <value>フォルダーを読み取れませんでした: {0} ({1})</value>
+  </data>
+  <data name="Core_FileNotFound" xml:space="preserve">
+    <value>ファイルが見つかりません: {0}</value>
+  </data>
+  <data name="Core_FileReadFail" xml:space="preserve">
+    <value>ファイルを読み取れませんでした: {0}</value>
+  </data>
+  <data name="Core_PasswordNeeded" xml:space="preserve">
+    <value>パスワードが必要か、正しくありません。</value>
+  </data>
+  <data name="Core_NotArchive" xml:space="preserve">
+    <value>圧縮ファイルではないか、破損しているか、対応していない形式です。</value>
+  </data>
+  <data name="Core_InnerTarFail" xml:space="preserve">
+    <value>圧縮ファイル内の TAR を取り出せませんでした。</value>
+  </data>
+  <data name="Core_CantMakeDest" xml:space="preserve">
+    <value>解凍先を作成できませんでした: {0} ({1})</value>
+  </data>
+  <data name="Core_ExtractError" xml:space="preserve">
+    <value>解凍中にエラーが発生しました（{0}）。</value>
+  </data>
+  <data name="Core_NoSelection" xml:space="preserve">
+    <value>選択された項目がありません。</value>
+  </data>
+  <data name="Core_DefaultArchiveName" xml:space="preserve">
+    <value>圧縮</value>
+  </data>
+  <data name="Core_DefaultExtractName" xml:space="preserve">
+    <value>解凍</value>
+  </data>
+  <data name="Core_EngineNotFound" xml:space="preserve">
+    <value>圧縮エンジン（7z.dll）が見つかりません: {0}</value>
+  </data>
+  <data name="Core_FormatUnsupported" xml:space="preserve">
+    <value>圧縮エンジンは '{0}' 形式に対応していません。</value>
+  </data>
+  <data name="Core_CreateObjectFail" xml:space="preserve">
+    <value>圧縮エンジンオブジェクトを作成できませんでした（{0}）。</value>
+  </data>
+  <data name="Core_NoSettings" xml:space="preserve">
+    <value>この形式は設定を変更できません。</value>
+  </data>
+  <data name="Core_SettingsFail" xml:space="preserve">
+    <value>圧縮設定を適用できませんでした（{0}、{1}）。</value>
+  </data>
+  <data name="Core_BlockEscape" xml:space="preserve">
+    <value>圧縮ファイルの外へ出るパス(..)のためブロックしました</value>
+  </data>
+  <data name="Core_BlockEmptyName" xml:space="preserve">
+    <value>名前が空です</value>
+  </data>
+  <data name="Core_BlockOutside" xml:space="preserve">
+    <value>解凍先の外を指すパスのためブロックしました</value>
+  </data>
+  <data name="Core_EncAscii" xml:space="preserve">
+    <value>英数字</value>
+  </data>
+  <data name="Core_EncCp949" xml:space="preserve">
+    <value>CP949（韓国語）</value>
+  </data>
+  <data name="Core_EncUnknown" xml:space="preserve">
+    <value>不明</value>
+  </data>
+</root>

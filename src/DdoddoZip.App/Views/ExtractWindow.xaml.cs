@@ -27,12 +27,12 @@ public partial class ExtractWindow : Window
 
         w.FolderBox.Text = Path.GetDirectoryName(archivePath) ?? "";
         var folderName = NamePolicy.ArchiveBaseName(archivePath);
-        w.MakeFolder.Content = $"압축 파일 이름으로 폴더 만들기 ({folderName}\\)";
+        w.MakeFolder.Content = LocalizationManager.S("Ext_MakeFolder", folderName);
         w.MakeFolder.IsChecked = !singleRoot; // a single top folder would otherwise be nested twice
         w.OpenAfter.IsChecked = AppSettings.Current.OpenFolderAfterExtract;
         w.SummaryText.Text = selectedFiles == totalFiles
-            ? $"전체 {totalFiles:N0}개를 풉니다"
-            : $"선택한 파일 {selectedFiles:N0}개만 풉니다 (전체 {totalFiles:N0}개 중)";
+            ? LocalizationManager.S("Ext_AllFiles", totalFiles.ToString("N0"))
+            : LocalizationManager.S("Ext_SelectedFiles", selectedFiles.ToString("N0"), totalFiles.ToString("N0"));
 
         w.ShowDialog();
         return w._result;
@@ -40,7 +40,7 @@ public partial class ExtractWindow : Window
 
     private void Browse_Click(object sender, RoutedEventArgs e)
     {
-        var dlg = new OpenFolderDialog { Title = "풀 위치 선택", InitialDirectory = FolderBox.Text };
+        var dlg = new OpenFolderDialog { Title = LocalizationManager.S("Ext_PickFolder"), InitialDirectory = FolderBox.Text };
         if (dlg.ShowDialog(this) == true)
             FolderBox.Text = dlg.FolderName;
     }
@@ -50,7 +50,7 @@ public partial class ExtractWindow : Window
         var folder = FolderBox.Text.Trim();
         if (folder.Length == 0 || !Path.IsPathFullyQualified(folder))
         {
-            MessageBox.Show(this, "풀 위치를 전체 경로로 적어 주세요.", "풀기", MessageBoxButton.OK, MessageBoxImage.Warning);
+            MessageBox.Show(this, LocalizationManager.S("Ext_FullPath"), LocalizationManager.S("Ext_Title"), MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
         var tag = OverwriteGroup.Children.OfType<RadioButton>().First(r => r.IsChecked == true).Tag as string;

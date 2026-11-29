@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Core_WriteFailDisk" xml:space="preserve">
+    <value>无法写入文件（磁盘空间可能不足）：{0}</value>
+  </data>
+  <data name="Core_FolderSameName" xml:space="preserve">
+    <value>存在同名文件夹，无法创建文件</value>
+  </data>
+  <data name="Core_WrongPassword" xml:space="preserve">
+    <value>密码不正确</value>
+  </data>
+  <data name="Core_UnsupportedMethod" xml:space="preserve">
+    <value>不支持的压缩方式</value>
+  </data>
+  <data name="Core_DataError" xml:space="preserve">
+    <value>数据已损坏</value>
+  </data>
+  <data name="Core_CrcError" xml:space="preserve">
+    <value>校验值（CRC）不匹配。文件已损坏</value>
+  </data>
+  <data name="Core_Unavailable" xml:space="preserve">
+    <value>找不到所需数据（可能缺少分卷文件的一部分）</value>
+  </data>
+  <data name="Core_UnexpectedEnd" xml:space="preserve">
+    <value>压缩文件意外中断</value>
+  </data>
+  <data name="Core_DataAfterEnd" xml:space="preserve">
+    <value>压缩文件末尾有未知数据</value>
+  </data>
+  <data name="Core_IsNotArc" xml:space="preserve">
+    <value>不是压缩文件格式</value>
+  </data>
+  <data name="Core_HeadersError" xml:space="preserve">
+    <value>压缩文件头信息已损坏</value>
+  </data>
+  <data name="Core_UnknownError" xml:space="preserve">
+    <value>未知错误（{0}）</value>
+  </data>
+  <data name="Core_ReadError" xml:space="preserve">
+    <value>读取文件时出错：{0}</value>
+  </data>
+  <data name="Core_ReadFailInUse" xml:space="preserve">
+    <value>无法读取文件（可能有其他程序正在使用）：{0}</value>
+  </data>
+  <data name="Core_NoItems" xml:space="preserve">
+    <value>没有要压缩的项目。</value>
+  </data>
+  <data name="Core_ZipAsciiPassword" xml:space="preserve">
+    <value>ZIP 密码只能使用字母、数字和符号。要使用其他密码，请选择 7Z 格式。</value>
+  </data>
+  <data name="Core_EmptyPassword" xml:space="preserve">
+    <value>密码为空。</value>
+  </data>
+  <data name="Core_ArchiveWriteFailDisk" xml:space="preserve">
+    <value>无法写入压缩文件（磁盘空间可能不足）：{0}</value>
+  </data>
+  <data name="Core_OutOfMemory" xml:space="preserve">
+    <value>内存不足，无法压缩。请关闭其他程序或降低压缩级别后重试。</value>
+  </data>
+  <data name="Core_CompressError" xml:space="preserve">
+    <value>压缩时出错（{0}）。</value>
+  </data>
+  <data name="Core_NoWholeDrive" xml:space="preserve">
+    <value>无法压缩整个驱动器：{0}</value>
+  </data>
+  <data name="Core_NotFound" xml:space="preserve">
+    <value>找不到文件或文件夹：{0}</value>
+  </data>
+  <data name="Core_FolderReadFail" xml:space="preserve">
+    <value>无法读取文件夹：{0}（{1}）</value>
+  </data>
+  <data name="Core_FileNotFound" xml:space="preserve">
+    <value>找不到文件：{0}</value>
+  </data>
+  <data name="Core_FileReadFail" xml:space="preserve">
+    <value>无法读取文件：{0}</value>
+  </data>
+  <data name="Core_PasswordNeeded" xml:space="preserve">
+    <value>需要密码，或密码不正确。</value>
+  </data>
+  <data name="Core_NotArchive" xml:space="preserve">
+    <value>这不是压缩文件，或者已损坏或格式不受支持。</value>
+  </data>
+  <data name="Core_InnerTarFail" xml:space="preserve">
+    <value>无法提取压缩文件中的 TAR。</value>
+  </data>
+  <data name="Core_CantMakeDest" xml:space="preserve">
+    <value>无法创建解压位置：{0}（{1}）</value>
+  </data>
+  <data name="Core_ExtractError" xml:space="preserve">
+    <value>解压时出错（{0}）。</value>
+  </data>
+  <data name="Core_NoSelection" xml:space="preserve">
+    <value>没有选择任何项目。</value>
+  </data>
+  <data name="Core_DefaultArchiveName" xml:space="preserve">
+    <value>压缩文件</value>
+  </data>
+  <data name="Core_DefaultExtractName" xml:space="preserve">
+    <value>解压</value>
+  </data>
+  <data name="Core_EngineNotFound" xml:space="preserve">
+    <value>找不到压缩引擎（7z.dll）：{0}</value>
+  </data>
+  <data name="Core_FormatUnsupported" xml:space="preserve">
+    <value>压缩引擎不支持 '{0}' 格式。</value>
+  </data>
+  <data name="Core_CreateObjectFail" xml:space="preserve">
+    <value>无法创建压缩引擎对象（{0}）。</value>
+  </data>
+  <data name="Core_NoSettings" xml:space="preserve">
+    <value>此格式的设置无法更改。</value>
+  </data>
+  <data name="Core_SettingsFail" xml:space="preserve">
+    <value>无法应用压缩设置（{0}，{1}）。</value>
+  </data>
+  <data name="Core_BlockEscape" xml:space="preserve">
+    <value>已拦截：路径（..）跳出了压缩文件夹</value>
+  </data>
+  <data name="Core_BlockEmptyName" xml:space="preserve">
+    <value>名称为空</value>
+  </data>
+  <data name="Core_BlockOutside" xml:space="preserve">
+    <value>已拦截：路径指向解压位置之外</value>
+  </data>
+  <data name="Core_EncAscii" xml:space="preserve">
+    <value>英文</value>
+  </data>
+  <data name="Core_EncCp949" xml:space="preserve">
+    <value>CP949（韩语）</value>
+  </data>
+  <data name="Core_EncUnknown" xml:space="preserve">
+    <value>未知</value>
+  </data>
+</root>

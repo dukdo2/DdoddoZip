@@ -49,7 +49,7 @@ public sealed class ArchiveSession : IDisposable
         options ??= new ArchiveOpenOptions();
         path = Path.GetFullPath(path);
         if (!File.Exists(path))
-            throw new ArchiveException(ArchiveErrorKind.Io, $"파일을 찾을 수 없습니다: {path}");
+            throw new ArchiveException(ArchiveErrorKind.Io, CoreStrings.S("Core_FileNotFound", path));
 
         var session = new ArchiveSession(path) { _password = options.Password };
         try
@@ -138,13 +138,13 @@ public sealed class ArchiveSession : IDisposable
                     if (callback.UserCancelled || ct.IsCancellationRequested)
                         throw new OperationCanceledException(ct);
                     if (stream.Error is { } readError)
-                        throw new ArchiveException(ArchiveErrorKind.Io, $"파일을 읽을 수 없습니다: {readError.Message}", readError);
+                        throw new ArchiveException(ArchiveErrorKind.Io, CoreStrings.S("Core_FileReadFail", readError.Message), readError);
 
                     // Encrypted file names (7Z): a wrong password makes Open fail. Ask again.
                     if (callback.PasswordRequested)
                     {
                         if (interaction is null)
-                            throw new ArchiveException(ArchiveErrorKind.WrongPassword, "암호가 필요하거나 맞지 않습니다.");
+                            throw new ArchiveException(ArchiveErrorKind.WrongPassword, CoreStrings.S("Core_PasswordNeeded"));
                         _password = null;
                         wrongBefore = true;
                         continue;
@@ -160,7 +160,7 @@ public sealed class ArchiveSession : IDisposable
         }
 
         stream.Dispose();
-        throw new ArchiveException(ArchiveErrorKind.NotArchive, "압축 파일이 아니거나, 손상되었거나, 지원하지 않는 형식입니다.");
+        throw new ArchiveException(ArchiveErrorKind.NotArchive, CoreStrings.S("Core_NotArchive"));
     }
 
     private static readonly string[] TarCompoundExtensions =
@@ -201,7 +201,7 @@ public sealed class ArchiveSession : IDisposable
             if (hr == HResult.E_ABORT) throw new OperationCanceledException(ct);
             if (cb.FatalError is ArchiveException fatal) throw fatal; // e.g. no space left in the temp folder
             throw new ArchiveException(ArchiveErrorKind.Corrupted,
-                result.Failures.FirstOrDefault()?.Message ?? "압축 파일 안의 TAR를 꺼내지 못했습니다.", cb.FatalError);
+                result.Failures.FirstOrDefault()?.Message ?? CoreStrings.S("Core_InnerTarFail"), cb.FatalError);
         }
         return temp;
     }
@@ -294,7 +294,7 @@ public sealed class ArchiveSession : IDisposable
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException)
         {
-            throw new ArchiveException(ArchiveErrorKind.Io, $"풀 위치를 만들 수 없습니다: {root} ({e.Message})", e);
+            throw new ArchiveException(ArchiveErrorKind.Io, CoreStrings.S("Core_CantMakeDest", root, e.Message), e);
         }
 
         Run(plan, testMode: false, options.Overwrite, options.Password, interaction, progress, result, ct);
@@ -344,7 +344,7 @@ public sealed class ArchiveSession : IDisposable
             if (cb.FatalError is not null)
                 throw new ArchiveException(ArchiveErrorKind.Unknown, cb.FatalError.Message, cb.FatalError);
             if (hr != HResult.S_OK && hr != HResult.S_FALSE)
-                throw new ArchiveException(ArchiveErrorKind.Corrupted, $"압축을 푸는 중 오류가 났습니다 (0x{hr:X8}).");
+                throw new ArchiveException(ArchiveErrorKind.Corrupted, CoreStrings.S("Core_ExtractError", $"0x{hr:X8}"));
 
             password = cb.Password;
             if (cb.WrongPasswordIndices.Count == 0 || interaction is null)

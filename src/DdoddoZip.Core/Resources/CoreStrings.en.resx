@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Core_WriteFailDisk" xml:space="preserve">
+    <value>Couldn't write the file (the disk may be full): {0}</value>
+  </data>
+  <data name="Core_FolderSameName" xml:space="preserve">
+    <value>A folder with the same name exists, so the file can't be created</value>
+  </data>
+  <data name="Core_WrongPassword" xml:space="preserve">
+    <value>The password is wrong</value>
+  </data>
+  <data name="Core_UnsupportedMethod" xml:space="preserve">
+    <value>Unsupported compression method</value>
+  </data>
+  <data name="Core_DataError" xml:space="preserve">
+    <value>The data is corrupted</value>
+  </data>
+  <data name="Core_CrcError" xml:space="preserve">
+    <value>The checksum (CRC) doesn't match. The file is damaged</value>
+  </data>
+  <data name="Core_Unavailable" xml:space="preserve">
+    <value>Required data is missing (a split-archive part may be missing)</value>
+  </data>
+  <data name="Core_UnexpectedEnd" xml:space="preserve">
+    <value>The archive is truncated</value>
+  </data>
+  <data name="Core_DataAfterEnd" xml:space="preserve">
+    <value>There is unknown data at the end of the archive</value>
+  </data>
+  <data name="Core_IsNotArc" xml:space="preserve">
+    <value>This isn't an archive format</value>
+  </data>
+  <data name="Core_HeadersError" xml:space="preserve">
+    <value>The archive header is corrupted</value>
+  </data>
+  <data name="Core_UnknownError" xml:space="preserve">
+    <value>Unknown error ({0})</value>
+  </data>
+  <data name="Core_ReadError" xml:space="preserve">
+    <value>An error occurred while reading a file: {0}</value>
+  </data>
+  <data name="Core_ReadFailInUse" xml:space="preserve">
+    <value>Couldn't read the file (another program may be using it): {0}</value>
+  </data>
+  <data name="Core_NoItems" xml:space="preserve">
+    <value>There are no items to compress.</value>
+  </data>
+  <data name="Core_ZipAsciiPassword" xml:space="preserve">
+    <value>ZIP passwords can only use letters, digits and symbols. To use another password, choose the 7Z format.</value>
+  </data>
+  <data name="Core_EmptyPassword" xml:space="preserve">
+    <value>The password is empty.</value>
+  </data>
+  <data name="Core_ArchiveWriteFailDisk" xml:space="preserve">
+    <value>Couldn't write the archive (the disk may be full): {0}</value>
+  </data>
+  <data name="Core_OutOfMemory" xml:space="preserve">
+    <value>Not enough memory to compress. Close other programs or lower the compression level and try again.</value>
+  </data>
+  <data name="Core_CompressError" xml:space="preserve">
+    <value>An error occurred while compressing ({0}).</value>
+  </data>
+  <data name="Core_NoWholeDrive" xml:space="preserve">
+    <value>A whole drive can't be compressed: {0}</value>
+  </data>
+  <data name="Core_NotFound" xml:space="preserve">
+    <value>Couldn't find the file or folder: {0}</value>
+  </data>
+  <data name="Core_FolderReadFail" xml:space="preserve">
+    <value>Couldn't read the folder: {0} ({1})</value>
+  </data>
+  <data name="Core_FileNotFound" xml:space="preserve">
+    <value>Couldn't find the file: {0}</value>
+  </data>
+  <data name="Core_FileReadFail" xml:space="preserve">
+    <value>Couldn't read the file: {0}</value>
+  </data>
+  <data name="Core_PasswordNeeded" xml:space="preserve">
+    <value>A password is needed, or the password is wrong.</value>
+  </data>
+  <data name="Core_NotArchive" xml:space="preserve">
+    <value>This isn't an archive, or it's damaged or in an unsupported format.</value>
+  </data>
+  <data name="Core_InnerTarFail" xml:space="preserve">
+    <value>Couldn't extract the TAR inside the archive.</value>
+  </data>
+  <data name="Core_CantMakeDest" xml:space="preserve">
+    <value>Couldn't create the extract location: {0} ({1})</value>
+  </data>
+  <data name="Core_ExtractError" xml:space="preserve">
+    <value>An error occurred while extracting ({0}).</value>
+  </data>
+  <data name="Core_NoSelection" xml:space="preserve">
+    <value>No items are selected.</value>
+  </data>
+  <data name="Core_DefaultArchiveName" xml:space="preserve">
+    <value>Archive</value>
+  </data>
+  <data name="Core_DefaultExtractName" xml:space="preserve">
+    <value>Extracted</value>
+  </data>
+  <data name="Core_EngineNotFound" xml:space="preserve">
+    <value>Couldn't find the compression engine (7z.dll): {0}</value>
+  </data>
+  <data name="Core_FormatUnsupported" xml:space="preserve">
+    <value>The compression engine doesn't support the '{0}' format.</value>
+  </data>
+  <data name="Core_CreateObjectFail" xml:space="preserve">
+    <value>Couldn't create the compression engine object ({0}).</value>
+  </data>
+  <data name="Core_NoSettings" xml:space="preserve">
+    <value>This format's settings can't be changed.</value>
+  </data>
+  <data name="Core_SettingsFail" xml:space="preserve">
+    <value>Couldn't apply the compression settings ({0}, {1}).</value>
+  </data>
+  <data name="Core_BlockEscape" xml:space="preserve">
+    <value>Blocked: the path (..) escapes outside the archive folder</value>
+  </data>
+  <data name="Core_BlockEmptyName" xml:space="preserve">
+    <value>The name is empty</value>
+  </data>
+  <data name="Core_BlockOutside" xml:space="preserve">
+    <value>Blocked: the path points outside the extract location</value>
+  </data>
+  <data name="Core_EncAscii" xml:space="preserve">
+    <value>English</value>
+  </data>
+  <data name="Core_EncCp949" xml:space="preserve">
+    <value>CP949 (Korean)</value>
+  </data>
+  <data name="Core_EncUnknown" xml:space="preserve">
+    <value>Unknown</value>
+  </data>
+</root>

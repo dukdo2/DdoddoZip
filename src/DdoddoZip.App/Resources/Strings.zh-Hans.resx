@@ -1,0 +1,633 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Settings_Title" xml:space="preserve">
+    <value>设置</value>
+  </data>
+  <data name="Settings_Language" xml:space="preserve">
+    <value>语言</value>
+  </data>
+  <data name="Settings_LangAuto" xml:space="preserve">
+    <value>自动（系统语言）</value>
+  </data>
+  <data name="Settings_Theme" xml:space="preserve">
+    <value>主题</value>
+  </data>
+  <data name="Settings_ThemeSystem" xml:space="preserve">
+    <value>系统</value>
+  </data>
+  <data name="Settings_ThemeLight" xml:space="preserve">
+    <value>浅色</value>
+  </data>
+  <data name="Settings_ThemeDark" xml:space="preserve">
+    <value>深色</value>
+  </data>
+  <data name="Settings_Close" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="Settings_ApplyNote" xml:space="preserve">
+    <value>更改会立即生效。</value>
+  </data>
+  <data name="Common_Close" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="Main_DropHint" xml:space="preserve">
+    <value>将要压缩的文件或要打开的压缩文件拖放到这里</value>
+  </data>
+  <data name="Main_OpenArchive" xml:space="preserve">
+    <value>打开压缩文件</value>
+  </data>
+  <data name="Main_NewArchive" xml:space="preserve">
+    <value>新建压缩</value>
+  </data>
+  <data name="Main_RecentTitle" xml:space="preserve">
+    <value>最近打开的压缩文件</value>
+  </data>
+  <data name="Main_Support" xml:space="preserve">
+    <value>赞助</value>
+  </data>
+  <data name="Main_SupportTip" xml:space="preserve">
+    <value>赞助 DdoddoZip</value>
+  </data>
+  <data name="Main_Settings" xml:space="preserve">
+    <value>设置</value>
+  </data>
+  <data name="Main_SettingsTip" xml:space="preserve">
+    <value>语言、主题</value>
+  </data>
+  <data name="Main_About" xml:space="preserve">
+    <value>关于</value>
+  </data>
+  <data name="Main_AboutTip" xml:space="preserve">
+    <value>版本、更新、许可</value>
+  </data>
+  <data name="Main_OpenTip" xml:space="preserve">
+    <value>打开压缩文件 (Ctrl+O)</value>
+  </data>
+  <data name="Main_Open" xml:space="preserve">
+    <value>打开</value>
+  </data>
+  <data name="Main_ExtractTip" xml:space="preserve">
+    <value>选择位置后解压</value>
+  </data>
+  <data name="Main_Extract" xml:space="preserve">
+    <value>解压</value>
+  </data>
+  <data name="Main_ExtractHereTip" xml:space="preserve">
+    <value>解压到压缩文件所在的文件夹</value>
+  </data>
+  <data name="Main_ExtractHere" xml:space="preserve">
+    <value>解压到此处</value>
+  </data>
+  <data name="Main_TestTip" xml:space="preserve">
+    <value>不解压，仅检查是否损坏</value>
+  </data>
+  <data name="Main_Test" xml:space="preserve">
+    <value>检查</value>
+  </data>
+  <data name="Main_NewTip" xml:space="preserve">
+    <value>创建新的压缩文件</value>
+  </data>
+  <data name="Main_Compress" xml:space="preserve">
+    <value>压缩</value>
+  </data>
+  <data name="Main_EncodingTip" xml:space="preserve">
+    <value>当 ZIP 文件名显示乱码时试试更改</value>
+  </data>
+  <data name="Main_Encoding" xml:space="preserve">
+    <value>文件名编码 ▾</value>
+  </data>
+  <data name="Main_EncAuto" xml:space="preserve">
+    <value>自动</value>
+  </data>
+  <data name="Main_EncKo" xml:space="preserve">
+    <value>韩语 (CP949)</value>
+  </data>
+  <data name="Main_EncUtf8" xml:space="preserve">
+    <value>Unicode (UTF-8)</value>
+  </data>
+  <data name="Main_EncJa" xml:space="preserve">
+    <value>日语 (Shift-JIS)</value>
+  </data>
+  <data name="Main_EncZhCn" xml:space="preserve">
+    <value>简体中文 (GBK)</value>
+  </data>
+  <data name="Main_EncZhTw" xml:space="preserve">
+    <value>繁体中文 (Big5)</value>
+  </data>
+  <data name="Main_EncWest" xml:space="preserve">
+    <value>西欧 (CP437)</value>
+  </data>
+  <data name="Main_BackTip" xml:space="preserve">
+    <value>后退 (Backspace)</value>
+  </data>
+  <data name="Main_UpTip" xml:space="preserve">
+    <value>向上</value>
+  </data>
+  <data name="Main_ColName" xml:space="preserve">
+    <value>名称</value>
+  </data>
+  <data name="Main_ColSize" xml:space="preserve">
+    <value>大小</value>
+  </data>
+  <data name="Main_ColPacked" xml:space="preserve">
+    <value>压缩后大小</value>
+  </data>
+  <data name="Main_ColType" xml:space="preserve">
+    <value>类型</value>
+  </data>
+  <data name="Main_ColModified" xml:space="preserve">
+    <value>修改日期</value>
+  </data>
+  <data name="Main_UpdatedTo" xml:space="preserve">
+    <value>已更新到 {0} 版本。</value>
+  </data>
+  <data name="Main_BtnWhatsNew" xml:space="preserve">
+    <value>查看更新内容</value>
+  </data>
+  <data name="Main_WhatsNewTitle" xml:space="preserve">
+    <value>更新内容</value>
+  </data>
+  <data name="Main_WhatsNewLoadFail" xml:space="preserve">
+    <value>无法加载更新内容。请检查网络连接。</value>
+  </data>
+  <data name="Main_Opening" xml:space="preserve">
+    <value>正在打开 {0}</value>
+  </data>
+  <data name="Main_CantOpen" xml:space="preserve">
+    <value>无法打开</value>
+  </data>
+  <data name="Main_CantReadFile" xml:space="preserve">
+    <value>无法读取文件。</value>
+  </data>
+  <data name="Main_TitleWithFile" xml:space="preserve">
+    <value>{0} - DdoddoZip</value>
+  </data>
+  <data name="Main_FileCount" xml:space="preserve">
+    <value>{0} 个文件</value>
+  </data>
+  <data name="Main_EncodingManual" xml:space="preserve">
+    <value>编码：CP{0}（手动指定）</value>
+  </data>
+  <data name="Main_EncodingAuto" xml:space="preserve">
+    <value>编码：自动（{0}）</value>
+  </data>
+  <data name="Main_HasPassword" xml:space="preserve">
+    <value>🔒 有密码</value>
+  </data>
+  <data name="Main_NoPassword" xml:space="preserve">
+    <value>无密码</value>
+  </data>
+  <data name="Main_FileFolder" xml:space="preserve">
+    <value>文件夹</value>
+  </data>
+  <data name="Main_SelectionCount" xml:space="preserve">
+    <value>已选择 {0} 项（{1}）</value>
+  </data>
+  <data name="Main_Testing" xml:space="preserve">
+    <value>正在检查 {0}</value>
+  </data>
+  <data name="Main_TestIncomplete" xml:space="preserve">
+    <value>未能完成检查</value>
+  </data>
+  <data name="Main_TestResult" xml:space="preserve">
+    <value>检查结果</value>
+  </data>
+  <data name="Main_TestOk" xml:space="preserve">
+    <value>未发现问题。
+已检查全部 {0} 个文件。</value>
+  </data>
+  <data name="Main_Extracting" xml:space="preserve">
+    <value>正在解压 {0}</value>
+  </data>
+  <data name="Main_ExtractIncomplete" xml:space="preserve">
+    <value>未能完成解压</value>
+  </data>
+  <data name="Main_CantOpenFile" xml:space="preserve">
+    <value>无法打开文件</value>
+  </data>
+  <data name="Main_NoProgramForFile" xml:space="preserve">
+    <value>没有可以打开此文件的程序。</value>
+  </data>
+  <data name="Main_CantExtractOut" xml:space="preserve">
+    <value>无法取出</value>
+  </data>
+  <data name="Main_PreparingDragOut" xml:space="preserve">
+    <value>正在准备要拖出的文件</value>
+  </data>
+  <data name="Main_SelectFilesTitle" xml:space="preserve">
+    <value>选择要压缩的文件（文件夹请拖到窗口）</value>
+  </data>
+  <data name="Main_AllFilesFilter" xml:space="preserve">
+    <value>所有文件|*.*</value>
+  </data>
+  <data name="Main_Compressing" xml:space="preserve">
+    <value>正在压缩 {0}</value>
+  </data>
+  <data name="Main_CompressFailed" xml:space="preserve">
+    <value>压缩失败</value>
+  </data>
+  <data name="Common_Cancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="Comp_Title" xml:space="preserve">
+    <value>压缩</value>
+  </data>
+  <data name="Comp_NameLabel" xml:space="preserve">
+    <value>压缩文件名</value>
+  </data>
+  <data name="Comp_FolderLabel" xml:space="preserve">
+    <value>保存位置</value>
+  </data>
+  <data name="Comp_Browse" xml:space="preserve">
+    <value>浏览…</value>
+  </data>
+  <data name="Comp_FormatLabel" xml:space="preserve">
+    <value>格式</value>
+  </data>
+  <data name="Comp_LevelLabel" xml:space="preserve">
+    <value>压缩级别</value>
+  </data>
+  <data name="Comp_LevelStore" xml:space="preserve">
+    <value>仅存储</value>
+  </data>
+  <data name="Comp_LevelFast" xml:space="preserve">
+    <value>快速</value>
+  </data>
+  <data name="Comp_LevelNormal" xml:space="preserve">
+    <value>普通</value>
+  </data>
+  <data name="Comp_LevelMax" xml:space="preserve">
+    <value>最高</value>
+  </data>
+  <data name="Comp_UsePassword" xml:space="preserve">
+    <value>设置密码</value>
+  </data>
+  <data name="Comp_UsePasswordDisabled" xml:space="preserve">
+    <value>设置密码（仅 ZIP、7Z）</value>
+  </data>
+  <data name="Comp_Password" xml:space="preserve">
+    <value>密码</value>
+  </data>
+  <data name="Comp_PasswordConfirm" xml:space="preserve">
+    <value>确认密码</value>
+  </data>
+  <data name="Comp_EncryptNames" xml:space="preserve">
+    <value>同时隐藏文件名（仅 7Z）</value>
+  </data>
+  <data name="Comp_Counting" xml:space="preserve">
+    <value>正在统计文件…</value>
+  </data>
+  <data name="Comp_OkCompress" xml:space="preserve">
+    <value>压缩</value>
+  </data>
+  <data name="Comp_Summary" xml:space="preserve">
+    <value>{0} 个文件 · 共 {1}</value>
+  </data>
+  <data name="Comp_HintZipAscii" xml:space="preserve">
+    <value>ZIP 密码只能使用字母、数字和符号。要用非 ASCII 密码请选择 7Z。</value>
+  </data>
+  <data name="Comp_HintMismatch" xml:space="preserve">
+    <value>两个密码不一致。</value>
+  </data>
+  <data name="Comp_HintZipInfo" xml:space="preserve">
+    <value>ZIP 使用 AES-256 加密。文件名在没有密码时也可见。</value>
+  </data>
+  <data name="Comp_Hint7zInfo" xml:space="preserve">
+    <value>7Z 使用 AES-256 加密。</value>
+  </data>
+  <data name="Comp_PickFolder" xml:space="preserve">
+    <value>选择保存文件夹</value>
+  </data>
+  <data name="Comp_InvalidName" xml:space="preserve">
+    <value>压缩文件名包含无法使用的字符。</value>
+  </data>
+  <data name="Comp_NoFolder" xml:space="preserve">
+    <value>保存位置的文件夹不存在。</value>
+  </data>
+  <data name="Comp_EnterPassword" xml:space="preserve">
+    <value>请输入密码。</value>
+  </data>
+  <data name="Comp_MismatchCheck" xml:space="preserve">
+    <value>两个密码不一致。请再次确认。</value>
+  </data>
+  <data name="Comp_ZipAsciiLong" xml:space="preserve">
+    <value>ZIP 密码只能使用字母、数字和符号。
+要使用其他密码，请将格式改为 7Z。</value>
+  </data>
+  <data name="Comp_OverwriteAsk" xml:space="preserve">
+    <value>{0} 已存在。
+要替换吗？</value>
+  </data>
+  <data name="Common_Brand" xml:space="preserve">
+    <value>DdoddoZip</value>
+  </data>
+  <data name="About_Title" xml:space="preserve">
+    <value>关于 DdoddoZip</value>
+  </data>
+  <data name="About_UpdateSection" xml:space="preserve">
+    <value>更新</value>
+  </data>
+  <data name="About_SupportSection" xml:space="preserve">
+    <value>赞助</value>
+  </data>
+  <data name="About_SupportBlurb" xml:space="preserve">
+    <value>如果 DdoddoZip 对你有帮助，欢迎赞助支持。</value>
+  </data>
+  <data name="About_KakaoPay" xml:space="preserve">
+    <value>通过 KakaoPay 赞助</value>
+  </data>
+  <data name="About_Repo" xml:space="preserve">
+    <value>GitHub 仓库</value>
+  </data>
+  <data name="About_License" xml:space="preserve">
+    <value>许可证</value>
+  </data>
+  <data name="About_Report" xml:space="preserve">
+    <value>报告问题（邮件）</value>
+  </data>
+  <data name="About_VersionTagline" xml:space="preserve">
+    <value>版本 {0} · 轻巧无广告的压缩工具</value>
+  </data>
+  <data name="About_ReportSubject" xml:space="preserve">
+    <value>[DdoddoZip {0}] 问题报告</value>
+  </data>
+  <data name="About_NoProgramForLink" xml:space="preserve">
+    <value>没有可以打开链接的程序。</value>
+  </data>
+  <data name="Ext_Title" xml:space="preserve">
+    <value>解压</value>
+  </data>
+  <data name="Ext_FolderLabel" xml:space="preserve">
+    <value>解压位置</value>
+  </data>
+  <data name="Ext_OpenAfter" xml:space="preserve">
+    <value>解压后打开文件夹</value>
+  </data>
+  <data name="Ext_OnConflict" xml:space="preserve">
+    <value>如果存在同名文件</value>
+  </data>
+  <data name="Ext_Ask" xml:space="preserve">
+    <value>询问</value>
+  </data>
+  <data name="Ext_Overwrite" xml:space="preserve">
+    <value>覆盖</value>
+  </data>
+  <data name="Ext_Skip" xml:space="preserve">
+    <value>跳过</value>
+  </data>
+  <data name="Ext_Rename" xml:space="preserve">
+    <value>重命名</value>
+  </data>
+  <data name="Ext_MakeFolder" xml:space="preserve">
+    <value>以压缩文件名创建文件夹（{0}\）</value>
+  </data>
+  <data name="Ext_AllFiles" xml:space="preserve">
+    <value>解压全部 {0} 个文件</value>
+  </data>
+  <data name="Ext_SelectedFiles" xml:space="preserve">
+    <value>仅解压选中的 {0} 个文件（共 {1} 个）</value>
+  </data>
+  <data name="Ext_PickFolder" xml:space="preserve">
+    <value>选择解压位置</value>
+  </data>
+  <data name="Ext_FullPath" xml:space="preserve">
+    <value>请输入完整的解压路径。</value>
+  </data>
+  <data name="Common_Ok" xml:space="preserve">
+    <value>确定</value>
+  </data>
+  <data name="Err_DetailsDown" xml:space="preserve">
+    <value>详情 ▾</value>
+  </data>
+  <data name="Err_DetailsUp" xml:space="preserve">
+    <value>详情 ▴</value>
+  </data>
+  <data name="Err_Unexpected" xml:space="preserve">
+    <value>发生了意外错误。</value>
+  </data>
+  <data name="Err_UnexpectedAdvice" xml:space="preserve">
+    <value>如果问题持续，请复制[详情]内容告诉我们。</value>
+  </data>
+  <data name="Err_WrongPassword" xml:space="preserve">
+    <value>密码不正确，{0} 个文件未能解压。</value>
+  </data>
+  <data name="Err_WrongPasswordAdvice" xml:space="preserve">
+    <value>请确认密码后重试。</value>
+  </data>
+  <data name="Err_Blocked" xml:space="preserve">
+    <value>已拦截 {0} 个包含危险路径的文件。</value>
+  </data>
+  <data name="Err_BlockedAdvice" xml:space="preserve">
+    <value>这些项目试图写入解压文件夹之外。其余文件已正常解压。</value>
+  </data>
+  <data name="Err_SaveFail" xml:space="preserve">
+    <value>{0} 个文件未能保存。</value>
+  </data>
+  <data name="Err_SaveFailAdvice" xml:space="preserve">
+    <value>请检查你是否有权限写入解压位置，以及这些文件是否在其他程序中打开。详细原因见[详情]。</value>
+  </data>
+  <data name="Err_Corrupt" xml:space="preserve">
+    <value>压缩文件已损坏，{0} 个文件无法解压。</value>
+  </data>
+  <data name="Err_CorruptAdvice" xml:space="preserve">
+    <value>其余 {0} 个已正常处理。请尝试重新下载文件。</value>
+  </data>
+  <data name="Err_LogFailed" xml:space="preserve">
+    <value>[失败] {0}：{1}</value>
+  </data>
+  <data name="Err_LogBlocked" xml:space="preserve">
+    <value>[已拦截] {0}：超出解压位置的路径</value>
+  </data>
+  <data name="Ovw_Title" xml:space="preserve">
+    <value>存在同名文件</value>
+  </data>
+  <data name="Ovw_Existing" xml:space="preserve">
+    <value>现有文件</value>
+  </data>
+  <data name="Ovw_InArchive" xml:space="preserve">
+    <value>压缩文件中的文件</value>
+  </data>
+  <data name="Ovw_ApplyAll" xml:space="preserve">
+    <value>应用于其余所有文件</value>
+  </data>
+  <data name="Ovw_InArchiveNewer" xml:space="preserve">
+    <value>压缩文件中的文件（更新）</value>
+  </data>
+  <data name="Ovw_ExistingNewer" xml:space="preserve">
+    <value>现有文件（更新）</value>
+  </data>
+  <data name="Pwd_Title" xml:space="preserve">
+    <value>输入密码</value>
+  </data>
+  <data name="Pwd_IsProtectedSuffix" xml:space="preserve">
+    <value> 已设置密码。</value>
+  </data>
+  <data name="Pwd_ShowTip" xml:space="preserve">
+    <value>显示密码</value>
+  </data>
+  <data name="Pwd_Wrong" xml:space="preserve">
+    <value>密码不正确。请重新输入。</value>
+  </data>
+  <data name="Notes_InstallNote" xml:space="preserve">
+    <value>安装时 DdoddoZip 会短暂关闭并重新打开。如果出现管理员确认窗口，请点击[是]。</value>
+  </data>
+  <data name="Notes_Later" xml:space="preserve">
+    <value>稍后</value>
+  </data>
+  <data name="Notes_UpdateNow" xml:space="preserve">
+    <value>立即更新</value>
+  </data>
+  <data name="Notes_TitleBefore" xml:space="preserve">
+    <value>DdoddoZip {0} 更新内容</value>
+  </data>
+  <data name="Notes_TitleAfter" xml:space="preserve">
+    <value>{0} 的更新内容</value>
+  </data>
+  <data name="Notes_DateFormat" xml:space="preserve">
+    <value>yyyy年M月d日</value>
+  </data>
+  <data name="Prog_Preparing" xml:space="preserve">
+    <value>准备中…</value>
+  </data>
+  <data name="Prog_SpeedEta" xml:space="preserve">
+    <value>{0}/s · 剩余 {1}</value>
+  </data>
+  <data name="Prog_CancelAsk" xml:space="preserve">
+    <value>要取消此任务吗？
+如果正在压缩，正在生成的压缩文件将被删除；如果正在解压，已解压的文件将保留。</value>
+  </data>
+  <data name="Prog_Cancelling" xml:space="preserve">
+    <value>正在取消…</value>
+  </data>
+  <data name="Common_AllFiles" xml:space="preserve">
+    <value>所有文件</value>
+  </data>
+  <data name="Types_Archives" xml:space="preserve">
+    <value>压缩文件</value>
+  </data>
+  <data name="Fmt_Today" xml:space="preserve">
+    <value>今天</value>
+  </data>
+  <data name="Fmt_Yesterday" xml:space="preserve">
+    <value>昨天</value>
+  </data>
+  <data name="Fmt_DaysAgo" xml:space="preserve">
+    <value>{0} 天前</value>
+  </data>
+  <data name="Fmt_MonthDay" xml:space="preserve">
+    <value>M月d日</value>
+  </data>
+  <data name="Fmt_DurSec" xml:space="preserve">
+    <value>约 {0} 秒</value>
+  </data>
+  <data name="Fmt_DurMinSec" xml:space="preserve">
+    <value>约 {0} 分 {1} 秒</value>
+  </data>
+  <data name="Fmt_DurHourMin" xml:space="preserve">
+    <value>约 {0} 小时 {1} 分</value>
+  </data>
+  <data name="Fmt_FileType" xml:space="preserve">
+    <value>{0} 文件</value>
+  </data>
+  <data name="Op_IoError" xml:space="preserve">
+    <value>无法读取或写入文件。</value>
+  </data>
+  <data name="Op_NotArchive" xml:space="preserve">
+    <value>这不是压缩文件，或者已损坏或格式不受支持。</value>
+  </data>
+  <data name="Op_WrongPassword" xml:space="preserve">
+    <value>密码不正确。</value>
+  </data>
+  <data name="Op_EngineMissing" xml:space="preserve">
+    <value>压缩引擎文件（7z.dll）缺失。请重新安装 DdoddoZip。</value>
+  </data>
+  <data name="Upd_CheckFailNet" xml:space="preserve">
+    <value>无法检查更新。请检查网络连接。</value>
+  </data>
+  <data name="Upd_NotOfficialUrl" xml:space="preserve">
+    <value>该地址不是官方仓库，因此未下载。</value>
+  </data>
+  <data name="Upd_NoHash" xml:space="preserve">
+    <value>此版本没有可用于校验文件的哈希，因此未下载。请从仓库手动下载。</value>
+  </data>
+  <data name="Upd_BadFile" xml:space="preserve">
+    <value>下载的文件不正确，已删除。请稍后重试。</value>
+  </data>
+  <data name="Upd_HashDetails" xml:space="preserve">
+    <value>预期 SHA-256：{0}
+收到的文件：   {1}</value>
+  </data>
+  <data name="Upd_DownloadFailNet" xml:space="preserve">
+    <value>无法下载更新。请检查网络连接。</value>
+  </data>
+  <data name="ShellCmd_ExtractingBatch" xml:space="preserve">
+    <value>({0}/{1}) 正在解压 {2}</value>
+  </data>
+  <data name="ShellCmd_ExtractFailNamed" xml:space="preserve">
+    <value>{0}：未能完成解压</value>
+  </data>
+  <data name="App_FatalErrorTitle" xml:space="preserve">
+    <value>DdoddoZip 错误</value>
+  </data>
+  <data name="About_AutoUpdateNote" xml:space="preserve">
+    <value>有新版本时会自动安装。</value>
+  </data>
+</root>

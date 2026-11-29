@@ -40,8 +40,6 @@ public static class UpdateService
     private const string DownloadPrefix = "https://github.com/dukdo2/DdoddoZip/releases/download/";
     public const string RepositoryUrl = "https://github.com/dukdo2/DdoddoZip";
 
-    private static readonly TimeSpan CheckInterval = TimeSpan.FromHours(24);
-
     /// <summary>Version of the running program (from the assembly, e.g. 1.1.0).</summary>
     // Declared before Http: static fields start in this order, and CreateClient reads it.
     public static Version Current { get; } = ReadCurrentVersion();
@@ -69,10 +67,6 @@ public static class UpdateService
         return new Version(v.Major, v.Minor, Math.Max(0, v.Build));
     }
 
-    /// <summary>True when the startup check should run now (setting on, a day since the last one).</summary>
-    public static bool DueForCheck(AppSettings s) =>
-        s.AutoCheckUpdates && (s.LastUpdateCheckUtc is not { } last || DateTime.UtcNow - last >= CheckInterval);
-
     /// <summary>Releases newer than this program, newest first. Empty when up to date.</summary>
     public static async Task<List<ReleaseInfo>> GetNewerAsync(CancellationToken ct = default)
     {
@@ -96,7 +90,7 @@ public static class UpdateService
         }
         catch (Exception e) when (e is HttpRequestException or TaskCanceledException && !ct.IsCancellationRequested)
         {
-            throw new UpdateException("업데이트를 확인하지 못했습니다. 인터넷 연결을 확인해 주세요.", e.Message, e);
+            throw new UpdateException(LocalizationManager.S("Upd_CheckFailNet"), e.Message, e);
         }
         return ParseReleases(json);
     }
@@ -168,9 +162,9 @@ public static class UpdateService
     public static async Task<string> DownloadAsync(ReleaseInfo release, IProgress<ArchiveProgress>? progress, CancellationToken ct)
     {
         if (!release.AssetUrl.StartsWith(DownloadPrefix, StringComparison.Ordinal))
-            throw new UpdateException("공식 저장소가 아닌 주소라서 받지 않았습니다.", release.AssetUrl);
+            throw new UpdateException(LocalizationManager.S("Upd_NotOfficialUrl"), release.AssetUrl);
         if (release.Sha256 is not { Length: 64 })
-            throw new UpdateException("파일을 확인할 정보(해시)가 없는 릴리스라서 받지 않았습니다. 저장소에서 직접 받아 주세요.");
+            throw new UpdateException(LocalizationManager.S("Upd_NoHash"));
 
         var dir = Path.Combine(Path.GetTempPath(), "DdoddoZip", "update");
         Directory.CreateDirectory(dir);
@@ -196,8 +190,8 @@ public static class UpdateService
                 }
                 var actual = Convert.ToHexString(sha.GetHashAndReset()).ToLowerInvariant();
                 if (actual != release.Sha256)
-                    throw new UpdateException("받은 파일이 올바르지 않아 지웠습니다. 잠시 후 다시 시도해 주세요.",
-                        $"기대한 SHA-256: {release.Sha256}\n받은 파일:     {actual}");
+                    throw new UpdateException(LocalizationManager.S("Upd_BadFile"),
+                        LocalizationManager.S("Upd_HashDetails", release.Sha256, actual));
             }
             return path;
         }
@@ -206,12 +200,41 @@ public static class UpdateService
                                   || (e is TaskCanceledException && !ct.IsCancellationRequested))
         {
             TryDelete(path);
-            throw new UpdateException("업데이트를 받지 못했습니다. 인터넷 연결을 확인해 주세요.", e.Message, e);
+            throw new UpdateException(LocalizationManager.S("Upd_DownloadFailNet"), e.Message, e);
         }
         catch
         {
             TryDelete(path); // wrong hash, cancelled, ...
             throw;
+        }
+    }
+
+    /// <summary>
+    /// Path to a setup already downloaded in an earlier launch whose SHA-256 still matches, so the
+    /// auto-update does not fetch the same file again (e.g. after the admin prompt was declined).
+    /// Null when there is no valid cached copy. The hash is computed off the UI thread.
+    /// </summary>
+    public static async Task<string?> CachedVerifiedPathAsync(ReleaseInfo release)
+    {
+        if (release.Sha256 is not { Length: 64 }) return null;
+        var path = Path.Combine(Path.GetTempPath(), "DdoddoZip", "update", Path.GetFileName(release.AssetName));
+        if (!File.Exists(path)) return null;
+        try
+        {
+            return await Task.Run(() =>
+            {
+                using var sha = IncrementalHash.CreateHash(HashAlgorithmName.SHA256);
+                using var fs = File.OpenRead(path);
+                var buffer = new byte[1 << 16];
+                int n;
+                while ((n = fs.Read(buffer, 0, buffer.Length)) > 0) sha.AppendData(buffer, 0, n);
+                var actual = Convert.ToHexString(sha.GetHashAndReset()).ToLowerInvariant();
+                return actual == release.Sha256 ? path : null;
+            });
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+        {
+            return null;
         }
     }
 
