@@ -630,4 +630,13 @@
   <data name="About_AutoUpdateNote" xml:space="preserve">
     <value>新しいバージョンが出ると自動的にインストールされます。</value>
   </data>
+  <data name="Main_SearchHint" xml:space="preserve">
+    <value>検索</value>
+  </data>
+  <data name="Main_SearchTip" xml:space="preserve">
+    <value>このフォルダー内で名前で検索</value>
+  </data>
+  <data name="About_MorePrograms" xml:space="preserve">
+    <value>ほかのプログラム</value>
+  </data>
 </root>

@@ -39,6 +39,8 @@ public static class UpdateService
     private const string ReleasesApi = "https://api.github.com/repos/dukdo2/DdoddoZip/releases?per_page=20";
     private const string DownloadPrefix = "https://github.com/dukdo2/DdoddoZip/releases/download/";
     public const string RepositoryUrl = "https://github.com/dukdo2/DdoddoZip";
+    // The author's GitHub page, which lists their other programs ("더 보기" in the About window).
+    public const string AuthorPageUrl = "https://github.com/dukdo2";
 
     /// <summary>Version of the running program (from the assembly, e.g. 1.1.0).</summary>
     // Declared before Http: static fields start in this order, and CreateClient reads it.

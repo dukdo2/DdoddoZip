@@ -27,6 +27,7 @@ public partial class MainWindow : Window
     private readonly Stack<FolderNode> _back = new();
     private int? _codePage;
     private ImageSource? _folderIcon;
+    private string _filter = "";
 
     private Point _dragStart;
     private bool _dragCandidate;
@@ -235,6 +236,8 @@ public partial class MainWindow : Window
         var session = _session!;
         var archiveName = Path.GetFileName(session.ArchivePath);
         _root = root;
+        _filter = "";
+        SearchBox.Text = "";
         FolderTree.ItemsSource = new[] { _root };
         _back.Clear();
         _current = null;
@@ -297,6 +300,7 @@ public partial class MainWindow : Window
         }
 
         var view = new ListCollectionView(rows) { CustomSort = new RowComparer("Name", ListSortDirection.Ascending) };
+        ApplyFilter(view);
         FileList.ItemsSource = view;
         foreach (var c in FileList.Columns) c.SortDirection = null;
         FileList.Columns[0].SortDirection = ListSortDirection.Ascending;
@@ -323,6 +327,33 @@ public partial class MainWindow : Window
     private void Up_Click(object sender, RoutedEventArgs e)
     {
         if (_current?.Parent is { } parent) Navigate(parent, push: true);
+    }
+
+    private void Search_TextChanged(object sender, TextChangedEventArgs e)
+    {
+        _filter = SearchBox.Text.Trim();
+        if (FileList.ItemsSource is ListCollectionView view) ApplyFilter(view);
+    }
+
+    private void SearchBox_PreviewKeyDown(object sender, KeyEventArgs e)
+    {
+        if (e.Key == Key.Escape && SearchBox.Text.Length > 0)
+        {
+            SearchBox.Clear();
+            e.Handled = true;
+        }
+    }
+
+    // Keeps only the current folder's rows whose name contains the search text.
+    private void ApplyFilter(ListCollectionView view)
+    {
+        if (_filter.Length == 0)
+            view.Filter = null;
+        else
+        {
+            var q = _filter;
+            view.Filter = o => o is ItemRow r && r.Name.Contains(q, StringComparison.OrdinalIgnoreCase);
+        }
     }
 
     private void FileList_DoubleClick(object sender, MouseButtonEventArgs e)

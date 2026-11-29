@@ -139,6 +139,22 @@
                 <DockPanel>
                     <Button x:Name="BackButton" Style="{StaticResource ToolButton}" Padding="8,2" Content="←" Click="Back_Click" ToolTip="{loc:Str Main_BackTip}" />
                     <Button x:Name="UpButton" Style="{StaticResource ToolButton}" Padding="8,2" Content="↑" Click="Up_Click" ToolTip="{loc:Str Main_UpTip}" />
+                    <Grid DockPanel.Dock="Right" Width="200" Margin="10,0,0,0">
+                        <TextBox x:Name="SearchBox" Padding="24,4,6,4" TextChanged="Search_TextChanged" PreviewKeyDown="SearchBox_PreviewKeyDown" ToolTip="{loc:Str Main_SearchTip}" />
+                        <TextBlock Text="🔍" FontSize="11" Foreground="{DynamicResource Sub}" Margin="8,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False" />
+                        <TextBlock Text="{loc:Str Main_SearchHint}" Foreground="{DynamicResource Sub}" Margin="26,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Visibility" Value="Collapsed" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding Text, ElementName=SearchBox}" Value="">
+                                            <Setter Property="Visibility" Value="Visible" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                    </Grid>
                     <Border BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="6" Padding="8,3" Margin="6,0,0,0">
                         <TextBlock x:Name="AddressText" TextTrimming="CharacterEllipsis" />
                     </Border>

@@ -630,4 +630,13 @@ Received file:    {1}</value>
   <data name="About_AutoUpdateNote" xml:space="preserve">
     <value>New versions are installed automatically.</value>
   </data>
+  <data name="Main_SearchHint" xml:space="preserve">
+    <value>Search</value>
+  </data>
+  <data name="Main_SearchTip" xml:space="preserve">
+    <value>Find by name in this folder</value>
+  </data>
+  <data name="About_MorePrograms" xml:space="preserve">
+    <value>More programs</value>
+  </data>
 </root>

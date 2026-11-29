@@ -36,6 +36,7 @@ public partial class AboutWindow : Window
     private void Kakao_Click(object sender, RoutedEventArgs e) => OpenUrl(SupportLinks.KakaoPay);
     private void Sponsors_Click(object sender, RoutedEventArgs e) => OpenUrl(SupportLinks.GitHubSponsors);
     private void Repo_Click(object sender, RoutedEventArgs e) => OpenUrl(UpdateService.RepositoryUrl);
+    private void More_Click(object sender, RoutedEventArgs e) => OpenUrl(UpdateService.AuthorPageUrl);
 
     private void License_Click(object sender, RoutedEventArgs e)
     {

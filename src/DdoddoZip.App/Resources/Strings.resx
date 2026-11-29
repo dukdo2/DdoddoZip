@@ -630,4 +630,13 @@
   <data name="About_AutoUpdateNote" xml:space="preserve">
     <value>새 버전이 나오면 자동으로 설치됩니다.</value>
   </data>
+  <data name="Main_SearchHint" xml:space="preserve">
+    <value>찾기</value>
+  </data>
+  <data name="Main_SearchTip" xml:space="preserve">
+    <value>이 폴더에서 이름으로 찾기</value>
+  </data>
+  <data name="About_MorePrograms" xml:space="preserve">
+    <value>다른 프로그램 더 보기</value>
+  </data>
 </root>
