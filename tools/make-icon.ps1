@@ -159,6 +159,32 @@ public static class IconTool
         return dst;
     }
 
+    // At 16-20 px the four blocks under the roof blur into one bar. Redraw them as four separate
+    // pixels (house colour behind, light dots on top) so the mark keeps reading as "four dots".
+    // Geometry matches ddoddozip-icon.svg: dots 69 px wide, top 513, centres y 547.5, in 1024 px.
+    static void FixDots(byte[] px, int s)
+    {
+        double k = s / 1024.0;
+        int step = 2, span = 4 + 3;                     // four 1px dots plus three 1px gaps
+        int startX = (int)(s / 2.0 - span / 2.0 + 0.5); // centred on the house
+        int dotY = (int)Math.Round(547.5 * k);
+        int left = (int)(290 * k), right = (int)(734 * k + 0.5); // inside the walls
+        int srcY = Math.Min(s - 1, dotY + 4);           // clean house colour below the band
+        for (int y = dotY - 1; y <= dotY + 1; y++)      // erase the blurred band
+        {
+            if (y < 0 || y >= s) continue;
+            for (int x = left; x <= right && x < s; x++)
+                if (x >= 0) Buffer.BlockCopy(px, (srcY * s + x) * 4, px, (y * s + x) * 4, 4);
+        }
+        for (int i = 0; i < 4; i++)
+        {
+            int x = startX + i * step;
+            if (x < 0 || x >= s) continue;
+            int o = (dotY * s + x) * 4;
+            px[o] = 0xEF; px[o + 1] = 0xF2; px[o + 2] = 0xE2; px[o + 3] = 255; // #E2F2EF
+        }
+    }
+
     // ICO: classic 32-bit DIB entries for small sizes (widest compatibility), PNG for 256.
     public static void WriteIco(string png, string ico, int[] sizes)
     {
@@ -169,6 +195,7 @@ public static class IconTool
         foreach (int s in sizes)
         {
             var px = s == w ? src : Resize(src, w, s);
+            if (s <= 20) FixDots(px, s);
             var ms = new MemoryStream();
             if (s >= 256)
             {
