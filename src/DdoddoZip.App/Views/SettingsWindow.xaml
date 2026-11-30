@@ -25,6 +25,11 @@
             </UniformGrid>
         </Border>
 
+        <!-- Explorer right-click menu (toggle; needs admin once) -->
+        <TextBlock Text="{loc:Str Settings_ContextMenu}" Style="{StaticResource FieldLabel}" />
+        <CheckBox x:Name="ContextMenuBox" Content="{loc:Str Settings_ContextMenuUse}" Click="ContextMenu_Click" />
+        <TextBlock Text="{loc:Str Settings_ContextMenuNote}" Style="{StaticResource SubText}" FontSize="12" TextWrapping="Wrap" Margin="0,4,0,16" />
+
         <DockPanel>
             <Button DockPanel.Dock="Right" Content="{loc:Str Settings_Close}" IsCancel="True" IsDefault="True" Click="Close_Click" />
             <TextBlock Text="{loc:Str Settings_ApplyNote}" Style="{StaticResource SubText}" VerticalAlignment="Center" />

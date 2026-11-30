@@ -639,4 +639,31 @@ Received file:    {1}</value>
   <data name="About_MorePrograms" xml:space="preserve">
     <value>More programs</value>
   </data>
+  <data name="Settings_ContextMenu" xml:space="preserve">
+    <value>Explorer right-click menu</value>
+  </data>
+  <data name="Settings_ContextMenuUse" xml:space="preserve">
+    <value>Show the right-click menu in Explorer</value>
+  </data>
+  <data name="Settings_ContextMenuNote" xml:space="preserve">
+    <value>Turning this on or off asks for administrator permission once.</value>
+  </data>
+  <data name="Preview_Hint" xml:space="preserve">
+    <value>Select a file to preview it here.</value>
+  </data>
+  <data name="Preview_Unsupported" xml:space="preserve">
+    <value>Only image and text files can be previewed.</value>
+  </data>
+  <data name="Preview_TooBig" xml:space="preserve">
+    <value>The file is too large to preview.</value>
+  </data>
+  <data name="Preview_Encrypted" xml:space="preserve">
+    <value>This file is password-protected and can't be previewed.</value>
+  </data>
+  <data name="Preview_Loading" xml:space="preserve">
+    <value>Loading preview...</value>
+  </data>
+  <data name="Preview_CantShow" xml:space="preserve">
+    <value>Can't preview this file.</value>
+  </data>
 </root>

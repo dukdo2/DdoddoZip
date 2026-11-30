@@ -639,4 +639,31 @@
   <data name="About_MorePrograms" xml:space="preserve">
     <value>更多程序</value>
   </data>
+  <data name="Settings_ContextMenu" xml:space="preserve">
+    <value>资源管理器右键菜单</value>
+  </data>
+  <data name="Settings_ContextMenuUse" xml:space="preserve">
+    <value>在资源管理器中显示右键菜单</value>
+  </data>
+  <data name="Settings_ContextMenuNote" xml:space="preserve">
+    <value>打开或关闭时会请求一次管理员权限。</value>
+  </data>
+  <data name="Preview_Hint" xml:space="preserve">
+    <value>选择一个文件即可在此预览。</value>
+  </data>
+  <data name="Preview_Unsupported" xml:space="preserve">
+    <value>只能预览图片和文本文件。</value>
+  </data>
+  <data name="Preview_TooBig" xml:space="preserve">
+    <value>文件太大，跳过预览。</value>
+  </data>
+  <data name="Preview_Encrypted" xml:space="preserve">
+    <value>此文件有密码，无法预览。</value>
+  </data>
+  <data name="Preview_Loading" xml:space="preserve">
+    <value>正在加载预览…</value>
+  </data>
+  <data name="Preview_CantShow" xml:space="preserve">
+    <value>无法预览此文件。</value>
+  </data>
 </root>

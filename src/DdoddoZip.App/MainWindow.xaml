@@ -182,7 +182,9 @@
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="220" MinWidth="120" />
                     <ColumnDefinition Width="Auto" />
-                    <ColumnDefinition />
+                    <ColumnDefinition Width="*" MinWidth="200" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition x:Name="PreviewColumn" Width="300" MinWidth="140" />
                 </Grid.ColumnDefinitions>
                 <TreeView x:Name="FolderTree" Background="{DynamicResource Pane}" BorderThickness="0" Padding="4,6"
                           SelectedItemChanged="FolderTree_SelectedItemChanged">
@@ -217,6 +219,30 @@
                         <DataGridTextColumn Header="{loc:Str Main_ColModified}" Width="130" Binding="{Binding ModifiedText}" SortMemberPath="Modified" />
                     </DataGrid.Columns>
                 </DataGrid>
+                <GridSplitter Grid.Column="3" Width="1" Background="{DynamicResource Line}" HorizontalAlignment="Stretch" />
+                <!-- preview pane (F16): image or text of the selected file -->
+                <Border Grid.Column="4" Background="{DynamicResource Pane}">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+                        <TextBlock x:Name="PreviewName" Grid.Row="0" Style="{StaticResource SubText}" FontSize="12"
+                                   Margin="10,8" TextTrimming="CharacterEllipsis" />
+                        <Grid Grid.Row="1">
+                            <Image x:Name="PreviewImage" Margin="10,0,10,10" Stretch="Uniform" StretchDirection="DownOnly"
+                                   Visibility="Collapsed" RenderOptions.BitmapScalingMode="HighQuality" />
+                            <ScrollViewer x:Name="PreviewTextScroll" Visibility="Collapsed" Margin="4,0,4,4"
+                                          VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto">
+                                <TextBox x:Name="PreviewText" IsReadOnly="True" BorderThickness="0" Background="Transparent"
+                                         Foreground="{DynamicResource Text}" FontFamily="Consolas, D2Coding, Malgun Gothic"
+                                         FontSize="12" TextWrapping="NoWrap" IsTabStop="False" />
+                            </ScrollViewer>
+                            <TextBlock x:Name="PreviewMessage" TextWrapping="Wrap" TextAlignment="Center" Margin="16"
+                                       Foreground="{DynamicResource Sub}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Grid>
+                    </Grid>
+                </Border>
             </Grid>
         </DockPanel>
     </Grid>

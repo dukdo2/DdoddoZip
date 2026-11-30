@@ -639,4 +639,31 @@ Archivo recibido: {1}</value>
   <data name="About_MorePrograms" xml:space="preserve">
     <value>Más programas</value>
   </data>
+  <data name="Settings_ContextMenu" xml:space="preserve">
+    <value>Menú del botón derecho</value>
+  </data>
+  <data name="Settings_ContextMenuUse" xml:space="preserve">
+    <value>Mostrar el menú del botón derecho en el Explorador</value>
+  </data>
+  <data name="Settings_ContextMenuNote" xml:space="preserve">
+    <value>Activarlo o desactivarlo pide permiso de administrador una vez.</value>
+  </data>
+  <data name="Preview_Hint" xml:space="preserve">
+    <value>Selecciona un archivo para verlo aquí.</value>
+  </data>
+  <data name="Preview_Unsupported" xml:space="preserve">
+    <value>Solo se pueden previsualizar imágenes y archivos de texto.</value>
+  </data>
+  <data name="Preview_TooBig" xml:space="preserve">
+    <value>El archivo es demasiado grande para previsualizarlo.</value>
+  </data>
+  <data name="Preview_Encrypted" xml:space="preserve">
+    <value>Este archivo tiene contraseña y no se puede previsualizar.</value>
+  </data>
+  <data name="Preview_Loading" xml:space="preserve">
+    <value>Cargando vista previa…</value>
+  </data>
+  <data name="Preview_CantShow" xml:space="preserve">
+    <value>No se puede previsualizar este archivo.</value>
+  </data>
 </root>

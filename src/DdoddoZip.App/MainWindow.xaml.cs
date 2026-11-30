@@ -1,11 +1,14 @@
 ﻿using System.Collections;
 using System.ComponentModel;
 using System.Diagnostics;
+using System.Text;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
 using System.Windows.Input;
 using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using System.Windows.Threading;
 using DdoddoZip.App.Services;
 using DdoddoZip.App.ViewModels;
 using DdoddoZip.App.Views;
@@ -28,6 +31,18 @@ public partial class MainWindow : Window
     private int? _codePage;
     private ImageSource? _folderIcon;
     private string _filter = "";
+
+    // In-archive preview (F16): a light, debounced peek at the selected image or text file.
+    private DispatcherTimer? _previewTimer;
+    private int _previewGen;
+    private const long PreviewImageMax = 20L * 1024 * 1024; // 20 MB
+    private const long PreviewTextMax = 512 * 1024;         // 512 KB
+    private static readonly HashSet<string> PreviewImageExts = new(StringComparer.OrdinalIgnoreCase)
+        { ".png", ".jpg", ".jpeg", ".gif", ".bmp", ".webp", ".ico", ".tif", ".tiff" };
+    private static readonly HashSet<string> PreviewTextExts = new(StringComparer.OrdinalIgnoreCase)
+        { ".txt", ".md", ".log", ".json", ".xml", ".csv", ".ini", ".cfg", ".conf", ".yml", ".yaml",
+          ".html", ".htm", ".css", ".js", ".ts", ".cs", ".c", ".cpp", ".h", ".py", ".java", ".sql",
+          ".bat", ".ps1", ".sh", ".srt", ".vtt" };
 
     private Point _dragStart;
     private bool _dragCandidate;
@@ -311,6 +326,7 @@ public partial class MainWindow : Window
         BackButton.IsEnabled = _back.Count > 0;
         UpButton.IsEnabled = node.Parent is not null;
         UpdateSelectionText();
+        ShowPreviewMessage(null, LocalizationManager.S("Preview_Hint"));
     }
 
     private void FolderTree_SelectedItemChanged(object sender, RoutedPropertyChangedEventArgs<object> e)
@@ -377,7 +393,129 @@ public partial class MainWindow : Window
         else if (row.Entry is not null) OpenEntry(row.Entry);
     }
 
-    private void FileList_SelectionChanged(object sender, SelectionChangedEventArgs e) => UpdateSelectionText();
+    private void FileList_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        UpdateSelectionText();
+        SchedulePreview();
+    }
+
+    // ───────────────────────── preview (F16) ─────────────────────────
+
+    // Wait a moment before previewing so holding an arrow key through the list does not extract
+    // every file it passes over.
+    private void SchedulePreview()
+    {
+        if (_previewTimer is null)
+        {
+            _previewTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(200) };
+            _previewTimer.Tick += (_, _) => { _previewTimer!.Stop(); _ = UpdatePreviewAsync(); };
+        }
+        _previewTimer.Stop();
+        _previewTimer.Start();
+    }
+
+    private async Task UpdatePreviewAsync()
+    {
+        int gen = ++_previewGen;
+        if (_session is not { } session) { ShowPreviewMessage(null, LocalizationManager.S("Preview_Hint")); return; }
+
+        var rows = SelectedRows();
+        if (rows.Count != 1 || rows[0].IsFolder || rows[0].Entry is not { } entry)
+        {
+            ShowPreviewMessage(null, LocalizationManager.S("Preview_Hint"));
+            return;
+        }
+
+        string ext = Path.GetExtension(entry.Name);
+        bool isImage = PreviewImageExts.Contains(ext);
+        bool isText = PreviewTextExts.Contains(ext);
+        if (!isImage && !isText) { ShowPreviewMessage(entry.Name, LocalizationManager.S("Preview_Unsupported")); return; }
+        long max = isImage ? PreviewImageMax : PreviewTextMax;
+        if (entry.Size > (ulong)max) { ShowPreviewMessage(entry.Name, LocalizationManager.S("Preview_TooBig")); return; }
+        if (entry.IsEncrypted && session.Password is null) { ShowPreviewMessage(entry.Name, LocalizationManager.S("Preview_Encrypted")); return; }
+
+        ShowPreviewMessage(entry.Name, LocalizationManager.S("Preview_Loading"));
+        string temp = TempFiles.NewFolder();
+        try
+        {
+            string? parent = Path.GetDirectoryName(entry.Path);
+            await Task.Run(() => session.Extract(new ExtractOptions
+            {
+                Destination = temp, Indices = [entry.Index], BaseFolder = parent ?? "",
+                FolderMode = FolderMode.Never, Overwrite = OverwriteMode.Overwrite, Password = session.Password,
+            }));
+            if (gen != _previewGen) return; // the selection moved on while we were extracting
+
+            var file = Directory.EnumerateFiles(temp).FirstOrDefault();
+            if (file is null) { ShowPreviewMessage(entry.Name, LocalizationManager.S("Preview_CantShow")); return; }
+            if (isImage) ShowPreviewImage(entry.Name, file);
+            else ShowPreviewText(entry.Name, file, max);
+        }
+        catch (Exception ex) when (ex is ArchiveException or IOException or UnauthorizedAccessException or NotSupportedException)
+        {
+            if (gen == _previewGen) ShowPreviewMessage(entry.Name, LocalizationManager.S("Preview_CantShow"));
+        }
+        finally
+        {
+            try { Directory.Delete(temp, recursive: true); } catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
+        }
+    }
+
+    private void ShowPreviewImage(string name, string file)
+    {
+        try
+        {
+            var bmp = new BitmapImage();
+            bmp.BeginInit();
+            bmp.CacheOption = BitmapCacheOption.OnLoad;          // read now so the temp file can be deleted
+            bmp.CreateOptions = BitmapCreateOptions.IgnoreImageCache;
+            bmp.UriSource = new Uri(file);
+            bmp.EndInit();
+            bmp.Freeze();
+            PreviewImage.Source = bmp;
+            SetPreview(name, image: true, text: false);
+        }
+        catch (Exception ex) when (ex is NotSupportedException or IOException or ArgumentException or System.Runtime.InteropServices.COMException)
+        {
+            ShowPreviewMessage(name, LocalizationManager.S("Preview_CantShow"));
+        }
+    }
+
+    private void ShowPreviewText(string name, string file, long max)
+    {
+        try
+        {
+            var bytes = File.ReadAllBytes(file);
+            if (bytes.Length > max) Array.Resize(ref bytes, (int)max);
+            string text;
+            try { text = new UTF8Encoding(false, true).GetString(bytes); }     // valid UTF-8?
+            catch (DecoderFallbackException) { text = Encoding.UTF8.GetString(bytes); } // else show it leniently
+            PreviewText.Text = text;
+            PreviewTextScroll.ScrollToHome();
+            SetPreview(name, image: false, text: true);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            ShowPreviewMessage(name, LocalizationManager.S("Preview_CantShow"));
+        }
+    }
+
+    private void ShowPreviewMessage(string? name, string message)
+    {
+        PreviewImage.Source = null;
+        PreviewMessage.Text = message;
+        SetPreview(name, image: false, text: false);
+    }
+
+    private void SetPreview(string? name, bool image, bool text)
+    {
+        PreviewName.Text = name ?? "";
+        PreviewImage.Visibility = image ? Visibility.Visible : Visibility.Collapsed;
+        PreviewTextScroll.Visibility = text ? Visibility.Visible : Visibility.Collapsed;
+        PreviewMessage.Visibility = image || text ? Visibility.Collapsed : Visibility.Visible;
+        if (!text) PreviewText.Text = "";
+        if (!image) PreviewImage.Source = null;
+    }
 
     private void UpdateSelectionText()
     {

@@ -1,10 +1,12 @@
+using System.ComponentModel;
+using System.Diagnostics;
 using System.Windows;
 using System.Windows.Controls;
 using DdoddoZip.App.Services;
 
 namespace DdoddoZip.App.Views;
 
-/// <summary>Settings dialog (1.2): language (F21) and theme (F17). Both apply live on change.</summary>
+/// <summary>Settings dialog (1.2): language (F21), theme (F17) and the Explorer menu toggle.</summary>
 public partial class SettingsWindow : Window
 {
     private bool _ready;
@@ -29,6 +31,9 @@ public partial class SettingsWindow : Window
             AppTheme.Dark => ThemeDark,
             _ => ThemeSystem,
         }).IsChecked = true;
+
+        // Explorer right-click menu: reflect whether it is registered for all users (HKLM).
+        ContextMenuBox.IsChecked = ShellIntegration.IsRegistered(machine: true);
 
         _ready = true;
     }
@@ -58,6 +63,36 @@ public partial class SettingsWindow : Window
         AppSettings.Current.Theme = ThemeManager.ToSetting(mode);
         AppSettings.Current.Save();
         ThemeManager.Apply(mode);
+    }
+
+    /// <summary>
+    /// Turns the Explorer right-click menu on or off for all users. The menu lives in HKLM, so this
+    /// re-launches the app elevated with the register/unregister switch (one admin prompt). Declining
+    /// the prompt or any failure leaves the box showing the real state, and never crashes the app.
+    /// </summary>
+    private async void ContextMenu_Click(object sender, RoutedEventArgs e)
+    {
+        bool enable = ContextMenuBox.IsChecked == true;
+        ContextMenuBox.IsEnabled = false;
+        try
+        {
+            var psi = new ProcessStartInfo(Environment.ProcessPath!, enable ? "--register-shell" : "--unregister-shell")
+            {
+                UseShellExecute = true,
+                Verb = "runas",
+            };
+            if (Process.Start(psi) is { } p)
+                await Task.Run(p.WaitForExit);
+        }
+        catch (Win32Exception)
+        {
+            // UAC declined (1223) or the helper could not start: fall through and re-sync below.
+        }
+
+        _ready = false;
+        ContextMenuBox.IsChecked = ShellIntegration.IsRegistered(machine: true);
+        _ready = true;
+        ContextMenuBox.IsEnabled = true;
     }
 
     private void Close_Click(object sender, RoutedEventArgs e) => Close();
