@@ -666,4 +666,13 @@ Received file:    {1}</value>
   <data name="Preview_CantShow" xml:space="preserve">
     <value>Can't preview this file.</value>
   </data>
+  <data name="About_Share" xml:space="preserve">
+    <value>Share</value>
+  </data>
+  <data name="About_ShareCopied" xml:space="preserve">
+    <value>Link copied</value>
+  </data>
+  <data name="About_ShareFailed" xml:space="preserve">
+    <value>Couldn't copy</value>
+  </data>
 </root>

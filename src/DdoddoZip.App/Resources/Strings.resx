@@ -666,4 +666,13 @@
   <data name="Preview_CantShow" xml:space="preserve">
     <value>미리볼 수 없습니다.</value>
   </data>
+  <data name="About_Share" xml:space="preserve">
+    <value>공유하기</value>
+  </data>
+  <data name="About_ShareCopied" xml:space="preserve">
+    <value>링크를 복사했어요</value>
+  </data>
+  <data name="About_ShareFailed" xml:space="preserve">
+    <value>복사하지 못했어요</value>
+  </data>
 </root>

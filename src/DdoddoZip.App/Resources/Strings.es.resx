@@ -666,4 +666,13 @@ Archivo recibido: {1}</value>
   <data name="Preview_CantShow" xml:space="preserve">
     <value>No se puede previsualizar este archivo.</value>
   </data>
+  <data name="About_Share" xml:space="preserve">
+    <value>Compartir</value>
+  </data>
+  <data name="About_ShareCopied" xml:space="preserve">
+    <value>Enlace copiado</value>
+  </data>
+  <data name="About_ShareFailed" xml:space="preserve">
+    <value>No se pudo copiar</value>
+  </data>
 </root>

@@ -666,4 +666,13 @@
   <data name="Preview_CantShow" xml:space="preserve">
     <value>このファイルはプレビューできません。</value>
   </data>
+  <data name="About_Share" xml:space="preserve">
+    <value>共有</value>
+  </data>
+  <data name="About_ShareCopied" xml:space="preserve">
+    <value>リンクをコピーしました</value>
+  </data>
+  <data name="About_ShareFailed" xml:space="preserve">
+    <value>コピーできませんでした</value>
+  </data>
 </root>

@@ -1,4 +1,6 @@
+using System.Runtime.InteropServices;
 using System.Windows;
+using System.Windows.Threading;
 using DdoddoZip.App.Services;
 
 namespace DdoddoZip.App.Views;
@@ -37,6 +39,39 @@ public partial class AboutWindow : Window
     private void Sponsors_Click(object sender, RoutedEventArgs e) => OpenUrl(SupportLinks.GitHubSponsors);
     private void Repo_Click(object sender, RoutedEventArgs e) => OpenUrl(UpdateService.RepositoryUrl);
     private void More_Click(object sender, RoutedEventArgs e) => OpenUrl(UpdateService.AuthorPageUrl);
+
+    private DispatcherTimer? _shareTimer;
+
+    /// <summary>Copies the "latest release" link so the person can share it, with a short confirmation.</summary>
+    private void Share_Click(object sender, RoutedEventArgs e)
+    {
+        bool ok = TryCopyToClipboard(UpdateService.RepositoryUrl + "/releases/latest");
+        ShareStatus.Text = LocalizationManager.S(ok ? "About_ShareCopied" : "About_ShareFailed");
+        ShareStatus.Visibility = Visibility.Visible;
+
+        _shareTimer ??= new DispatcherTimer { Interval = TimeSpan.FromSeconds(2.2) };
+        _shareTimer.Stop();
+        _shareTimer.Tick -= HideShareStatus;
+        _shareTimer.Tick += HideShareStatus;
+        _shareTimer.Start();
+    }
+
+    private void HideShareStatus(object? sender, EventArgs e)
+    {
+        _shareTimer?.Stop();
+        ShareStatus.Visibility = Visibility.Collapsed;
+    }
+
+    // The clipboard can be briefly held by another program; try a few times before giving up.
+    private static bool TryCopyToClipboard(string text)
+    {
+        for (int i = 0; i < 3; i++)
+        {
+            try { Clipboard.SetText(text); return true; }
+            catch (ExternalException) { System.Threading.Thread.Sleep(60); }
+        }
+        return false;
+    }
 
     private void License_Click(object sender, RoutedEventArgs e)
     {

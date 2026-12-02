@@ -40,6 +40,8 @@
         <DockPanel Margin="0,4,0,0">
             <Button DockPanel.Dock="Right" Content="{loc:Str Common_Close}" IsCancel="True" IsDefault="True" Click="Close_Click" />
             <WrapPanel VerticalAlignment="Center">
+                <Button x:Name="ShareButton" Style="{StaticResource TextLink}" Content="{loc:Str About_Share}" Click="Share_Click" Margin="0,0,8,0" />
+                <TextBlock x:Name="ShareStatus" Style="{StaticResource SubText}" VerticalAlignment="Center" Visibility="Collapsed" Margin="0,0,12,0" />
                 <Button Style="{StaticResource TextLink}" Content="{loc:Str About_MorePrograms}" Click="More_Click" Margin="0,0,12,0" />
                 <Button Style="{StaticResource TextLink}" Content="{loc:Str About_Repo}" Click="Repo_Click" Margin="0,0,12,0" />
                 <Button Style="{StaticResource TextLink}" Content="{loc:Str About_License}" Click="License_Click" Margin="0,0,12,0" />

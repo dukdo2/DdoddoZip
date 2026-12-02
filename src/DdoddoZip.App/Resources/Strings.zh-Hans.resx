@@ -666,4 +666,13 @@
   <data name="Preview_CantShow" xml:space="preserve">
     <value>无法预览此文件。</value>
   </data>
+  <data name="About_Share" xml:space="preserve">
+    <value>分享</value>
+  </data>
+  <data name="About_ShareCopied" xml:space="preserve">
+    <value>已复制链接</value>
+  </data>
+  <data name="About_ShareFailed" xml:space="preserve">
+    <value>复制失败</value>
+  </data>
 </root>
