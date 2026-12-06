@@ -351,6 +351,13 @@ public partial class MainWindow : Window
         if (FileList.ItemsSource is ListCollectionView view) ApplyFilter(view);
     }
 
+    // Ctrl+F: jump straight to the search box and select what is there.
+    private void Find_Executed(object sender, ExecutedRoutedEventArgs e)
+    {
+        SearchBox.Focus();
+        SearchBox.SelectAll();
+    }
+
     private void SearchBox_PreviewKeyDown(object sender, KeyEventArgs e)
     {
         if (e.Key == Key.Escape && SearchBox.Text.Length > 0)

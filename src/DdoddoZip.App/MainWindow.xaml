@@ -9,11 +9,13 @@
         DragOver="Window_DragOver" Drop="Window_Drop">
     <Window.InputBindings>
         <KeyBinding Key="O" Modifiers="Control" Command="{x:Static ApplicationCommands.Open}" />
+        <KeyBinding Key="F" Modifiers="Control" Command="{x:Static ApplicationCommands.Find}" />
         <KeyBinding Key="Back" Command="{x:Static NavigationCommands.BrowseBack}" />
     </Window.InputBindings>
     <Window.CommandBindings>
         <CommandBinding Command="{x:Static ApplicationCommands.Open}" Executed="Open_Click" />
         <CommandBinding Command="{x:Static NavigationCommands.BrowseBack}" Executed="Back_Click" />
+        <CommandBinding Command="{x:Static ApplicationCommands.Find}" Executed="Find_Executed" />
     </Window.CommandBindings>
 
     <DockPanel>
