@@ -11,6 +11,12 @@
   Windows 10/11 64비트 · 무료 · MIT 라이선스
 </p>
 
+<p align="center">
+  <img src="docs/screenshot.png" width="720" alt="또또집에서 ZIP 파일을 연 화면">
+</p>
+
+<p align="center"><a href="#english">English</a></p>
+
 ---
 
 ## 특징
@@ -85,3 +91,14 @@ powershell -ExecutionPolicy Bypass -File build.ps1 -Test -Installer
 - 압축 엔진: [7-Zip](https://7-zip.org) 26.06, Copyright (C) Igor Pavlov. GNU LGPL 2.1 + unRAR 조건.
   `third_party/7zip/7z.dll`은 공식 배포본을 수정하지 않고 사용하며, 라이선스 전문은 `third_party/7zip/License.txt`에 있습니다.
   unRAR 조건에 따라 또또집은 RAR 압축 기능을 만들지 않습니다.
+
+## English
+
+DdoddoZip is a free, ad-free file archiver for Windows 10/11 (64-bit). The interface is in Korean.
+
+- Creates ZIP, 7Z and TAR archives; extracts RAR, ISO, CAB, WIM and more.
+- Fixes garbled Korean file names in ZIP files made on older Windows or macOS.
+- Compress and extract from the Explorer right-click menu.
+- AES-256 encryption for ZIP and 7Z, integrity test, and the `ddz` command-line tool.
+
+Download the installer from [Releases](../../releases/latest).
