@@ -1,0 +1,7 @@
+DdoddoZip includes the following third-party software.
+
+7z.dll - 7-Zip 26.06, Copyright (C) Igor Pavlov. https://7-zip.org
+Distributed unmodified under the GNU LGPL 2.1 with the unRAR license
+restriction. Full text: 7zip-License.txt next to this file
+(third_party/7zip/License.txt in the source repository).
+The unRAR code may not be used to create RAR archives; DdoddoZip does not.

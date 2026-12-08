@@ -90,7 +90,7 @@ powershell -ExecutionPolicy Bypass -File build.ps1 -Test -Installer
 
 - 또또집 코드: MIT ([LICENSE.txt](LICENSE.txt))
 - 압축 엔진: [7-Zip](https://7-zip.org) 26.06, Copyright (C) Igor Pavlov. GNU LGPL 2.1 + unRAR 조건.
-  `third_party/7zip/7z.dll`은 공식 배포본을 수정하지 않고 사용하며, 라이선스 전문은 `third_party/7zip/License.txt`에 있습니다.
+  `third_party/7zip/7z.dll`은 공식 배포본을 수정하지 않고 사용하며, 라이선스 전문은 `third_party/7zip/License.txt`에 있습니다. 고지는 [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt)에 있습니다.
   unRAR 조건에 따라 또또집은 RAR 압축 기능을 만들지 않습니다.
 
 ## English
