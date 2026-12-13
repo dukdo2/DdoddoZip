@@ -4,7 +4,7 @@
         xmlns:vm="clr-namespace:DdoddoZip.App.ViewModels"
         xmlns:loc="clr-namespace:DdoddoZip.App.Services"
         Style="{StaticResource AppWindow}"
-        Title="{loc:Str Common_Brand}" Width="960" Height="600" MinWidth="720" MinHeight="440"
+        Title="{loc:Str Common_Brand}" Width="1040" Height="620" MinWidth="760" MinHeight="440"
         WindowStartupLocation="CenterScreen" AllowDrop="True"
         DragOver="Window_DragOver" Drop="Window_Drop">
     <Window.InputBindings>
@@ -186,7 +186,7 @@
                     <ColumnDefinition Width="Auto" />
                     <ColumnDefinition Width="*" MinWidth="200" />
                     <ColumnDefinition Width="Auto" />
-                    <ColumnDefinition x:Name="PreviewColumn" Width="300" MinWidth="140" />
+                    <ColumnDefinition x:Name="PreviewColumn" Width="260" MinWidth="140" />
                 </Grid.ColumnDefinitions>
                 <TreeView x:Name="FolderTree" Background="{DynamicResource Pane}" BorderThickness="0" Padding="4,6"
                           SelectedItemChanged="FolderTree_SelectedItemChanged">
@@ -205,7 +205,7 @@
                           SelectionChanged="FileList_SelectionChanged" Sorting="FileList_Sorting"
                           PreviewMouseLeftButtonDown="FileList_PreviewMouseDown" PreviewMouseMove="FileList_PreviewMouseMove">
                     <DataGrid.Columns>
-                        <DataGridTemplateColumn Header="{loc:Str Main_ColName}" Width="*" SortMemberPath="Name" CanUserSort="True">
+                        <DataGridTemplateColumn Header="{loc:Str Main_ColName}" Width="*" MinWidth="150" SortMemberPath="Name" CanUserSort="True">
                             <DataGridTemplateColumn.CellTemplate>
                                 <DataTemplate>
                                     <StackPanel Orientation="Horizontal">
@@ -215,10 +215,9 @@
                                 </DataTemplate>
                             </DataGridTemplateColumn.CellTemplate>
                         </DataGridTemplateColumn>
-                        <DataGridTextColumn Header="{loc:Str Main_ColSize}" Width="90" Binding="{Binding SizeText}" SortMemberPath="Size" ElementStyle="{StaticResource RightCell}" />
-                        <DataGridTextColumn Header="{loc:Str Main_ColPacked}" Width="90" Binding="{Binding PackedText}" SortMemberPath="PackedSize" ElementStyle="{StaticResource RightCell}" />
-                        <DataGridTextColumn Header="{loc:Str Main_ColType}" Width="120" Binding="{Binding TypeName}" SortMemberPath="TypeName" />
-                        <DataGridTextColumn Header="{loc:Str Main_ColModified}" Width="130" Binding="{Binding ModifiedText}" SortMemberPath="Modified" />
+                        <DataGridTextColumn Header="{loc:Str Main_ColSize}" Width="80" Binding="{Binding SizeText}" SortMemberPath="Size" ElementStyle="{StaticResource RightCell}" />
+                        <DataGridTextColumn Header="{loc:Str Main_ColPacked}" Width="80" Binding="{Binding PackedText}" SortMemberPath="PackedSize" ElementStyle="{StaticResource RightCell}" />
+                        <DataGridTextColumn Header="{loc:Str Main_ColModified}" Width="140" Binding="{Binding ModifiedText}" SortMemberPath="Modified" />
                     </DataGrid.Columns>
                 </DataGrid>
                 <GridSplitter Grid.Column="3" Width="1" Background="{DynamicResource Line}" HorizontalAlignment="Stretch" />
@@ -235,10 +234,10 @@
                             <Image x:Name="PreviewImage" Margin="10,0,10,10" Stretch="Uniform" StretchDirection="DownOnly"
                                    Visibility="Collapsed" RenderOptions.BitmapScalingMode="HighQuality" />
                             <ScrollViewer x:Name="PreviewTextScroll" Visibility="Collapsed" Margin="4,0,4,4"
-                                          VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto">
+                                          VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                                 <TextBox x:Name="PreviewText" IsReadOnly="True" BorderThickness="0" Background="Transparent"
                                          Foreground="{DynamicResource Text}" FontFamily="Consolas, D2Coding, Malgun Gothic"
-                                         FontSize="12" TextWrapping="NoWrap" IsTabStop="False" />
+                                         FontSize="12" TextWrapping="Wrap" IsTabStop="False" />
                             </ScrollViewer>
                             <TextBlock x:Name="PreviewMessage" TextWrapping="Wrap" TextAlignment="Center" Margin="16"
                                        Foreground="{DynamicResource Sub}" HorizontalAlignment="Center" VerticalAlignment="Center" />
