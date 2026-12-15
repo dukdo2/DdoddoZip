@@ -6,3 +6,7 @@ artifacts/
 *.suo
 TestResults/
 *.ddz-tmp
+
+# 멀티 AI 자동 전환 임시 상태 파일
+HANDOFF.md
+.agent_state.json

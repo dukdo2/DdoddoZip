@@ -1,5 +1,7 @@
 using System.Runtime.InteropServices;
 using System.Windows;
+using System.Windows.Media;
+using System.Windows.Media.Animation;
 using System.Windows.Threading;
 using DdoddoZip.App.Services;
 
@@ -46,21 +48,44 @@ public partial class AboutWindow : Window
     private void Share_Click(object sender, RoutedEventArgs e)
     {
         bool ok = TryCopyToClipboard(UpdateService.RepositoryUrl + "/releases/latest");
-        ShareStatus.Text = LocalizationManager.S(ok ? "About_ShareCopied" : "About_ShareFailed");
-        ShareStatus.Visibility = Visibility.Visible;
+        ShowShareToast(ok);
+    }
 
-        _shareTimer ??= new DispatcherTimer { Interval = TimeSpan.FromSeconds(2.2) };
-        _shareTimer.Stop();
-        _shareTimer.Tick -= HideShareStatus;
-        _shareTimer.Tick += HideShareStatus;
+    private void ShowShareToast(bool ok)
+    {
+        _shareTimer?.Stop();
+        ShareToast.BeginAnimation(OpacityProperty, null);
+        ShareToastShift.BeginAnimation(TranslateTransform.YProperty, null);
+
+        ShareToast.Background = Brush(ok ? "#EB1F2328" : "#EB9A1B24");
+        ShareToastIcon.Text = ok ? "✓" : "✕";
+        ShareToastIcon.Foreground = Brush(ok ? "#4ADE80" : "#FCA5A5");
+        ShareToastText.Text = LocalizationManager.S(ok ? "About_ShareCopied" : "About_ShareFailed");
+        ShareToast.Visibility = Visibility.Visible;
+
+        ShareToast.BeginAnimation(OpacityProperty, new DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(150)));
+        ShareToastShift.BeginAnimation(TranslateTransform.YProperty, new DoubleAnimation(6, 0, TimeSpan.FromMilliseconds(150)));
+
+        _shareTimer ??= new DispatcherTimer { Interval = TimeSpan.FromSeconds(2.0) };
+        _shareTimer.Tick -= FadeOutShareToast;
+        _shareTimer.Tick += FadeOutShareToast;
         _shareTimer.Start();
     }
 
-    private void HideShareStatus(object? sender, EventArgs e)
+    private void FadeOutShareToast(object? sender, EventArgs e)
     {
         _shareTimer?.Stop();
-        ShareStatus.Visibility = Visibility.Collapsed;
+        var fade = new DoubleAnimation(1, 0, TimeSpan.FromMilliseconds(250));
+        fade.Completed += (_, _) =>
+        {
+            // a newer toast may have started meanwhile; only collapse while the timer is idle
+            if (_shareTimer is { IsEnabled: false }) ShareToast.Visibility = Visibility.Collapsed;
+        };
+        ShareToast.BeginAnimation(OpacityProperty, fade);
     }
+
+    private static SolidColorBrush Brush(string hex) =>
+        new((Color)ColorConverter.ConvertFromString(hex));
 
     // The clipboard can be briefly held by another program; try a few times before giving up.
     private static bool TryCopyToClipboard(string text)

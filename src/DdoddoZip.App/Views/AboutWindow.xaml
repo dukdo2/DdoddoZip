@@ -3,15 +3,20 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:loc="clr-namespace:DdoddoZip.App.Services"
         Style="{StaticResource DialogWindow}" WindowStartupLocation="CenterOwner" Width="440" Title="{loc:Str About_Title}">
+    <Grid>
     <StackPanel Margin="20,16">
         <!-- head -->
-        <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
-            <Image Source="pack://application:,,,/Assets/app-source.png" Width="56" Height="56" RenderOptions.BitmapScalingMode="HighQuality" />
-            <StackPanel Margin="14,0,0,0" VerticalAlignment="Center">
+        <Grid Margin="0,0,0,16">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Image Grid.Column="0" Source="pack://application:,,,/Assets/app-source.png" Width="56" Height="56" RenderOptions.BitmapScalingMode="HighQuality" />
+            <StackPanel Grid.Column="1" Margin="14,0,0,0" VerticalAlignment="Center">
                 <TextBlock Text="{loc:Str Common_Brand}" FontSize="18" FontWeight="SemiBold" />
-                <TextBlock x:Name="VersionText" Style="{StaticResource SubText}" FontSize="13" />
+                <TextBlock x:Name="VersionText" Style="{StaticResource SubText}" FontSize="13" TextWrapping="Wrap" />
             </StackPanel>
-        </StackPanel>
+        </Grid>
 
         <!-- update (F20: fully automatic) -->
         <Border BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,0,12">
@@ -40,8 +45,7 @@
         <DockPanel Margin="0,4,0,0">
             <Button DockPanel.Dock="Right" Content="{loc:Str Common_Close}" IsCancel="True" IsDefault="True" Click="Close_Click" />
             <WrapPanel VerticalAlignment="Center">
-                <Button x:Name="ShareButton" Style="{StaticResource TextLink}" Content="{loc:Str About_Share}" Click="Share_Click" Margin="0,0,8,0" />
-                <TextBlock x:Name="ShareStatus" Style="{StaticResource SubText}" VerticalAlignment="Center" Visibility="Collapsed" Margin="0,0,12,0" />
+                <Button x:Name="ShareButton" Style="{StaticResource TextLink}" Content="{loc:Str About_Share}" Click="Share_Click" Margin="0,0,12,0" />
                 <Button Style="{StaticResource TextLink}" Content="{loc:Str About_MorePrograms}" Click="More_Click" Margin="0,0,12,0" />
                 <Button Style="{StaticResource TextLink}" Content="{loc:Str About_Repo}" Click="Repo_Click" Margin="0,0,12,0" />
                 <Button Style="{StaticResource TextLink}" Content="{loc:Str About_License}" Click="License_Click" Margin="0,0,12,0" />
@@ -49,4 +53,21 @@
             </WrapPanel>
         </DockPanel>
     </StackPanel>
+
+    <!-- share toast overlay -->
+    <Border x:Name="ShareToast" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,54"
+            CornerRadius="18" Padding="14,7" BorderThickness="1" BorderBrush="#33FFFFFF" Background="#EB1F2328"
+            IsHitTestVisible="False" Visibility="Collapsed" Opacity="0">
+        <Border.RenderTransform>
+            <TranslateTransform x:Name="ShareToastShift" Y="6" />
+        </Border.RenderTransform>
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="12" ShadowDepth="2" Opacity="0.35" Color="Black" />
+        </Border.Effect>
+        <StackPanel Orientation="Horizontal">
+            <TextBlock x:Name="ShareToastIcon" FontWeight="Bold" Foreground="#4ADE80" VerticalAlignment="Center" Margin="0,0,8,0" />
+            <TextBlock x:Name="ShareToastText" FontWeight="SemiBold" Foreground="White" VerticalAlignment="Center" />
+        </StackPanel>
+    </Border>
+    </Grid>
 </Window>
