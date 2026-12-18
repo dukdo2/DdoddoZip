@@ -8,6 +8,8 @@
 
 <p align="center">압축하고 푸는 데 필요한 기능만 담았어요. 한글 파일명이 깨지지 않게 처리하고, 탐색기 우클릭으로 바로 압축하고 풀 수 있어요.</p>
 
+<p align="center">화면 언어: 한국어 · English · 简体中文 · Español · 日本語 (설정에서 변경)</p>
+
 <p align="center">
   <a href="../../releases/latest"><b>설치 파일 내려받기</b></a> ·
   Windows 10/11 64비트 · 무료 · MIT 라이선스
@@ -98,7 +100,7 @@ powershell -ExecutionPolicy Bypass -File build.ps1 -Test -Installer
 
 ## English
 
-DdoddoZip is a free, ad-free file archiver for Windows 10/11 (64-bit). The interface is in Korean.
+DdoddoZip is a free, ad-free file archiver for Windows 10/11 (64-bit). Its interface is available in Korean, English, Simplified Chinese, Spanish, and Japanese. Open **Settings → Language** to change it; the change applies immediately. **Automatic (system language)** follows the Windows display language when supported and uses English otherwise.
 
 - Creates ZIP, 7Z and TAR archives; extracts RAR, ISO, CAB, WIM and more.
 - Fixes garbled Korean file names in ZIP files made on older Windows or macOS.
