@@ -139,6 +139,13 @@
   <data name="Core_NotArchive" xml:space="preserve">
     <value>This isn't an archive, or it's damaged or in an unsupported format.</value>
   </data>
+  <data name="Core_SplitMissing" xml:space="preserve">
+    <value>This split archive ({0} pieces in total) is missing pieces: {1}
+Put all the pieces in the same folder, then open the first file, {2}.</value>
+  </data>
+  <data name="Core_SplitNotFirst" xml:space="preserve">
+    <value>This is one piece of a split archive ({0} pieces in total). Open the first file, {1}. All pieces must be in the same folder.</value>
+  </data>
   <data name="Core_InnerTarFail" xml:space="preserve">
     <value>Couldn't extract the TAR inside the archive.</value>
   </data>

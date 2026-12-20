@@ -526,6 +526,9 @@ Para otra contraseña, cambia el formato a 7Z.</value>
   <data name="Pwd_Wrong" xml:space="preserve">
     <value>La contraseña es incorrecta. Inténtalo de nuevo.</value>
   </data>
+  <data name="Pwd_WrongAttempt" xml:space="preserve">
+    <value>La contraseña no es correcta. Inténtalo de nuevo. (intento {0})</value>
+  </data>
   <data name="Notes_InstallNote" xml:space="preserve">
     <value>DdoddoZip se cerrará un momento y volverá a abrirse al instalar. Si aparece un aviso de administrador, haz clic en [Sí].</value>
   </data>
@@ -549,6 +552,15 @@ Para otra contraseña, cambia el formato a 7Z.</value>
   </data>
   <data name="Prog_SpeedEta" xml:space="preserve">
     <value>{0}/s · quedan {1}</value>
+  </data>
+  <data name="Prog_Speed" xml:space="preserve">
+    <value>{0}/s</value>
+  </data>
+  <data name="Prog_EtaLeft" xml:space="preserve">
+    <value>faltan {0}</value>
+  </data>
+  <data name="Prog_EtaCalculating" xml:space="preserve">
+    <value>Calculando el tiempo restante…</value>
   </data>
   <data name="Prog_CancelAsk" xml:space="preserve">
     <value>¿Cancelar esta tarea?

@@ -526,6 +526,9 @@
   <data name="Pwd_Wrong" xml:space="preserve">
     <value>密码不正确。请重新输入。</value>
   </data>
+  <data name="Pwd_WrongAttempt" xml:space="preserve">
+    <value>密码不正确，请重新输入。(第 {0} 次尝试)</value>
+  </data>
   <data name="Notes_InstallNote" xml:space="preserve">
     <value>安装时 DdoddoZip 会短暂关闭并重新打开。如果出现管理员确认窗口，请点击[是]。</value>
   </data>
@@ -549,6 +552,15 @@
   </data>
   <data name="Prog_SpeedEta" xml:space="preserve">
     <value>{0}/s · 剩余 {1}</value>
+  </data>
+  <data name="Prog_Speed" xml:space="preserve">
+    <value>{0}/s</value>
+  </data>
+  <data name="Prog_EtaLeft" xml:space="preserve">
+    <value>剩余 {0}</value>
+  </data>
+  <data name="Prog_EtaCalculating" xml:space="preserve">
+    <value>正在估算剩余时间…</value>
   </data>
   <data name="Prog_CancelAsk" xml:space="preserve">
     <value>要取消此任务吗？

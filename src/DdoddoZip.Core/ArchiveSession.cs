@@ -51,6 +51,9 @@ public sealed class ArchiveSession : IDisposable
         if (!File.Exists(path))
             throw new ArchiveException(ArchiveErrorKind.Io, CoreStrings.S("Core_FileNotFound", path));
 
+        if (SplitArchiveSet.Inspect(path) is { } split && SplitArchiveSet.Describe(split) is { } splitMessage)
+            throw new ArchiveException(ArchiveErrorKind.SplitArchive, splitMessage);
+
         var session = new ArchiveSession(path) { _password = options.Password };
         try
         {

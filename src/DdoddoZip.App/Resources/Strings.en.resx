@@ -526,6 +526,9 @@ Replace it?</value>
   <data name="Pwd_Wrong" xml:space="preserve">
     <value>The password is wrong. Please try again.</value>
   </data>
+  <data name="Pwd_WrongAttempt" xml:space="preserve">
+    <value>That password isn't right. Please try again. (attempt {0})</value>
+  </data>
   <data name="Notes_InstallNote" xml:space="preserve">
     <value>DdoddoZip will close briefly and reopen when it installs. If an administrator prompt appears, click [Yes].</value>
   </data>
@@ -549,6 +552,15 @@ Replace it?</value>
   </data>
   <data name="Prog_SpeedEta" xml:space="preserve">
     <value>{0}/s · {1} left</value>
+  </data>
+  <data name="Prog_Speed" xml:space="preserve">
+    <value>{0}/s</value>
+  </data>
+  <data name="Prog_EtaLeft" xml:space="preserve">
+    <value>{0} left</value>
+  </data>
+  <data name="Prog_EtaCalculating" xml:space="preserve">
+    <value>Estimating time left…</value>
   </data>
   <data name="Prog_CancelAsk" xml:space="preserve">
     <value>Cancel this task?

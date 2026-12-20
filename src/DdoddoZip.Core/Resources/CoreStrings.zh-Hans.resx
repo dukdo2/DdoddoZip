@@ -139,6 +139,13 @@
   <data name="Core_NotArchive" xml:space="preserve">
     <value>这不是压缩文件，或者已损坏或格式不受支持。</value>
   </data>
+  <data name="Core_SplitMissing" xml:space="preserve">
+    <value>分卷压缩文件(共 {0} 个分卷)缺少分卷: {1}
+请将所有分卷放在同一文件夹，然后打开第一个文件 {2}。</value>
+  </data>
+  <data name="Core_SplitNotFirst" xml:space="preserve">
+    <value>这是分卷压缩文件(共 {0} 个分卷)的一部分。请打开第一个文件 {1}。所有分卷必须在同一文件夹中。</value>
+  </data>
   <data name="Core_InnerTarFail" xml:space="preserve">
     <value>无法提取压缩文件中的 TAR。</value>
   </data>

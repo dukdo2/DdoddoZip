@@ -28,6 +28,8 @@ public enum ArchiveErrorKind
     WrongPassword,
     Unsupported,
     Io,
+    /// <summary>One piece of a split archive: a piece is missing, or it is not the first piece.</summary>
+    SplitArchive,
 }
 
 public sealed class ArchiveException(ArchiveErrorKind kind, string message, Exception? inner = null)

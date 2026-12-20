@@ -526,6 +526,9 @@
   <data name="Pwd_Wrong" xml:space="preserve">
     <value>암호가 맞지 않습니다. 다시 입력해 주세요.</value>
   </data>
+  <data name="Pwd_WrongAttempt" xml:space="preserve">
+    <value>암호가 맞지 않습니다. 다시 입력해 주세요. ({0}번째 시도)</value>
+  </data>
   <data name="Notes_InstallNote" xml:space="preserve">
     <value>설치하면 또또집이 잠시 닫혔다가 다시 열립니다. 관리자 확인 창이 뜨면 [예]를 눌러 주세요.</value>
   </data>
@@ -549,6 +552,15 @@
   </data>
   <data name="Prog_SpeedEta" xml:space="preserve">
     <value>{0}/s · 남은 시간 {1}</value>
+  </data>
+  <data name="Prog_Speed" xml:space="preserve">
+    <value>{0}/s</value>
+  </data>
+  <data name="Prog_EtaLeft" xml:space="preserve">
+    <value>{0} 남음</value>
+  </data>
+  <data name="Prog_EtaCalculating" xml:space="preserve">
+    <value>남은 시간 계산 중…</value>
   </data>
   <data name="Prog_CancelAsk" xml:space="preserve">
     <value>작업을 취소할까요?

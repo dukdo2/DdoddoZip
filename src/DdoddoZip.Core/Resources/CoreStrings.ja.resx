@@ -139,6 +139,13 @@
   <data name="Core_NotArchive" xml:space="preserve">
     <value>圧縮ファイルではないか、破損しているか、対応していない形式です。</value>
   </data>
+  <data name="Core_SplitMissing" xml:space="preserve">
+    <value>分割圧縮ファイル(全 {0} 個)に足りない部分があります: {1}
+すべての部分を同じフォルダーに置いてから、最初のファイル {2} を開いてください。</value>
+  </data>
+  <data name="Core_SplitNotFirst" xml:space="preserve">
+    <value>分割圧縮ファイル(全 {0} 個)の一部です。最初のファイル {1} を開いてください。すべての部分が同じフォルダーにある必要があります。</value>
+  </data>
   <data name="Core_InnerTarFail" xml:space="preserve">
     <value>圧縮ファイル内の TAR を取り出せませんでした。</value>
   </data>

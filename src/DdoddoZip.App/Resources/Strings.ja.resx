@@ -526,6 +526,9 @@
   <data name="Pwd_Wrong" xml:space="preserve">
     <value>パスワードが正しくありません。もう一度入力してください。</value>
   </data>
+  <data name="Pwd_WrongAttempt" xml:space="preserve">
+    <value>パスワードが違います。もう一度入力してください。({0} 回目)</value>
+  </data>
   <data name="Notes_InstallNote" xml:space="preserve">
     <value>インストール時に DdoddoZip は一時的に閉じて再び開きます。管理者の確認画面が出たら[はい]をクリックしてください。</value>
   </data>
@@ -549,6 +552,15 @@
   </data>
   <data name="Prog_SpeedEta" xml:space="preserve">
     <value>{0}/s · 残り {1}</value>
+  </data>
+  <data name="Prog_Speed" xml:space="preserve">
+    <value>{0}/s</value>
+  </data>
+  <data name="Prog_EtaLeft" xml:space="preserve">
+    <value>残り{0}</value>
+  </data>
+  <data name="Prog_EtaCalculating" xml:space="preserve">
+    <value>残り時間を計算中…</value>
   </data>
   <data name="Prog_CancelAsk" xml:space="preserve">
     <value>作業をキャンセルしますか？

@@ -19,8 +19,8 @@ public partial class ProgressWindow : Window, IProgress<ArchiveProgress>
     private bool _closingByCode;
     private bool _cancelRequested;
 
-    // speed is averaged over a sliding window of recent samples
-    private readonly Queue<(double Seconds, ulong Bytes)> _samples = new();
+    // speed and time left come from a sliding average of recent samples
+    private readonly EtaEstimator _eta = new(windowSeconds: 5);
 
     public event Action? CancelRequested;
 
@@ -66,17 +66,17 @@ public partial class ProgressWindow : Window, IProgress<ArchiveProgress>
             CurrentItem.Text = Path.GetFileName(p.CurrentItem);
         SizeText.Text = p.TotalBytes > 0 ? $"{Fmt.Bytes(p.CompletedBytes)} / {Fmt.Bytes(p.TotalBytes)}" : "";
 
-        var now = _clock.Elapsed.TotalSeconds;
-        _samples.Enqueue((now, p.CompletedBytes));
-        while (_samples.Count > 2 && now - _samples.Peek().Seconds > 3) _samples.Dequeue();
-        var first = _samples.Peek();
-        var seconds = now - first.Seconds;
-        if (seconds > 0.5 && p.CompletedBytes > first.Bytes)
-        {
-            var speed = (p.CompletedBytes - first.Bytes) / seconds;
-            var left = p.TotalBytes > p.CompletedBytes ? TimeSpan.FromSeconds((p.TotalBytes - p.CompletedBytes) / speed) : TimeSpan.Zero;
-            SpeedText.Text = LocalizationManager.S("Prog_SpeedEta", Fmt.Bytes((ulong)speed), Fmt.Duration(left));
-        }
+        var left = _eta.Update(_clock.Elapsed.TotalSeconds, p.CompletedBytes, p.TotalBytes);
+        if (_eta.BytesPerSecond is { } speed)
+            SpeedText.Text = LocalizationManager.S("Prog_Speed", Fmt.Bytes((ulong)speed));
+
+        // "37% · about 1m 20s left"; nothing is promised before there is a speed to base it on.
+        var percentText = $"{percent:N0}%";
+        if (p.TotalBytes > 0 && left is { } remaining && remaining > TimeSpan.Zero)
+            percentText += " · " + LocalizationManager.S("Prog_EtaLeft", Fmt.Duration(remaining));
+        else if (p.TotalBytes > 0 && left is null && p.CompletedBytes < p.TotalBytes)
+            percentText += " · " + LocalizationManager.S("Prog_EtaCalculating");
+        PercentText.Text = percentText;
     }
 
     private void Cancel_Click(object sender, RoutedEventArgs e) => AskCancel();

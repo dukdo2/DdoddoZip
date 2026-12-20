@@ -139,6 +139,13 @@
   <data name="Core_NotArchive" xml:space="preserve">
     <value>Esto no es un archivo comprimido, o está dañado o en un formato no compatible.</value>
   </data>
+  <data name="Core_SplitMissing" xml:space="preserve">
+    <value>Al archivo dividido ({0} partes en total) le faltan partes: {1}
+Pon todas las partes en la misma carpeta y abre el primer archivo, {2}.</value>
+  </data>
+  <data name="Core_SplitNotFirst" xml:space="preserve">
+    <value>Esta es una parte de un archivo dividido ({0} partes en total). Abre el primer archivo, {1}. Todas las partes deben estar en la misma carpeta.</value>
+  </data>
   <data name="Core_InnerTarFail" xml:space="preserve">
     <value>No se pudo extraer el TAR dentro del archivo.</value>
   </data>
