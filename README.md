@@ -34,6 +34,9 @@
 - **무결성 검사.** 풀지 않고 파일이 손상되지 않았는지 확인해요.
 - **다양한 형식.** 압축은 ZIP·7Z·TAR로 만들고, 풀기는 RAR·ISO·CAB 등 여러 형식을 지원해요.
 - **빠름.** 작은 파일이 많은 압축 파일도 여러 파일을 동시에 써서 빠르게 풀어요.
+- **분할 압축 안내.** `.z01`·`.001`처럼 나뉜 압축 파일에서 빠진 조각이 있으면 몇 번 조각이 없는지 알려 줘요. (v1.4.0)
+- **암호 바로 재입력.** 암호를 잘못 넣으면 같은 창에서 오류를 알려 주고 바로 다시 입력할 수 있어요. (v1.4.0)
+- **남은 시간 표시.** 용량이 큰 압축·풀기 작업은 남은 예상 시간(ETA)을 보여 줘요. (v1.4.0)
 
 ## 지원 형식
 
@@ -106,5 +109,6 @@ DdoddoZip is a free, ad-free file archiver for Windows 10/11 (64-bit). Its inter
 - Fixes garbled Korean file names in ZIP files made on older Windows or macOS.
 - Compress and extract from the Explorer right-click menu.
 - AES-256 encryption for ZIP and 7Z, integrity test, and the `ddz` command-line tool.
+- New in v1.4.0: a clear message naming the missing part of a split archive (`.z01`, `.001`, ...), retry a wrong password right in the dialog, and an estimated time remaining (ETA) for large jobs.
 
 Download the installer from [Releases](../../releases/latest).
