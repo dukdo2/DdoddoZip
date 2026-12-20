@@ -687,4 +687,61 @@ Archivo recibido: {1}</value>
   <data name="About_ShareFailed" xml:space="preserve">
     <value>No se pudo copiar</value>
   </data>
+  <data name="Main_TreeToggle" xml:space="preserve">
+    <value>Árbol</value>
+  </data>
+  <data name="Main_TreeToggleTip" xml:space="preserve">
+    <value>Mostrar u ocultar el árbol de carpetas de la izquierda</value>
+  </data>
+  <data name="Main_HashMenu" xml:space="preserve">
+    <value>Comprobar hash (SHA-256 / MD5)</value>
+  </data>
+  <data name="Hash_Title" xml:space="preserve">
+    <value>Comprobar hash</value>
+  </data>
+  <data name="Hash_Extracting" xml:space="preserve">
+    <value>Leyendo el archivo del comprimido…</value>
+  </data>
+  <data name="Hash_Calculating" xml:space="preserve">
+    <value>Calculando los hashes…</value>
+  </data>
+  <data name="Hash_Done" xml:space="preserve">
+    <value>Cálculo terminado.</value>
+  </data>
+  <data name="Hash_Cancelled" xml:space="preserve">
+    <value>Cálculo cancelado.</value>
+  </data>
+  <data name="Hash_Failed" xml:space="preserve">
+    <value>No se pudieron calcular los hashes.</value>
+  </data>
+  <data name="Hash_Recalc" xml:space="preserve">
+    <value>Recalcular</value>
+  </data>
+  <data name="Hash_Copy" xml:space="preserve">
+    <value>Copiar</value>
+  </data>
+  <data name="Hash_Copied" xml:space="preserve">
+    <value>Copiado</value>
+  </data>
+  <data name="Hash_CopyFailed" xml:space="preserve">
+    <value>No se pudo copiar</value>
+  </data>
+  <data name="Hash_ExpectedHint" xml:space="preserve">
+    <value>Pega aquí un hash para comparar</value>
+  </data>
+  <data name="Hash_WaitCompare" xml:space="preserve">
+    <value>Se comparará cuando termine el cálculo.</value>
+  </data>
+  <data name="Hash_Match" xml:space="preserve">
+    <value>Coincide</value>
+  </data>
+  <data name="Hash_Mismatch" xml:space="preserve">
+    <value>No coincide</value>
+  </data>
+  <data name="Hash_MismatchLength" xml:space="preserve">
+    <value>No coincide · el valor pegado tiene {0} caracteres y este hash tiene {1}</value>
+  </data>
+  <data name="Hash_Md5Note" xml:space="preserve">
+    <value>MD5 es un método antiguo. Úsalo solo para comprobar que los archivos son iguales.</value>
+  </data>
 </root>

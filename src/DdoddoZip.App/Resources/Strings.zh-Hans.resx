@@ -687,4 +687,61 @@
   <data name="About_ShareFailed" xml:space="preserve">
     <value>复制失败</value>
   </data>
+  <data name="Main_TreeToggle" xml:space="preserve">
+    <value>文件夹树</value>
+  </data>
+  <data name="Main_TreeToggleTip" xml:space="preserve">
+    <value>显示或隐藏左侧的文件夹树</value>
+  </data>
+  <data name="Main_HashMenu" xml:space="preserve">
+    <value>查看哈希值 (SHA-256 / MD5)</value>
+  </data>
+  <data name="Hash_Title" xml:space="preserve">
+    <value>查看哈希值</value>
+  </data>
+  <data name="Hash_Extracting" xml:space="preserve">
+    <value>正在从压缩包中读取文件…</value>
+  </data>
+  <data name="Hash_Calculating" xml:space="preserve">
+    <value>正在计算哈希值…</value>
+  </data>
+  <data name="Hash_Done" xml:space="preserve">
+    <value>计算完成。</value>
+  </data>
+  <data name="Hash_Cancelled" xml:space="preserve">
+    <value>已取消计算。</value>
+  </data>
+  <data name="Hash_Failed" xml:space="preserve">
+    <value>无法计算哈希值。</value>
+  </data>
+  <data name="Hash_Recalc" xml:space="preserve">
+    <value>重新计算</value>
+  </data>
+  <data name="Hash_Copy" xml:space="preserve">
+    <value>复制</value>
+  </data>
+  <data name="Hash_Copied" xml:space="preserve">
+    <value>已复制</value>
+  </data>
+  <data name="Hash_CopyFailed" xml:space="preserve">
+    <value>复制失败</value>
+  </data>
+  <data name="Hash_ExpectedHint" xml:space="preserve">
+    <value>在此粘贴要比较的哈希值</value>
+  </data>
+  <data name="Hash_WaitCompare" xml:space="preserve">
+    <value>计算完成后会进行比较。</value>
+  </data>
+  <data name="Hash_Match" xml:space="preserve">
+    <value>一致</value>
+  </data>
+  <data name="Hash_Mismatch" xml:space="preserve">
+    <value>不一致</value>
+  </data>
+  <data name="Hash_MismatchLength" xml:space="preserve">
+    <value>不一致 · 粘贴的值为 {0} 位，此哈希应为 {1} 位</value>
+  </data>
+  <data name="Hash_Md5Note" xml:space="preserve">
+    <value>MD5 是较旧的算法，仅用于确认文件是否一致。</value>
+  </data>
 </root>

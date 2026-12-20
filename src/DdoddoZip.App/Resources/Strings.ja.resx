@@ -687,4 +687,61 @@
   <data name="About_ShareFailed" xml:space="preserve">
     <value>コピーできませんでした</value>
   </data>
+  <data name="Main_TreeToggle" xml:space="preserve">
+    <value>フォルダーツリー</value>
+  </data>
+  <data name="Main_TreeToggleTip" xml:space="preserve">
+    <value>左のフォルダーツリーを表示または非表示にします</value>
+  </data>
+  <data name="Main_HashMenu" xml:space="preserve">
+    <value>ハッシュを確認 (SHA-256 / MD5)</value>
+  </data>
+  <data name="Hash_Title" xml:space="preserve">
+    <value>ハッシュの確認</value>
+  </data>
+  <data name="Hash_Extracting" xml:space="preserve">
+    <value>圧縮ファイルから読み込んでいます…</value>
+  </data>
+  <data name="Hash_Calculating" xml:space="preserve">
+    <value>ハッシュを計算しています…</value>
+  </data>
+  <data name="Hash_Done" xml:space="preserve">
+    <value>計算が完了しました。</value>
+  </data>
+  <data name="Hash_Cancelled" xml:space="preserve">
+    <value>計算をキャンセルしました。</value>
+  </data>
+  <data name="Hash_Failed" xml:space="preserve">
+    <value>ハッシュを計算できませんでした。</value>
+  </data>
+  <data name="Hash_Recalc" xml:space="preserve">
+    <value>再計算</value>
+  </data>
+  <data name="Hash_Copy" xml:space="preserve">
+    <value>コピー</value>
+  </data>
+  <data name="Hash_Copied" xml:space="preserve">
+    <value>コピーしました</value>
+  </data>
+  <data name="Hash_CopyFailed" xml:space="preserve">
+    <value>コピーできませんでした</value>
+  </data>
+  <data name="Hash_ExpectedHint" xml:space="preserve">
+    <value>比較するハッシュをここに貼り付けてください</value>
+  </data>
+  <data name="Hash_WaitCompare" xml:space="preserve">
+    <value>計算が終わったら比較します。</value>
+  </data>
+  <data name="Hash_Match" xml:space="preserve">
+    <value>一致</value>
+  </data>
+  <data name="Hash_Mismatch" xml:space="preserve">
+    <value>一致しません</value>
+  </data>
+  <data name="Hash_MismatchLength" xml:space="preserve">
+    <value>一致しません · 貼り付けた値は{0}文字、このハッシュは{1}文字です</value>
+  </data>
+  <data name="Hash_Md5Note" xml:space="preserve">
+    <value>MD5は古い方式です。ファイルが同じか確認する用途にだけ使ってください。</value>
+  </data>
 </root>

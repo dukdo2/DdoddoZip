@@ -51,6 +51,7 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
+        ApplyTreeVisibility();
         ShowRecent();
         var support = SupportLinks.Any ? Visibility.Visible : Visibility.Collapsed;
         ToolSupport.Visibility = support;
@@ -558,11 +559,7 @@ public partial class MainWindow : Window
         {
             if (r.IsFolder && r.Folder is not null)
             {
-                foreach (var n in r.Folder.SelfAndDescendants())
-                {
-                    if (n.Entry is not null) list.Add(n.Entry);
-                    list.AddRange(n.Files);
-                }
+                list.AddRange(r.Folder.CollectEntries());
             }
             else if (r.Entry is not null)
             {
@@ -683,13 +680,26 @@ public partial class MainWindow : Window
         var rows = SelectedRows();
         if (rows.Count == 0) return;
 
-        var entries = CollectEntries(rows);
+        await DragOutAsync(FileList, CollectEntries(rows), _current?.Path,
+            rows.Select(r => r.Name).ToList(), rows.Count(r => r.IsFolder));
+    }
+
+    /// <summary>
+    /// Extracts the entries to a temporary folder and starts a file drag from <paramref name="source"/>, so they can be
+    /// dropped in Explorer or on the desktop. Shared by the file list and the folder tree (same size / progress policy).
+    /// </summary>
+    /// <param name="baseFolder">Archive folder that becomes the root of what is written.</param>
+    /// <param name="topNames">Names of the top-level items that end up in the temporary folder.</param>
+    /// <param name="folderCount">How many of those top-level items are folders (an empty folder is still worth dropping).</param>
+    private async Task DragOutAsync(UIElement source, List<ArchiveEntry> entries, string? baseFolder,
+        IReadOnlyList<string> topNames, int folderCount)
+    {
+        if (_session is not { } session || entries.Count == 0) return;
         var options = new ExtractOptions
         {
             Destination = TempFiles.NewFolder(), Indices = entries.Select(x => x.Index).ToList(),
-            BaseFolder = _current?.Path, FolderMode = FolderMode.Never, Overwrite = OverwriteMode.Overwrite,
+            BaseFolder = baseFolder, FolderMode = FolderMode.Never, Overwrite = OverwriteMode.Overwrite,
         };
-        var session = _session;
         ulong size = 0;
         foreach (var x in entries) size += x.Size;
 
@@ -704,10 +714,10 @@ public partial class MainWindow : Window
             result = await Operation.RunAsync(this, LocalizationManager.S("Main_PreparingDragOut"),
                 (p, ia, ct) => session.Extract(options, ia, p, ct), LocalizationManager.S("Main_CantExtractOut"));
         }
-        if (result is null || result.FilesWritten + rows.Count(r => r.IsFolder) == 0) return;
+        if (result is null || result.FilesWritten + folderCount == 0) return;
 
-        var paths = rows
-            .Select(r => PathGuard.SanitizeRelative(r.Name, out _))
+        var paths = topNames
+            .Select(n => PathGuard.SanitizeRelative(n, out _))
             .Where(n => n is not null)
             .Select(n => Path.Combine(options.Destination, n!))
             .Where(p => File.Exists(p) || Directory.Exists(p))
@@ -717,12 +727,98 @@ public partial class MainWindow : Window
         _draggingOut = true;
         try
         {
-            DragDrop.DoDragDrop(FileList, new DataObject(DataFormats.FileDrop, paths), DragDropEffects.Copy | DragDropEffects.Move);
+            DragDrop.DoDragDrop(source, new DataObject(DataFormats.FileDrop, paths), DragDropEffects.Copy | DragDropEffects.Move);
         }
         finally
         {
             _draggingOut = false;
         }
+    }
+
+    // ── left folder tree: drag a folder out (1.5) ──
+
+    private Point _treeDragStart;
+    private FolderNode? _treeDragNode;
+
+    private void FolderTree_PreviewMouseDown(object sender, MouseButtonEventArgs e)
+    {
+        _treeDragStart = e.GetPosition(FolderTree);
+        _treeDragNode = null;
+        if (e.OriginalSource is not DependencyObject d) return;
+        if (FindParent<System.Windows.Controls.Primitives.ToggleButton>(d) is not null) return; // the expand arrow
+        if (FindParent<TreeViewItem>(d) is { DataContext: FolderNode node }) _treeDragNode = node;
+    }
+
+    private async void FolderTree_PreviewMouseMove(object sender, MouseEventArgs e)
+    {
+        if (_treeDragNode is not { } node || e.LeftButton != MouseButtonState.Pressed || _session is null) return;
+        var pos = e.GetPosition(FolderTree);
+        if (Math.Abs(pos.X - _treeDragStart.X) < SystemParameters.MinimumHorizontalDragDistance &&
+            Math.Abs(pos.Y - _treeDragStart.Y) < SystemParameters.MinimumVerticalDragDistance) return;
+
+        _treeDragNode = null;
+        var entries = node.CollectEntries();
+        if (node.Parent is { } parent)
+        {
+            // A folder: it lands in Explorer as a folder of the same name.
+            await DragOutAsync(FolderTree, entries, parent.Path, [node.Name], folderCount: 1);
+        }
+        else
+        {
+            // The archive's root: drop its contents (the root has no folder name of its own).
+            var names = node.Children.Select(c => c.Name).Concat(node.Files.Select(f => f.Name)).ToList();
+            await DragOutAsync(FolderTree, entries, "", names, node.Children.Count);
+        }
+    }
+
+    // ── show / hide the folder tree (1.5) ──
+
+    private double _treeWidth = 220;
+
+    private void TreeToggle_Click(object sender, RoutedEventArgs e)
+    {
+        var settings = AppSettings.Current;
+        if (settings.ShowFolderTree && FolderTree.ActualWidth > 0) _treeWidth = FolderTree.ActualWidth;
+        settings.ShowFolderTree = !settings.ShowFolderTree;
+        settings.Save();
+        ApplyTreeVisibility();
+    }
+
+    private void ApplyTreeVisibility()
+    {
+        bool show = AppSettings.Current.ShowFolderTree;
+        FolderTree.Visibility = show ? Visibility.Visible : Visibility.Collapsed;
+        TreeSplitter.Visibility = show ? Visibility.Visible : Visibility.Collapsed;
+        TreeColumn.MinWidth = show ? 120 : 0;
+        TreeColumn.Width = new GridLength(show ? _treeWidth : 0);
+        TreeSplitterColumn.Width = show ? GridLength.Auto : new GridLength(0);
+        TreeToggleBadge.SetResourceReference(Border.BackgroundProperty, show ? "AccentLight" : "Hover");
+    }
+
+    // ── right-click menu on the file list: hash check (1.5) ──
+
+    // Right-click selects the row under the pointer (unless it is already part of the selection).
+    private void FileList_PreviewRightDown(object sender, MouseButtonEventArgs e)
+    {
+        if (e.OriginalSource is DependencyObject d && FindParent<DataGridRow>(d) is { Item: ItemRow row } &&
+            !FileList.SelectedItems.Contains(row))
+        {
+            FileList.SelectedItems.Clear();
+            FileList.SelectedItem = row;
+        }
+    }
+
+    private void FileList_ContextMenuOpening(object sender, ContextMenuEventArgs e)
+    {
+        var rows = SelectedRows();
+        if (rows.Count == 0) { e.Handled = true; return; } // empty area: no menu
+        HashMenuItem.IsEnabled = rows is [{ IsFolder: false, Entry: not null }];
+    }
+
+    private void Hash_Click(object sender, RoutedEventArgs e)
+    {
+        if (_session is null || SelectedRows() is not [{ IsFolder: false, Entry: { } entry }]) return;
+        HashWindow.Show(this, _session, entry);
     }
 
     // ───────────────────────── drag in / compress ─────────────────────────

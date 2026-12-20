@@ -20,6 +20,9 @@ public sealed class AppSettings
     public string LastLevel { get; set; } = "Normal";
     public bool OpenFolderAfterExtract { get; set; }
 
+    /// <summary>1.5: show the folder tree on the left of the file list.</summary>
+    public bool ShowFolderTree { get; set; } = true;
+
     // F17 theme / F21 language (1.2). "system"/"light"/"dark"; "auto"/"ko"/"en"/"zh-Hans"/"es"/"ja".
     public string Theme { get; set; } = "system";
     public string Language { get; set; } = "auto";

@@ -54,6 +54,18 @@ public sealed class FolderNode : Bindable
                 yield return d;
     }
 
+    /// <summary>The folder's own entry, every sub-folder entry and every file below it (what dragging this folder out extracts).</summary>
+    public List<ArchiveEntry> CollectEntries()
+    {
+        var list = new List<ArchiveEntry>();
+        foreach (var n in SelfAndDescendants())
+        {
+            if (n.Entry is not null) list.Add(n.Entry);
+            list.AddRange(n.Files);
+        }
+        return list;
+    }
+
     public static FolderNode Build(string archiveName, IReadOnlyList<ArchiveEntry> entries, ImageSource? folderIcon)
     {
         var root = new FolderNode(archiveName, "", null) { Icon = folderIcon, IsExpanded = true };

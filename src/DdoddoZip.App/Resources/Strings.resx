@@ -687,4 +687,61 @@
   <data name="About_ShareFailed" xml:space="preserve">
     <value>복사하지 못했어요</value>
   </data>
+  <data name="Main_TreeToggle" xml:space="preserve">
+    <value>폴더 트리</value>
+  </data>
+  <data name="Main_TreeToggleTip" xml:space="preserve">
+    <value>왼쪽 폴더 트리를 보이거나 숨겨요</value>
+  </data>
+  <data name="Main_HashMenu" xml:space="preserve">
+    <value>해시 확인 (SHA-256 / MD5)</value>
+  </data>
+  <data name="Hash_Title" xml:space="preserve">
+    <value>해시 확인</value>
+  </data>
+  <data name="Hash_Extracting" xml:space="preserve">
+    <value>압축 안에서 파일을 읽고 있어요…</value>
+  </data>
+  <data name="Hash_Calculating" xml:space="preserve">
+    <value>해시를 계산하고 있어요…</value>
+  </data>
+  <data name="Hash_Done" xml:space="preserve">
+    <value>계산을 마쳤어요.</value>
+  </data>
+  <data name="Hash_Cancelled" xml:space="preserve">
+    <value>계산을 취소했어요.</value>
+  </data>
+  <data name="Hash_Failed" xml:space="preserve">
+    <value>해시를 계산하지 못했어요.</value>
+  </data>
+  <data name="Hash_Recalc" xml:space="preserve">
+    <value>다시 계산</value>
+  </data>
+  <data name="Hash_Copy" xml:space="preserve">
+    <value>복사</value>
+  </data>
+  <data name="Hash_Copied" xml:space="preserve">
+    <value>복사했어요</value>
+  </data>
+  <data name="Hash_CopyFailed" xml:space="preserve">
+    <value>복사하지 못했어요</value>
+  </data>
+  <data name="Hash_ExpectedHint" xml:space="preserve">
+    <value>비교할 해시를 여기에 붙여넣으세요</value>
+  </data>
+  <data name="Hash_WaitCompare" xml:space="preserve">
+    <value>계산이 끝나면 비교해요.</value>
+  </data>
+  <data name="Hash_Match" xml:space="preserve">
+    <value>일치함</value>
+  </data>
+  <data name="Hash_Mismatch" xml:space="preserve">
+    <value>일치하지 않음</value>
+  </data>
+  <data name="Hash_MismatchLength" xml:space="preserve">
+    <value>일치하지 않음 · 붙여넣은 값은 {0}자, 이 해시는 {1}자예요</value>
+  </data>
+  <data name="Hash_Md5Note" xml:space="preserve">
+    <value>MD5는 오래된 방식이에요. 파일이 같은지 확인하는 용도로만 쓰세요.</value>
+  </data>
 </root>

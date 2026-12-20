@@ -117,6 +117,9 @@
                         <StackPanel Orientation="Horizontal"><Border Style="{StaticResource ToolBadge}"><TextBlock Style="{StaticResource ToolBadgeText}" Text="＋" /></Border><TextBlock Text="{loc:Str Main_Compress}" /></StackPanel>
                     </Button>
                     <Rectangle Width="1" Fill="{DynamicResource Line}" Margin="6,4" />
+                    <Button x:Name="TreeToggleButton" Style="{StaticResource ToolButton}" Click="TreeToggle_Click" ToolTip="{loc:Str Main_TreeToggleTip}">
+                        <StackPanel Orientation="Horizontal"><Border x:Name="TreeToggleBadge" Style="{StaticResource ToolBadge}"><TextBlock Style="{StaticResource ToolBadgeText}" Text="☰" /></Border><TextBlock Text="{loc:Str Main_TreeToggle}" /></StackPanel>
+                    </Button>
                     <Button x:Name="EncodingButton" Style="{StaticResource ToolButton}" Click="Encoding_Click" ToolTip="{loc:Str Main_EncodingTip}">
                         <StackPanel Orientation="Horizontal"><Border Style="{StaticResource ToolBadge}"><TextBlock Style="{StaticResource ToolBadgeText}" Text="가" /></Border><TextBlock Text="{loc:Str Main_Encoding}" /></StackPanel>
                         <Button.ContextMenu>
@@ -182,14 +185,15 @@
             <!-- tree + list -->
             <Grid>
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="220" MinWidth="120" />
-                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition x:Name="TreeColumn" Width="220" MinWidth="120" />
+                    <ColumnDefinition x:Name="TreeSplitterColumn" Width="Auto" />
                     <ColumnDefinition Width="*" MinWidth="200" />
                     <ColumnDefinition Width="Auto" />
                     <ColumnDefinition x:Name="PreviewColumn" Width="260" MinWidth="140" />
                 </Grid.ColumnDefinitions>
                 <TreeView x:Name="FolderTree" Background="{DynamicResource Pane}" BorderThickness="0" Padding="4,6"
-                          SelectedItemChanged="FolderTree_SelectedItemChanged">
+                          SelectedItemChanged="FolderTree_SelectedItemChanged"
+                          PreviewMouseLeftButtonDown="FolderTree_PreviewMouseDown" PreviewMouseMove="FolderTree_PreviewMouseMove">
                     <TreeView.ItemTemplate>
                         <HierarchicalDataTemplate DataType="{x:Type vm:FolderNode}" ItemsSource="{Binding Children}">
                             <StackPanel Orientation="Horizontal">
@@ -199,11 +203,17 @@
                         </HierarchicalDataTemplate>
                     </TreeView.ItemTemplate>
                 </TreeView>
-                <GridSplitter Grid.Column="1" Width="1" Background="{DynamicResource Line}" HorizontalAlignment="Stretch" />
+                <GridSplitter x:Name="TreeSplitter" Grid.Column="1" Width="1" Background="{DynamicResource Line}" HorizontalAlignment="Stretch" />
                 <DataGrid x:Name="FileList" Grid.Column="2" Style="{StaticResource FileGrid}" IsSynchronizedWithCurrentItem="False"
                           MouseDoubleClick="FileList_DoubleClick" KeyDown="FileList_KeyDown"
                           SelectionChanged="FileList_SelectionChanged" Sorting="FileList_Sorting"
-                          PreviewMouseLeftButtonDown="FileList_PreviewMouseDown" PreviewMouseMove="FileList_PreviewMouseMove">
+                          PreviewMouseLeftButtonDown="FileList_PreviewMouseDown" PreviewMouseMove="FileList_PreviewMouseMove"
+                          PreviewMouseRightButtonDown="FileList_PreviewRightDown" ContextMenuOpening="FileList_ContextMenuOpening">
+                    <DataGrid.ContextMenu>
+                        <ContextMenu>
+                            <MenuItem x:Name="HashMenuItem" Header="{loc:Str Main_HashMenu}" Click="Hash_Click" />
+                        </ContextMenu>
+                    </DataGrid.ContextMenu>
                     <DataGrid.Columns>
                         <DataGridTemplateColumn Header="{loc:Str Main_ColName}" Width="*" MinWidth="150" SortMemberPath="Name" CanUserSort="True">
                             <DataGridTemplateColumn.CellTemplate>

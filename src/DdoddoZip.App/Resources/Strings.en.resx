@@ -687,4 +687,61 @@ Received file:    {1}</value>
   <data name="About_ShareFailed" xml:space="preserve">
     <value>Couldn't copy</value>
   </data>
+  <data name="Main_TreeToggle" xml:space="preserve">
+    <value>Folder tree</value>
+  </data>
+  <data name="Main_TreeToggleTip" xml:space="preserve">
+    <value>Show or hide the folder tree on the left</value>
+  </data>
+  <data name="Main_HashMenu" xml:space="preserve">
+    <value>Check hash (SHA-256 / MD5)</value>
+  </data>
+  <data name="Hash_Title" xml:space="preserve">
+    <value>Check hash</value>
+  </data>
+  <data name="Hash_Extracting" xml:space="preserve">
+    <value>Reading the file from the archive…</value>
+  </data>
+  <data name="Hash_Calculating" xml:space="preserve">
+    <value>Calculating the hashes…</value>
+  </data>
+  <data name="Hash_Done" xml:space="preserve">
+    <value>Done.</value>
+  </data>
+  <data name="Hash_Cancelled" xml:space="preserve">
+    <value>Calculation cancelled.</value>
+  </data>
+  <data name="Hash_Failed" xml:space="preserve">
+    <value>Couldn't calculate the hashes.</value>
+  </data>
+  <data name="Hash_Recalc" xml:space="preserve">
+    <value>Recalculate</value>
+  </data>
+  <data name="Hash_Copy" xml:space="preserve">
+    <value>Copy</value>
+  </data>
+  <data name="Hash_Copied" xml:space="preserve">
+    <value>Copied</value>
+  </data>
+  <data name="Hash_CopyFailed" xml:space="preserve">
+    <value>Couldn't copy</value>
+  </data>
+  <data name="Hash_ExpectedHint" xml:space="preserve">
+    <value>Paste a hash here to compare</value>
+  </data>
+  <data name="Hash_WaitCompare" xml:space="preserve">
+    <value>It will be compared when the calculation finishes.</value>
+  </data>
+  <data name="Hash_Match" xml:space="preserve">
+    <value>Match</value>
+  </data>
+  <data name="Hash_Mismatch" xml:space="preserve">
+    <value>Does not match</value>
+  </data>
+  <data name="Hash_MismatchLength" xml:space="preserve">
+    <value>Does not match · the pasted value has {0} characters, this hash has {1}</value>
+  </data>
+  <data name="Hash_Md5Note" xml:space="preserve">
+    <value>MD5 is an old method. Use it only to check that files are the same.</value>
+  </data>
 </root>

@@ -15,4 +15,6 @@
     <SolidColorBrush x:Key="Danger" Color="#FF8398" />
     <SolidColorBrush x:Key="DropBg" Color="#22332E" />
     <SolidColorBrush x:Key="DropLine" Color="#3A6B5E" />
+    <SolidColorBrush x:Key="Success" Color="#4CD08A" />
+    <SolidColorBrush x:Key="Warn" Color="#FFB155" />
 </ResourceDictionary>
