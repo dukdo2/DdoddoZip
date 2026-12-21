@@ -744,4 +744,30 @@ Archivo recibido: {1}</value>
   <data name="Hash_Md5Note" xml:space="preserve">
     <value>MD5 es un método antiguo. Úsalo solo para comprobar que los archivos son iguales.</value>
   </data>
+  <data name="Comp_SplitLabel" xml:space="preserve">
+    <value>Dividir en partes</value>
+  </data>
+  <data name="Comp_SplitNone" xml:space="preserve">
+    <value>No dividir</value>
+  </data>
+  <data name="Comp_SplitEmail" xml:space="preserve">
+    <value>25 MB (correo)</value>
+  </data>
+  <data name="Comp_SplitCustom" xml:space="preserve">
+    <value>Tamaño personalizado</value>
+  </data>
+  <data name="Comp_SplitHint" xml:space="preserve">
+    <value>Si ocupa menos, se guarda en un solo archivo. Para extraer, deja todas las partes en una carpeta y abre el archivo .001.</value>
+  </data>
+  <data name="Comp_SplitInvalid" xml:space="preserve">
+    <value>Escribe el tamaño de cada parte como un número entero de MB entre 1 y {0}.</value>
+  </data>
+  <data name="Comp_SplitOverwriteVolumes" xml:space="preserve">
+    <value>Ya existen {1} partes de {0}.
+El nuevo archivo dividido las reemplazará. ¿Continuar?</value>
+  </data>
+  <data name="Comp_SplitOverwriteSingle" xml:space="preserve">
+    <value>{0} ya existe.
+Se sobrescribe si el resultado cabe en una parte y se conserva si se divide. ¿Continuar?</value>
+  </data>
 </root>

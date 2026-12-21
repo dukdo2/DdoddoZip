@@ -1,5 +1,7 @@
+using System.Globalization;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Threading;
 using DdoddoZip.App.Services;
 using DdoddoZip.Core;
 using Microsoft.Win32;
@@ -115,6 +117,48 @@ public partial class CompressWindow : Window
             : (System.Windows.Media.Brush)Application.Current.Resources["Sub"];
     }
 
+    private const long Megabyte = 1024 * 1024;
+
+    /// <summary>Largest piece size that can be typed (1 TB).</summary>
+    public const long MaxSplitMegabytes = 1024 * 1024;
+
+    /// <summary>A typed piece size: a whole number of MB from 1 to <see cref="MaxSplitMegabytes"/>.</summary>
+    public static bool TryParseSplitMegabytes(string? text, out long bytes)
+    {
+        bytes = 0;
+        if (!long.TryParse(text?.Trim(), NumberStyles.None, CultureInfo.InvariantCulture, out var mb) ||
+            mb < 1 || mb > MaxSplitMegabytes)
+            return false;
+        bytes = mb * Megabyte;
+        return true;
+    }
+
+    private void Split_Changed(object sender, SelectionChangedEventArgs e)
+    {
+        if (SplitCustomPanel is null || SplitHint is null) return; // during InitializeComponent
+        bool custom = SplitBox.SelectedItem == SplitCustomItem;
+        SplitCustomPanel.Visibility = custom ? Visibility.Visible : Visibility.Collapsed;
+        SplitHint.Visibility = SplitBox.SelectedIndex > 0 ? Visibility.Visible : Visibility.Collapsed;
+        // Focus after the drop-down has closed, which would otherwise take the focus back.
+        if (custom) Dispatcher.BeginInvoke(() => { SplitCustomBox.Focus(); SplitCustomBox.SelectAll(); }, DispatcherPriority.Input);
+    }
+
+    /// <summary>False when the typed size is not valid. Null size = no splitting.</summary>
+    private bool TryGetSplitSize(out long? bytes)
+    {
+        bytes = null;
+        if (SplitBox.SelectedItem == SplitCustomItem)
+        {
+            if (!TryParseSplitMegabytes(SplitCustomBox.Text, out var typed)) return false;
+            bytes = typed;
+        }
+        else if (SplitBox.SelectedItem is ComboBoxItem { Tag: string mb })
+        {
+            bytes = long.Parse(mb, CultureInfo.InvariantCulture) * Megabyte;
+        }
+        return true;
+    }
+
     private void Browse_Click(object sender, RoutedEventArgs e)
     {
         var dlg = new OpenFolderDialog { Title = LocalizationManager.S("Comp_PickFolder"), InitialDirectory = FolderBox.Text };
@@ -158,10 +202,24 @@ public partial class CompressWindow : Window
             }
         }
 
-        var dest = Path.Combine(folder, name + ext);
-        if (File.Exists(dest))
+        if (!TryGetSplitSize(out var splitSize))
         {
-            var answer = MessageBox.Show(this, LocalizationManager.S("Comp_OverwriteAsk", Path.GetFileName(dest)), LocalizationManager.S("Comp_Title"),
+            MessageBox.Show(this, LocalizationManager.S("Comp_SplitInvalid", MaxSplitMegabytes), LocalizationManager.S("Comp_Title"), MessageBoxButton.OK, MessageBoxImage.Warning);
+            SplitCustomBox.Focus();
+            SplitCustomBox.SelectAll();
+            return;
+        }
+
+        var dest = Path.Combine(folder, name + ext);
+        var volumes = splitSize is null ? [] : VolumeSplitter.ExistingVolumes(dest);
+        string? question =
+            volumes.Count > 0 ? LocalizationManager.S("Comp_SplitOverwriteVolumes", Path.GetFileName(dest), volumes.Count) :
+            !File.Exists(dest) ? null :
+            splitSize is null ? LocalizationManager.S("Comp_OverwriteAsk", Path.GetFileName(dest)) :
+            LocalizationManager.S("Comp_SplitOverwriteSingle", Path.GetFileName(dest));
+        if (question is not null)
+        {
+            var answer = MessageBox.Show(this, question, LocalizationManager.S("Comp_Title"),
                 MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.No);
             if (answer != MessageBoxResult.Yes) return;
         }
@@ -177,6 +235,7 @@ public partial class CompressWindow : Window
             Level = level,
             Password = password,
             EncryptFileNames = password is not null && EncryptNames.IsChecked == true,
+            SplitSizeBytes = splitSize,
         });
         Close();
     }

@@ -10,7 +10,7 @@
     <ArtifactsPath>$(LOCALAPPDATA)\DdoddoZip.build</ArtifactsPath>
     <Company>DdoddoZip</Company>
     <Product>또또집 (DdoddoZip)</Product>
-    <Version>1.5.0</Version>
+    <Version>1.6.0</Version>
     <!-- Keep only the framework resource languages supported by the UI. -->
     <SatelliteResourceLanguages>ko;en;zh-Hans;es;ja</SatelliteResourceLanguages>
   </PropertyGroup>

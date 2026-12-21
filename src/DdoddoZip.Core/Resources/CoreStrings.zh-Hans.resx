@@ -197,4 +197,13 @@
   <data name="Core_EncUnknown" xml:space="preserve">
     <value>未知</value>
   </data>
+  <data name="Core_SplitTooSmall" xml:space="preserve">
+    <value>分卷大小太小。每个分卷至少需要 {0} KB。</value>
+  </data>
+  <data name="Core_SplitTooMany" xml:space="preserve">
+    <value>将生成 {0} 个分卷。最多 {1} 个，请选择更大的分卷大小。</value>
+  </data>
+  <data name="Core_SplitUnreadable" xml:space="preserve">
+    <value>无法打开此分卷压缩文件(共 {0} 个分卷)。可能缺少最后一个分卷，或某个分卷已损坏。</value>
+  </data>
 </root>

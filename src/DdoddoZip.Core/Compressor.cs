@@ -33,6 +33,8 @@ public static class Compressor
     /// Compresses files and folders into <paramref name="destination"/> (replaced if it exists).
     /// Each source keeps its own name at the top of the archive. Writes to a temp file first,
     /// so a cancelled or failed run never leaves a broken archive behind.
+    /// With <see cref="CompressOptions.SplitSizeBytes"/>, an archive bigger than one piece is written
+    /// as "destination.001", ".002", ... instead of <paramref name="destination"/>.
     /// </summary>
     public static CompressResult Compress(
         IReadOnlyList<string> sources,
@@ -50,11 +52,18 @@ public static class Compressor
         if (options.Password is { Length: 0 })
             throw new ArchiveException(ArchiveErrorKind.Unsupported, CoreStrings.S("Core_EmptyPassword"));
 
+        if (options.SplitSizeBytes is { } wanted)
+            VolumeSplitter.ValidateVolumeSize(wanted);
+
         destination = Path.GetFullPath(destination);
         var lib = SevenZipLibrary.Instance;
         var items = CollectItems(sources, destination, ct);
+        if (options.SplitSizeBytes is not null) // the old pieces are about to be replaced
+            items.RemoveAll(i => i.SourcePath is { } p && VolumeSplitter.IsVolumeOf(p, destination));
         var temp = destination + "." + Guid.NewGuid().ToString("N")[..8] + ".ddz-tmp";
         string? tarTemp = null;
+        IReadOnlyList<string> volumes = [];
+        long archiveBytes;
 
         try
         {
@@ -79,21 +88,29 @@ public static class Compressor
                 RunUpdate(lib, streamHandler, single, temp, options, Scale(progress, 0.5, 0.5), ct);
             }
 
-            File.Move(temp, destination, overwrite: true);
-        }
-        catch
-        {
-            TryDelete(temp);
-            throw;
+            archiveBytes = new FileInfo(temp).Length;
+            if (options.SplitSizeBytes is { } size && archiveBytes > size)
+            {
+                if (tarTemp is not null) TryDelete(tarTemp); // free its space before writing the pieces
+                volumes = VolumeSplitter.Split(temp, destination, size, progress, ct);
+            }
+            else
+            {
+                File.Move(temp, destination, overwrite: true);
+            }
         }
         finally
         {
+            TryDelete(temp); // gone already when it was renamed to the destination
             if (tarTemp is not null) TryDelete(tarTemp);
         }
 
         ulong sourceBytes = 0;
         foreach (var i in items) sourceBytes += i.Size;
-        return new CompressResult(destination, items.Count(i => !i.IsDirectory), sourceBytes, new FileInfo(destination).Length);
+        return new CompressResult(volumes.Count > 0 ? volumes[0] : destination, items.Count(i => !i.IsDirectory), sourceBytes, archiveBytes)
+        {
+            VolumePaths = volumes,
+        };
     }
 
     private static void RunUpdate(

@@ -138,6 +138,18 @@ public sealed class CompressOptions
     /// any with the same name. For measuring and tuning; the app does not use it.
     /// </summary>
     public IReadOnlyList<string> EngineSettings { get; init; } = [];
+
+    /// <summary>
+    /// Cut the archive into pieces of at most this many bytes ("name.zip.001", ".002", ...).
+    /// An archive that fits in one piece stays a single file. Null = never split.
+    /// </summary>
+    public long? SplitSizeBytes { get; init; }
 }
 
-public sealed record CompressResult(string OutputPath, int FileCount, ulong SourceBytes, long ArchiveBytes);
+/// <param name="OutputPath">The archive, or its first piece when it was split.</param>
+/// <param name="ArchiveBytes">Size of the archive (all pieces together).</param>
+public sealed record CompressResult(string OutputPath, int FileCount, ulong SourceBytes, long ArchiveBytes)
+{
+    /// <summary>The pieces in order when the archive was split; empty for a single file.</summary>
+    public IReadOnlyList<string> VolumePaths { get; init; } = [];
+}

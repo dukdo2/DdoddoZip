@@ -744,4 +744,30 @@
   <data name="Hash_Md5Note" xml:space="preserve">
     <value>MD5 是较旧的算法，仅用于确认文件是否一致。</value>
   </data>
+  <data name="Comp_SplitLabel" xml:space="preserve">
+    <value>分卷压缩</value>
+  </data>
+  <data name="Comp_SplitNone" xml:space="preserve">
+    <value>不分卷</value>
+  </data>
+  <data name="Comp_SplitEmail" xml:space="preserve">
+    <value>25 MB（邮件）</value>
+  </data>
+  <data name="Comp_SplitCustom" xml:space="preserve">
+    <value>自定义大小</value>
+  </data>
+  <data name="Comp_SplitHint" xml:space="preserve">
+    <value>小于分卷大小时只生成一个文件。解压时请将所有分卷放在同一文件夹，然后打开 .001 文件。</value>
+  </data>
+  <data name="Comp_SplitInvalid" xml:space="preserve">
+    <value>分卷大小请输入 1 到 {0} 之间的整数(MB)。</value>
+  </data>
+  <data name="Comp_SplitOverwriteVolumes" xml:space="preserve">
+    <value>{0} 已有 {1} 个分卷文件。
+重新分卷压缩会替换它们。要继续吗？</value>
+  </data>
+  <data name="Comp_SplitOverwriteSingle" xml:space="preserve">
+    <value>{0} 已存在。
+如果结果只有一个分卷则覆盖它；如果分成多卷则保留此文件。要继续吗？</value>
+  </data>
 </root>

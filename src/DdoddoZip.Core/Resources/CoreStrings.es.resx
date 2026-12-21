@@ -197,4 +197,13 @@ Pon todas las partes en la misma carpeta y abre el primer archivo, {2}.</value>
   <data name="Core_EncUnknown" xml:space="preserve">
     <value>Desconocido</value>
   </data>
+  <data name="Core_SplitTooSmall" xml:space="preserve">
+    <value>El tamaño de cada parte es demasiado pequeño. Cada parte debe tener al menos {0} KB.</value>
+  </data>
+  <data name="Core_SplitTooMany" xml:space="preserve">
+    <value>Saldrían {0} partes. El máximo es {1}; elige un tamaño de parte mayor.</value>
+  </data>
+  <data name="Core_SplitUnreadable" xml:space="preserve">
+    <value>No se pudo abrir este archivo dividido ({0} partes). Puede que falte la última parte o que alguna esté dañada.</value>
+  </data>
 </root>

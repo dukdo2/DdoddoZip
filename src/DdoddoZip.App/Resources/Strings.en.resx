@@ -744,4 +744,30 @@ Received file:    {1}</value>
   <data name="Hash_Md5Note" xml:space="preserve">
     <value>MD5 is an old method. Use it only to check that files are the same.</value>
   </data>
+  <data name="Comp_SplitLabel" xml:space="preserve">
+    <value>Split into volumes</value>
+  </data>
+  <data name="Comp_SplitNone" xml:space="preserve">
+    <value>Don't split</value>
+  </data>
+  <data name="Comp_SplitEmail" xml:space="preserve">
+    <value>25 MB (email)</value>
+  </data>
+  <data name="Comp_SplitCustom" xml:space="preserve">
+    <value>Custom size</value>
+  </data>
+  <data name="Comp_SplitHint" xml:space="preserve">
+    <value>A smaller archive is saved as one file. To extract, keep all pieces in one folder and open the .001 file.</value>
+  </data>
+  <data name="Comp_SplitInvalid" xml:space="preserve">
+    <value>Enter the piece size as a whole number of MB from 1 to {0}.</value>
+  </data>
+  <data name="Comp_SplitOverwriteVolumes" xml:space="preserve">
+    <value>{1} split pieces of {0} already exist.
+A new split archive will replace them. Continue?</value>
+  </data>
+  <data name="Comp_SplitOverwriteSingle" xml:space="preserve">
+    <value>{0} already exists.
+It is replaced if the result fits in one piece, and kept if the result is split. Continue?</value>
+  </data>
 </root>

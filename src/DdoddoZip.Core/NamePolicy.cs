@@ -55,10 +55,20 @@ public static class NamePolicy
         return GetUniquePath(dir, stem, ext);
     }
 
-    /// <summary>Archive name without its extension: "사진.zip" → "사진", "a.tar.gz" → "a", "b.part1.rar" → "b".</summary>
+    private static readonly string[] SplittableExtensions = [".zip", ".7z", ".tar", ".gz", ".bz2", ".xz", ".rar"];
+
+    /// <summary>
+    /// Archive name without its extension: "사진.zip" → "사진", "a.tar.gz" → "a", "b.part1.rar" → "b",
+    /// and for the first piece of a split archive "c.zip.001" → "c".
+    /// </summary>
     public static string ArchiveBaseName(string archivePath)
     {
-        var (stem, _) = SplitExtension(Path.GetFileName(archivePath));
+        var name = Path.GetFileName(archivePath);
+        var ext = Path.GetExtension(name);
+        if (ext.Length == 4 && ext.AsSpan(1).IndexOfAnyExceptInRange('0', '9') < 0 &&
+            SplittableExtensions.Contains(Path.GetExtension(name[..^4]), StringComparer.OrdinalIgnoreCase))
+            name = name[..^4];
+        var (stem, _) = SplitExtension(name);
         var part = stem.LastIndexOf(".part", StringComparison.OrdinalIgnoreCase);
         if (part > 0 && stem[(part + 5)..].All(char.IsAsciiDigit) && stem.Length > part + 5)
             stem = stem[..part];

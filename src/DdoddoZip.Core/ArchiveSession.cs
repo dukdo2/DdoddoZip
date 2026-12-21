@@ -18,6 +18,18 @@ public sealed class ArchiveSession : IDisposable
 
     public string ArchivePath { get; }
 
+    /// <summary>
+    /// The name the archive would have as one file: "a.zip" for "a.zip.001". Decides the format,
+    /// the inner TAR and default names.
+    /// </summary>
+    private string _logicalPath;
+
+    /// <summary>Numbered pieces read as one archive; empty for an ordinary file.</summary>
+    private IReadOnlyList<string> _volumes = [];
+
+    /// <summary>Size on disk: the file, or all pieces of a split archive together.</summary>
+    public long ArchiveBytes { get; private set; }
+
     /// <summary>Display name of the format: "ZIP", "7Z", "RAR5", "TAR.GZ"...</summary>
     public string FormatName { get; private set; } = "";
 
@@ -33,7 +45,7 @@ public sealed class ArchiveSession : IDisposable
 
     public ulong TotalSize => Entries.Aggregate(0UL, (sum, e) => sum + e.Size);
 
-    private ArchiveSession(string path) => ArchivePath = path;
+    private ArchiveSession(string path) => ArchivePath = _logicalPath = path;
 
     /// <param name="progress">
     /// Only reported for "x.tar.gz"-style files, whose inner TAR is unpacked to a temp file while
@@ -51,14 +63,30 @@ public sealed class ArchiveSession : IDisposable
         if (!File.Exists(path))
             throw new ArchiveException(ArchiveErrorKind.Io, CoreStrings.S("Core_FileNotFound", path));
 
-        if (SplitArchiveSet.Inspect(path) is { } split && SplitArchiveSet.Describe(split) is { } splitMessage)
+        var split = SplitArchiveSet.Inspect(path);
+        if (split is not null && SplitArchiveSet.Describe(split) is { } splitMessage)
             throw new ArchiveException(ArchiveErrorKind.SplitArchive, splitMessage);
 
         var session = new ArchiveSession(path) { _password = options.Password };
+        if (split is { Kind: SplitArchiveKind.Numbered })
+        {
+            var stem = path[..path.LastIndexOf('.')];
+            session._logicalPath = stem;
+            session._volumes = Enumerable.Range(1, split.PartCount).Select(i => VolumeSplitter.VolumePath(stem, i)).ToList();
+        }
         try
         {
+            session.ArchiveBytes = session._volumes.Count > 0
+                ? session._volumes.Sum(v => new FileInfo(v).Length)
+                : new FileInfo(path).Length;
             session.OpenCore(options, interaction, ct, progress);
             return session;
+        }
+        catch (ArchiveException e) when (e.Kind == ArchiveErrorKind.NotArchive && session._volumes.Count > 1)
+        {
+            // All numbers up to the highest one are there, so the set ends early or a piece is bad.
+            session.Dispose();
+            throw new ArchiveException(ArchiveErrorKind.SplitArchive, CoreStrings.S("Core_SplitUnreadable", session._volumes.Count), e);
         }
         catch
         {
@@ -67,14 +95,17 @@ public sealed class ArchiveSession : IDisposable
         }
     }
 
-    /// <summary>True for names like "a.tar.gz" or "a.tgz": opening them unpacks the inner TAR first.</summary>
-    public static bool IsCompoundTar(string path) =>
-        TarCompoundExtensions.Any(ext => path.EndsWith(ext, StringComparison.OrdinalIgnoreCase));
+    /// <summary>True for names like "a.tar.gz", "a.tgz" or "a.tar.gz.001": opening them unpacks the inner TAR first.</summary>
+    public static bool IsCompoundTar(string path)
+    {
+        if (path.EndsWith(".001", StringComparison.Ordinal)) path = path[..^4];
+        return TarCompoundExtensions.Any(ext => path.EndsWith(ext, StringComparison.OrdinalIgnoreCase));
+    }
 
     private void OpenCore(ArchiveOpenOptions options, IArchiveInteraction? interaction, CancellationToken ct, IProgress<ArchiveProgress>? progress)
     {
         var lib = SevenZipLibrary.Instance;
-        var (archive, stream, format) = OpenWithLibrary(lib, ArchivePath, options, interaction, ct);
+        var (archive, stream, format) = OpenWithLibrary(lib, _logicalPath, options, interaction, ct, volumes: _volumes);
         _archive = archive;
         _stream = stream;
         FormatName = DisplayFormat(format.Name);
@@ -82,7 +113,7 @@ public sealed class ArchiveSession : IDisposable
             NameEncoding = null; // ZIP was only tried on the way to the real format
 
         // "a.tar.gz": the gzip holds a single .tar, so open that tar to show the real file list.
-        if (StreamFormats.Contains(format.Name) && HoldsSingleTar(archive, ArchivePath))
+        if (StreamFormats.Contains(format.Name) && HoldsSingleTar(archive, _logicalPath))
         {
             var temp = ExtractSingleStreamToTemp(archive, ct, progress);
             Close();
@@ -102,10 +133,15 @@ public sealed class ArchiveSession : IDisposable
         ArchiveOpenOptions options,
         IArchiveInteraction? interaction,
         CancellationToken ct,
-        string? onlyFormat = null)
+        string? onlyFormat = null,
+        IReadOnlyList<string>? volumes = null)
     {
-        var stream = new InStreamWrapper(new FileStream(path, FileMode.Open, FileAccess.Read,
-            FileShare.ReadWrite | FileShare.Delete, 1 << 16, FileOptions.RandomAccess));
+        Stream OpenData() => volumes is { Count: > 0 }
+            ? new VolumeStream(volumes)
+            : new FileStream(path, FileMode.Open, FileAccess.Read,
+                FileShare.ReadWrite | FileShare.Delete, 1 << 16, FileOptions.RandomAccess);
+
+        var stream = new InStreamWrapper(OpenData());
         try
         {
             var candidates = onlyFormat is null ? lib.GetOpenCandidates(path) : [lib.GetFormat(onlyFormat)];
@@ -119,13 +155,13 @@ public sealed class ArchiveSession : IDisposable
 
                     if (format.Name.Equals("zip", StringComparison.OrdinalIgnoreCase))
                     {
-                        NameEncoding ??= EncodingDetector.DetectZip(path);
+                        NameEncoding ??= EncodingDetector.DetectZip(OpenData);
                         if ((options.CodePage ?? NameEncoding.CodePage) is int cp)
                             SevenZipLibrary.SetProperties(archive, [("cp", PropVariant.FromUInt32((uint)cp))]);
                     }
 
                     stream.Seek(0, 0, IntPtr.Zero);
-                    var callback = new OpenCallback(path, _password, wrongBefore, interaction, ct);
+                    var callback = new OpenCallback(volumes is { Count: > 0 } ? ArchivePath : path, _password, wrongBefore, interaction, ct);
                     ulong maxCheckStart = 1 << 22;
                     int hr = archive.Open(stream, ref maxCheckStart, callback);
 
@@ -233,7 +269,7 @@ public sealed class ArchiveSession : IDisposable
             var attrib = (uint)pv.AsUInt64(); pv.Clear();
 
             if (string.IsNullOrEmpty(path))
-                path = count == 1 ? NamePolicy.ArchiveBaseName(ArchivePath) : $"[{i}]";
+                path = count == 1 ? NamePolicy.ArchiveBaseName(_logicalPath) : $"[{i}]";
             path = path.Replace('/', '\\').TrimEnd('\\');
 
             list.Add(new ArchiveEntry((int)i, path, isDir, size, packed, mtime, encrypted, attrib));
@@ -276,7 +312,7 @@ public sealed class ArchiveSession : IDisposable
         };
         var root = Path.GetFullPath(options.Destination);
         if (makeFolder)
-            root = Path.Combine(root, PathGuard.SanitizeSegment(NamePolicy.ArchiveBaseName(ArchivePath)));
+            root = Path.Combine(root, PathGuard.SanitizeSegment(NamePolicy.ArchiveBaseName(_logicalPath)));
 
         var result = new ExtractResult { OutputDirectory = root };
         var plan = new Dictionary<uint, (ArchiveEntry, string)>();

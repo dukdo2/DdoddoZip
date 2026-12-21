@@ -39,6 +39,7 @@
 - **남은 시간 표시.** 용량이 큰 압축·풀기 작업은 남은 예상 시간(ETA)을 보여 줘요. (v1.4.0)
 - **폴더 트리 끌어 풀기.** 왼쪽 폴더 트리의 폴더를 탐색기나 바탕화면으로 끌어다 놓으면 그 폴더만 바로 풀려요. 툴바의 "폴더 트리" 버튼으로 트리를 숨기거나 다시 보이게 할 수 있고, 다음에 켜도 그대로 유지돼요. (v1.5.0)
 - **해시 확인.** 파일 목록에서 파일을 우클릭해 "해시 확인"을 고르면 압축을 풀지 않고도 SHA-256·MD5 값을 계산해 복사할 수 있어요. 받아 둔 해시 값을 붙여 넣으면 같은지 바로 알려 줘요. (v1.5.0)
+- **분할 압축.** 압축할 때 10 MB·25 MB·100 MB·700 MB·4 GB 또는 원하는 크기(MB)를 골라 `사진.zip.001`, `.002`처럼 나눠 만들 수 있어요. 조각을 모두 한 폴더에 두고 `.001` 파일을 열면 그대로 풀려요. (v1.6.0)
 
 ## 지원 형식
 
@@ -111,6 +112,7 @@ DdoddoZip is a free, ad-free file archiver for Windows 10/11 (64-bit). Its inter
 - Fixes garbled Korean file names in ZIP files made on older Windows or macOS.
 - Compress and extract from the Explorer right-click menu.
 - AES-256 encryption for ZIP and 7Z, integrity test, and the `ddz` command-line tool.
+- New in v1.6.0: split a new archive into volumes (10 MB, 25 MB, 100 MB, 700 MB, 4 GB or your own size in MB), such as `photos.zip.001`, `.002`. Keep all pieces in one folder and open the `.001` file to extract.
 - New in v1.5.0: drag a folder from the left folder tree straight into Explorer to extract just that folder, show or hide the tree from the toolbar, and check SHA-256 / MD5 of a file inside an archive (right-click, copy, or paste a hash to compare).
 - New in v1.4.0: a clear message naming the missing part of a split archive (`.z01`, `.001`, ...), retry a wrong password right in the dialog, and an estimated time remaining (ETA) for large jobs.
 

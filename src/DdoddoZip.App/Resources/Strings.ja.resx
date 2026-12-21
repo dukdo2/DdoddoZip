@@ -744,4 +744,30 @@
   <data name="Hash_Md5Note" xml:space="preserve">
     <value>MD5は古い方式です。ファイルが同じか確認する用途にだけ使ってください。</value>
   </data>
+  <data name="Comp_SplitLabel" xml:space="preserve">
+    <value>分割圧縮</value>
+  </data>
+  <data name="Comp_SplitNone" xml:space="preserve">
+    <value>分割しない</value>
+  </data>
+  <data name="Comp_SplitEmail" xml:space="preserve">
+    <value>25 MB（メール）</value>
+  </data>
+  <data name="Comp_SplitCustom" xml:space="preserve">
+    <value>サイズを指定</value>
+  </data>
+  <data name="Comp_SplitHint" xml:space="preserve">
+    <value>指定サイズより小さい場合は 1 つのファイルになります。解凍するときは、すべてのファイルを同じフォルダーに置いて .001 ファイルを開いてください。</value>
+  </data>
+  <data name="Comp_SplitInvalid" xml:space="preserve">
+    <value>分割サイズは 1 から {0} までの整数(MB)で入力してください。</value>
+  </data>
+  <data name="Comp_SplitOverwriteVolumes" xml:space="preserve">
+    <value>{0} の分割ファイルが {1} 個あります。
+新しく分割して作成すると置き換えられます。続けますか？</value>
+  </data>
+  <data name="Comp_SplitOverwriteSingle" xml:space="preserve">
+    <value>{0} はすでに存在します。
+結果が 1 つに収まる場合は上書きし、分割される場合はこのファイルを残します。続けますか？</value>
+  </data>
 </root>

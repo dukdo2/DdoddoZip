@@ -41,11 +41,14 @@ public static class EncodingDetector
     private const int MaxEntriesToCheck = 20000;
     private const int MaxCentralBytes = 32 * 1024 * 1024;
 
-    public static NameEncodingInfo DetectZip(string path)
+    public static NameEncodingInfo DetectZip(string path) => DetectZip(
+        () => new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete));
+
+    internal static NameEncodingInfo DetectZip(Func<Stream> open)
     {
         try
         {
-            using var fs = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
+            using var fs = open();
             return Analyze(ReadCentralDirectoryNames(fs));
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException or InvalidDataException)

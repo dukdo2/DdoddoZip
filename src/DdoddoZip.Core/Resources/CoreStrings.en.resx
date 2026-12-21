@@ -197,4 +197,13 @@ Put all the pieces in the same folder, then open the first file, {2}.</value>
   <data name="Core_EncUnknown" xml:space="preserve">
     <value>Unknown</value>
   </data>
+  <data name="Core_SplitTooSmall" xml:space="preserve">
+    <value>The piece size is too small. Each piece must be at least {0} KB.</value>
+  </data>
+  <data name="Core_SplitTooMany" xml:space="preserve">
+    <value>This would make {0} pieces. The limit is {1}, so choose a larger piece size.</value>
+  </data>
+  <data name="Core_SplitUnreadable" xml:space="preserve">
+    <value>Couldn't open this split archive ({0} pieces). The last piece may be missing, or a piece is damaged.</value>
+  </data>
 </root>

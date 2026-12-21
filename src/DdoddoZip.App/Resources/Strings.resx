@@ -744,4 +744,31 @@
   <data name="Hash_Md5Note" xml:space="preserve">
     <value>MD5는 오래된 방식이에요. 파일이 같은지 확인하는 용도로만 쓰세요.</value>
   </data>
+  <data name="Comp_SplitLabel" xml:space="preserve">
+    <value>분할 압축</value>
+  </data>
+  <data name="Comp_SplitNone" xml:space="preserve">
+    <value>분할 안 함</value>
+  </data>
+  <data name="Comp_SplitEmail" xml:space="preserve">
+    <value>25 MB (이메일)</value>
+  </data>
+  <data name="Comp_SplitCustom" xml:space="preserve">
+    <value>직접 입력</value>
+  </data>
+  <data name="Comp_SplitHint" xml:space="preserve">
+    <value>나눈 크기보다 작으면 파일 하나로 만듭니다.
+풀 때는 조각을 모두 한 폴더에 두고 .001 파일을 열어 주세요.</value>
+  </data>
+  <data name="Comp_SplitInvalid" xml:space="preserve">
+    <value>나눌 크기는 1부터 {0}까지의 정수(MB)로 입력해 주세요.</value>
+  </data>
+  <data name="Comp_SplitOverwriteVolumes" xml:space="preserve">
+    <value>{0}의 분할 파일 {1}개가 이미 있습니다.
+새로 나누어 만들면 이 파일들은 바뀝니다. 계속할까요?</value>
+  </data>
+  <data name="Comp_SplitOverwriteSingle" xml:space="preserve">
+    <value>{0} 파일이 이미 있습니다.
+결과가 한 조각에 들어가면 덮어쓰고, 나뉘면 이 파일은 그대로 남습니다. 계속할까요?</value>
+  </data>
 </root>

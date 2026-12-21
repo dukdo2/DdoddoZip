@@ -47,6 +47,30 @@
             </UniformGrid>
         </Border>
 
+        <!-- 1.6: split into volumes. Sizes are in bytes; 4 GB stays under the FAT32 file limit (4095 MB). -->
+        <TextBlock Text="{loc:Str Comp_SplitLabel}" Style="{StaticResource FieldLabel}" Margin="0,12,0,4" />
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <ComboBox x:Name="SplitBox" SelectionChanged="Split_Changed" AutomationProperties.Name="{loc:Str Comp_SplitLabel}">
+                <ComboBoxItem Content="{loc:Str Comp_SplitNone}" IsSelected="True" />
+                <ComboBoxItem Content="10 MB" Tag="10" />
+                <ComboBoxItem Content="{loc:Str Comp_SplitEmail}" Tag="25" />
+                <ComboBoxItem Content="100 MB" Tag="100" />
+                <ComboBoxItem Content="700 MB" Tag="700" />
+                <ComboBoxItem Content="4 GB" Tag="4095" />
+                <ComboBoxItem x:Name="SplitCustomItem" Content="{loc:Str Comp_SplitCustom}" />
+            </ComboBox>
+            <StackPanel x:Name="SplitCustomPanel" Grid.Column="1" Orientation="Horizontal" Margin="8,0,0,0" Visibility="Collapsed">
+                <TextBox x:Name="SplitCustomBox" Width="96" MaxLength="7" HorizontalContentAlignment="Right"
+                         AutomationProperties.Name="{loc:Str Comp_SplitCustom}" />
+                <TextBlock Text="MB" Style="{StaticResource SubText}" FontSize="13" VerticalAlignment="Center" Margin="8,0,0,0" />
+            </StackPanel>
+        </Grid>
+        <TextBlock x:Name="SplitHint" Text="{loc:Str Comp_SplitHint}" Style="{StaticResource SubText}" TextWrapping="Wrap" Margin="0,4,0,0" Visibility="Collapsed" />
+
         <!-- F13: password -->
         <CheckBox x:Name="UsePassword" Content="{loc:Str Comp_UsePassword}" Margin="0,14,0,0" Checked="UsePassword_Changed" Unchecked="UsePassword_Changed" />
         <StackPanel x:Name="PasswordPanel" Visibility="Collapsed" Margin="22,6,0,0">

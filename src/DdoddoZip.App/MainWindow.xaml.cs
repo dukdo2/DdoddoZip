@@ -193,7 +193,8 @@ public partial class MainWindow : Window
         Opened Load(ArchiveSession s) =>
             new(s, FolderNode.Build(Path.GetFileName(s.ArchivePath), s.Entries, folderIcon));
 
-        if (ArchiveSession.IsCompoundTar(path) && SafeLength(path) > CompoundTarProgressLimit)
+        // A split one (".001") always gets the window: the first piece's size says nothing about the whole.
+        if (ArchiveSession.IsCompoundTar(path) && (path.EndsWith(".001", StringComparison.Ordinal) || SafeLength(path) > CompoundTarProgressLimit))
         {
             var opened = await Operation.RunAsync(this, LocalizationManager.S("Main_Opening", Path.GetFileName(path)),
                 (p, ia, ct) => Load(ArchiveSession.Open(path, options, ia, ct, p)), LocalizationManager.S("Main_CantOpen"));
@@ -264,7 +265,7 @@ public partial class MainWindow : Window
         ArchiveView.Visibility = Visibility.Visible;
 
         var files = session.Entries.Count(e => !e.IsDirectory);
-        var archiveSize = (ulong)new FileInfo(session.ArchivePath).Length;
+        var archiveSize = (ulong)session.ArchiveBytes;
         var total = session.TotalSize;
         FormatText.Text = session.FormatName;
         CountText.Text = LocalizationManager.S("Main_FileCount", files.ToString("N0"));
