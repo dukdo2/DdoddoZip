@@ -224,11 +224,8 @@ public static class ShellNative
         }
     }
 
-    [DllImport("shlwapi.dll", CharSet = CharSet.Unicode)]
-    private static extern int StrCmpLogicalW(string a, string b);
-
-    /// <summary>Explorer-style name order ("file2" before "file10").</summary>
-    public static int CompareNames(string a, string b) => StrCmpLogicalW(a, b);
+    /// <summary>Explorer-style name order ("file2" before "file10"), managed and allocation-free.</summary>
+    public static int CompareNames(string a, string b) => NaturalComparer.Compare(a, b);
 
     public static void OpenWithShell(string path) =>
         Process.Start(new ProcessStartInfo(path) { UseShellExecute = true });

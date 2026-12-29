@@ -132,8 +132,15 @@ public static class Compressor
             using var output = new OutStreamWrapper(new FileStream(outputPath, FileMode.CreateNew, FileAccess.ReadWrite, FileShare.None, 1 << 16));
             var password = handlerName is "zip" or "7z" ? options.Password : null;
             var callback = new UpdateCallback(items, password, progress, ct);
-            int hr = archive.UpdateItems(output, (uint)items.Count, callback);
-            callback.Complete();
+            int hr;
+            try
+            {
+                hr = archive.UpdateItems(output, (uint)items.Count, callback);
+            }
+            finally
+            {
+                callback.Complete(); // also on exceptions: no source file stays open
+            }
 
             if (hr == HResult.E_ABORT || ct.IsCancellationRequested)
                 throw new OperationCanceledException(ct);

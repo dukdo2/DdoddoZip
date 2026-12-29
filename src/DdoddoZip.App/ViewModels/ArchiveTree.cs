@@ -43,6 +43,12 @@ public sealed class FolderNode : Bindable
     public ArchiveEntry? Entry { get; set; }
     public ImageSource? Icon { get; set; }
 
+    /// <summary>Uncompressed size of everything below this folder (its own entry, files and sub-folders). Filled by <see cref="Build"/>.</summary>
+    public ulong TotalSize { get; private set; }
+
+    /// <summary>Number of files (not folders) below this folder. Filled by <see cref="Build"/>.</summary>
+    public int TotalFileCount { get; private set; }
+
     public bool IsExpanded { get => _isExpanded; set => Set(ref _isExpanded, value); }
     public bool IsSelected { get => _isSelected; set => Set(ref _isSelected, value); }
 
@@ -101,7 +107,28 @@ public sealed class FolderNode : Bindable
             n.Children.Clear();
             foreach (var c in sorted) n.Children.Add(c);
         }
+        root.Accumulate();
         return root;
+    }
+
+    // Post-order totals, so selecting a folder never has to walk its subtree again.
+    private void Accumulate()
+    {
+        ulong size = Entry?.Size ?? 0;
+        int count = 0;
+        foreach (var f in Files)
+        {
+            size += f.Size;
+            if (!f.IsDirectory) count++;
+        }
+        foreach (var c in Children)
+        {
+            c.Accumulate();
+            size += c.TotalSize;
+            count += c.TotalFileCount;
+        }
+        TotalSize = size;
+        TotalFileCount = count;
     }
 }
 

@@ -488,13 +488,22 @@ internal sealed class UpdateCallback(
         {
             foreach (var s in _open)
             {
-                if (s.Error is { } readError)
-                    FatalError ??= new ArchiveException(ArchiveErrorKind.Io, CoreStrings.S("Core_ReadError", readError.Message), readError);
-                s.Dispose();
+                try
+                {
+                    if (s.Error is { } readError)
+                        FatalError ??= new ArchiveException(ArchiveErrorKind.Io, CoreStrings.S("Core_ReadError", readError.Message), readError);
+                }
+                finally
+                {
+                    s.Dispose(); // one failing handle must not leak the others
+                }
             }
             _open.Clear();
         }
     }
+
+    /// <summary>Source streams handed to the engine and not yet closed (for tests).</summary>
+    internal int OpenStreamCount { get { lock (_lock) return _open.Count; } }
 
     public int SetTotal(ulong total)
     {
@@ -568,6 +577,9 @@ internal sealed class UpdateCallback(
         }
     }
 
+    // Streams are deliberately not closed here: SetOperationResult carries no item index, and
+    // ZIP worker threads finish items out of order and may seek back to re-read a file. The
+    // wrapper already releases its file handle at end of data; Complete() closes the rest.
     public int SetOperationResult(OperationResult result) => HResult.S_OK;
 
     public int CryptoGetTextPassword2(out int passwordIsDefined, out IntPtr pw)

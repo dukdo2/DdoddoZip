@@ -470,15 +470,32 @@ public partial class MainWindow : Window
         }
     }
 
+    private const int PreviewDecodeWidth = 1000;
+
     private void ShowPreviewImage(string name, string file)
     {
         try
         {
+            // The preview pane is small: decode large pictures at reduced size (a 6000x4000 photo
+            // would otherwise take ~96 MB), but never enlarge small ones.
+            int width = 0;
+            try
+            {
+                using var header = File.OpenRead(file);
+                width = BitmapFrame.Create(header, BitmapCreateOptions.DelayCreation | BitmapCreateOptions.IgnoreColorProfile,
+                    BitmapCacheOption.None).PixelWidth;
+            }
+            catch (Exception ex) when (ex is NotSupportedException or IOException or ArgumentException or System.Runtime.InteropServices.COMException)
+            {
+                width = 0; // unknown: the decode below decides
+            }
+
             var bmp = new BitmapImage();
             bmp.BeginInit();
             bmp.CacheOption = BitmapCacheOption.OnLoad;          // read now so the temp file can be deleted
             bmp.CreateOptions = BitmapCreateOptions.IgnoreImageCache;
             bmp.UriSource = new Uri(file);
+            if (width > PreviewDecodeWidth) bmp.DecodePixelWidth = PreviewDecodeWidth;
             bmp.EndInit();
             bmp.Freeze();
             PreviewImage.Source = bmp;
@@ -535,7 +552,11 @@ public partial class MainWindow : Window
             return;
         }
         ulong size = 0;
-        foreach (var i in CollectEntries(rows)) size += i.Size;
+        foreach (var r in rows)
+        {
+            if (r.IsFolder && r.Folder is not null) size += r.Folder.TotalSize; // pre-summed in FolderNode.Build
+            else if (r.Entry is not null) size += r.Entry.Size;
+        }
         SelectionText.Text = LocalizationManager.S("Main_SelectionCount", rows.Count.ToString("N0"), Fmt.Bytes(size));
     }
 
