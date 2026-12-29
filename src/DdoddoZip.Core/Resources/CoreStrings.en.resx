@@ -206,4 +206,15 @@ Put all the pieces in the same folder, then open the first file, {2}.</value>
   <data name="Core_SplitUnreadable" xml:space="preserve">
     <value>Couldn't open this split archive ({0} pieces). The last piece may be missing, or a piece is damaged.</value>
   </data>
+  <data name="Core_SplitMissingZip" xml:space="preserve">
+    <value>This split archive ({0} pieces in total) is missing pieces: {1}
+Put all the pieces in the same folder, then open {2}.</value>
+  </data>
+  <data name="Core_SplitOpenZip" xml:space="preserve">
+    <value>This is one piece of a split archive ({0} pieces in total). Open {1}. All pieces must be in the same folder.</value>
+  </data>
+  <data name="Core_SplitVolumeNotFound" xml:space="preserve">
+    <value>This split archive is missing pieces: {0}
+Put all the pieces in the same folder, then open {1}.</value>
+  </data>
 </root>

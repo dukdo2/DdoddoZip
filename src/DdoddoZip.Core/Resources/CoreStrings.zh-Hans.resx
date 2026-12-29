@@ -206,4 +206,15 @@
   <data name="Core_SplitUnreadable" xml:space="preserve">
     <value>无法打开此分卷压缩文件(共 {0} 个分卷)。可能缺少最后一个分卷，或某个分卷已损坏。</value>
   </data>
+  <data name="Core_SplitMissingZip" xml:space="preserve">
+    <value>分卷压缩文件(共 {0} 个分卷)缺少分卷: {1}
+请将所有分卷放在同一文件夹，然后打开 {2}。</value>
+  </data>
+  <data name="Core_SplitOpenZip" xml:space="preserve">
+    <value>这是分卷压缩文件(共 {0} 个分卷)的一部分。请打开 {1}。所有分卷必须在同一文件夹中。</value>
+  </data>
+  <data name="Core_SplitVolumeNotFound" xml:space="preserve">
+    <value>分卷压缩文件缺少分卷: {0}
+请将所有分卷放在同一文件夹，然后打开 {1}。</value>
+  </data>
 </root>

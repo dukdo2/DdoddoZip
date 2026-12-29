@@ -206,4 +206,15 @@
   <data name="Core_SplitUnreadable" xml:space="preserve">
     <value>分割圧縮ファイル({0} 個)を開けませんでした。最後のファイルが足りないか、破損したファイルがある可能性があります。</value>
   </data>
+  <data name="Core_SplitMissingZip" xml:space="preserve">
+    <value>分割圧縮ファイル(全 {0} 個)に足りない部分があります: {1}
+すべての部分を同じフォルダーに置いてから、{2} を開いてください。</value>
+  </data>
+  <data name="Core_SplitOpenZip" xml:space="preserve">
+    <value>分割圧縮ファイル(全 {0} 個)の一部です。{1} を開いてください。すべての部分が同じフォルダーにある必要があります。</value>
+  </data>
+  <data name="Core_SplitVolumeNotFound" xml:space="preserve">
+    <value>分割圧縮ファイルに足りない部分があります: {0}
+すべての部分を同じフォルダーに置いてから、{1} を開いてください。</value>
+  </data>
 </root>

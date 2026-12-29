@@ -125,6 +125,13 @@ public static class SplitArchiveSet
         return found;
     }
 
+    /// <summary>Full paths of a ZIP volume set in file order: ".z01", ".z02"..., then the ".zip".</summary>
+    internal static IReadOnlyList<string> ZipPiecePaths(SplitArchiveInfo info)
+    {
+        var stem = info.FirstPartPath[..^4];
+        return [.. Enumerable.Range(1, info.PartCount - 1).Select(i => $"{stem}.z{i:D2}"), info.FirstPartPath];
+    }
+
     /// <summary>
     /// Message for a piece that cannot be opened as it is: missing pieces, or not the first piece.
     /// Null when the set is complete and the picked file is the one to open.
@@ -132,10 +139,13 @@ public static class SplitArchiveSet
     public static string? Describe(SplitArchiveInfo info)
     {
         var first = Path.GetFileName(info.FirstPartPath);
+        // A ZIP set is opened from its ".zip", which is the last piece, so "first file" would mislead.
+        bool zip = info.Kind == SplitArchiveKind.ZipVolumes;
         if (!info.IsComplete)
-            return CoreStrings.S("Core_SplitMissing", info.PartCount, string.Join(", ", info.MissingFiles), first);
+            return CoreStrings.S(zip ? "Core_SplitMissingZip" : "Core_SplitMissing",
+                info.PartCount, string.Join(", ", info.MissingFiles), first);
         if (!info.OpenedIsFirstPart)
-            return CoreStrings.S("Core_SplitNotFirst", info.PartCount, first);
+            return CoreStrings.S(zip ? "Core_SplitOpenZip" : "Core_SplitNotFirst", info.PartCount, first);
         return null;
     }
 }

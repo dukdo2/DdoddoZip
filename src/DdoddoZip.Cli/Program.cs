@@ -117,7 +117,7 @@ namespace DdoddoZip.Cli
             Console.WriteLine(new string('-', 72));
             var files = session.Entries.Count(e => !e.IsDirectory);
             var folders = session.Entries.Count - files;
-            Console.WriteLine($"파일 {files:N0}개, 폴더 {folders:N0}개, 전체 {Format.Bytes(session.TotalSize)}, 압축 파일 {Format.Bytes((ulong)new FileInfo(session.ArchivePath).Length)}");
+            Console.WriteLine($"파일 {files:N0}개, 폴더 {folders:N0}개, 전체 {Format.Bytes(session.TotalSize)}, 압축 파일 {Format.Bytes((ulong)session.ArchiveBytes)}");
             return ExitCodes.Ok;
         }
 

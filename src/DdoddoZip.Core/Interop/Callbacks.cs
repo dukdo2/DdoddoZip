@@ -2,7 +2,11 @@ using System.Runtime.InteropServices;
 
 namespace DdoddoZip.Core.Interop;
 
-/// <summary>Answers 7-Zip's password question while opening (7Z with encrypted file names).</summary>
+/// <summary>
+/// Answers 7-Zip while it opens an archive: the password (7Z with encrypted file names) and, when
+/// <c>volumeBasePath</c> is given, the other pieces of a split ZIP or RAR from the same folder.
+/// 7-Zip keeps reading those pieces while the archive is open, so dispose only after closing it.
+/// </summary>
 [ComVisible(true)]
 [ClassInterface(ClassInterfaceType.None)]
 internal sealed class OpenCallback(
@@ -10,11 +14,107 @@ internal sealed class OpenCallback(
     string? password,
     bool previousWasWrong,
     IArchiveInteraction? interaction,
-    CancellationToken ct) : IArchiveOpenCallback, ICryptoGetTextPassword
+    CancellationToken ct,
+    string? volumeBasePath = null) : IArchiveOpenCallback, IArchiveOpenVolumeCallback, ICryptoGetTextPassword, IDisposable
 {
+    private readonly List<InStreamWrapper> _volumes = [];
+    private readonly List<string> _missing = [];
+    private readonly Dictionary<string, long> _opened = new(StringComparer.OrdinalIgnoreCase); // path → size
+    private Exception? _volumeError;
+
     public string? Password { get; private set; } = password;
     public bool PasswordRequested { get; private set; }
     public bool UserCancelled { get; private set; }
+
+    /// <summary>Pieces 7-Zip asked for that are not in the folder.</summary>
+    public IReadOnlyList<string> MissingVolumes => _missing;
+
+    /// <summary>Size of the further pieces 7-Zip opened, without the base file.</summary>
+    public long VolumeBytes => _opened.Sum(p => p.Value);
+
+    /// <summary>A piece that is there but could not be opened or read.</summary>
+    public Exception? VolumeError => _volumeError ?? _volumes.Select(v => v.Error).FirstOrDefault(e => e is not null);
+
+    public int GetProperty(ItemPropId propId, ref PropVariant value)
+    {
+        value = default; // "unknown" unless filled below
+        if (volumeBasePath is null)
+            return HResult.S_OK;
+        try
+        {
+            var file = new FileInfo(volumeBasePath);
+            value = propId switch
+            {
+                ItemPropId.Name => PropVariant.FromString(file.Name),
+                ItemPropId.IsDir => PropVariant.FromBool(false),
+                ItemPropId.Size => PropVariant.FromUInt64((ulong)file.Length),
+                ItemPropId.Attrib => PropVariant.FromUInt32((uint)file.Attributes),
+                ItemPropId.CTime => PropVariant.FromFileTime(file.CreationTimeUtc),
+                ItemPropId.ATime => PropVariant.FromFileTime(file.LastAccessTimeUtc),
+                ItemPropId.MTime => PropVariant.FromFileTime(file.LastWriteTimeUtc),
+                _ => default,
+            };
+            return HResult.S_OK;
+        }
+        catch (Exception e)
+        {
+            _volumeError = e;
+            return HResult.E_FAIL;
+        }
+    }
+
+    public int GetStream(string name, out IInStream? inStream)
+    {
+        inStream = null;
+        if (ct.IsCancellationRequested)
+            return HResult.E_ABORT;
+        try
+        {
+            if (VolumePath(name) is not { } path)
+                return HResult.S_FALSE;
+            var file = new FileStream(path, FileMode.Open, FileAccess.Read,
+                FileShare.ReadWrite | FileShare.Delete, 1 << 16, FileOptions.RandomAccess);
+            var volume = new InStreamWrapper(file);
+            _volumes.Add(volume);
+            if (!path.Equals(Path.GetFullPath(volumeBasePath!), StringComparison.OrdinalIgnoreCase))
+                _opened[path] = file.Length;
+            inStream = volume;
+            return HResult.S_OK;
+        }
+        catch (FileNotFoundException)
+        {
+            if (!_missing.Contains(name, StringComparer.OrdinalIgnoreCase))
+                _missing.Add(name);
+            return HResult.S_FALSE;
+        }
+        catch (Exception e)
+        {
+            _volumeError = e;
+            return HResult.E_FAIL;
+        }
+    }
+
+    /// <summary>
+    /// Full path of a piece next to the base file, or null when the name points anywhere else.
+    /// Some formats store the next piece's name inside the archive, so it is not trusted.
+    /// </summary>
+    private string? VolumePath(string name)
+    {
+        if (volumeBasePath is null || string.IsNullOrEmpty(name) || name.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0)
+            return null; // separators and ':' (drive letters, NTFS streams) are invalid name characters
+        if (name[^1] is '.' or ' ')
+            return null; // "..", "." and names Windows would silently shorten
+        var folder = Path.GetDirectoryName(Path.GetFullPath(volumeBasePath))!;
+        var full = Path.GetFullPath(Path.Combine(folder, name)); // device names ("NUL") resolve elsewhere
+        return string.Equals(Path.GetDirectoryName(full), folder, StringComparison.OrdinalIgnoreCase) ? full : null;
+    }
+
+    public void Dispose()
+    {
+        foreach (var volume in _volumes)
+            volume.Dispose();
+        _volumes.Clear();
+    }
 
     public int SetTotal(IntPtr files, IntPtr bytes) => HResult.S_OK;
 

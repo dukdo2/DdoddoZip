@@ -206,4 +206,15 @@
   <data name="Core_SplitUnreadable" xml:space="preserve">
     <value>분할 압축 파일(조각 {0}개)을 열지 못했습니다. 마지막 조각이 빠졌거나 손상된 조각이 있을 수 있습니다.</value>
   </data>
+  <data name="Core_SplitMissingZip" xml:space="preserve">
+    <value>분할 압축 파일(총 {0}개 조각)에서 빠진 조각이 있습니다: {1}
+모든 조각을 같은 폴더에 모은 뒤 {2} 파일을 열어 주세요.</value>
+  </data>
+  <data name="Core_SplitOpenZip" xml:space="preserve">
+    <value>분할 압축 파일(총 {0}개 조각)의 일부입니다. {1} 파일을 열어 주세요. 모든 조각은 같은 폴더에 있어야 합니다.</value>
+  </data>
+  <data name="Core_SplitVolumeNotFound" xml:space="preserve">
+    <value>분할 압축 파일에서 빠진 조각이 있습니다: {0}
+모든 조각을 같은 폴더에 모은 뒤 {1} 파일을 열어 주세요.</value>
+  </data>
 </root>

@@ -175,6 +175,17 @@ internal interface IArchiveOpenCallback
     [PreserveSig] int SetCompleted(IntPtr files, IntPtr bytes);
 }
 
+/// <summary>
+/// Asked by the ZIP and RAR handlers, through the open callback, for the other pieces of a split
+/// archive ("x.z01", "x.part2.rar"). The name is a const wchar_t*, not a BSTR.
+/// </summary>
+[ComImport, Guid("23170F69-40C1-278A-0000-000600300000"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
+internal interface IArchiveOpenVolumeCallback
+{
+    [PreserveSig] int GetProperty(ItemPropId propId, ref PropVariant value);
+    [PreserveSig] int GetStream([MarshalAs(UnmanagedType.LPWStr)] string name, out IInStream? inStream);
+}
+
 [ComImport, Guid("23170F69-40C1-278A-0000-000600200000"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
 internal interface IArchiveExtractCallback
 {

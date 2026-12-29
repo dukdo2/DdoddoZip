@@ -69,13 +69,18 @@ public static class ArchiveTypes
     {
         ".zip", ".7z", ".rar", ".tar", ".gz", ".tgz", ".bz2", ".tbz", ".tbz2", ".xz", ".txz", ".zst", ".tzst",
         ".lzma", ".iso", ".cab", ".wim", ".lzh", ".lha", ".arj", ".cpio", ".rpm", ".deb", ".z", ".jar", ".apk",
-        ".001", ".udf",
+        ".001", ".z01", ".udf",
     };
 
     public static string OpenFilter =>
-        $"{LocalizationManager.S("Types_Archives")}|*.zip;*.7z;*.rar;*.tar;*.gz;*.tgz;*.bz2;*.tbz2;*.xz;*.txz;*.zst;*.iso;*.cab;*.wim;*.lzh;*.arj;*.cpio;*.rpm;*.deb;*.jar;*.apk;*.001|{LocalizationManager.S("Common_AllFiles")}|*.*";
+        $"{LocalizationManager.S("Types_Archives")}|*.zip;*.7z;*.rar;*.tar;*.gz;*.tgz;*.bz2;*.tbz2;*.xz;*.txz;*.zst;*.iso;*.cab;*.wim;*.lzh;*.arj;*.cpio;*.rpm;*.deb;*.jar;*.apk;*.001;*.z01|{LocalizationManager.S("Common_AllFiles")}|*.*";
 
-    public static bool LooksLikeArchive(string path) => File.Exists(path) && Extensions.Contains(Path.GetExtension(path));
+    public static bool LooksLikeArchive(string path) =>
+        File.Exists(path) && (Extensions.Contains(Path.GetExtension(path)) || IsZipVolume(Path.GetExtension(path)));
+
+    /// <summary>".z02", ".z03"…: later pieces of a split ZIP, so dropping one explains the set instead of compressing it.</summary>
+    private static bool IsZipVolume(string extension) =>
+        extension.Length >= 4 && extension[1] is 'z' or 'Z' && extension.AsSpan(2).IndexOfAnyExceptInRange('0', '9') < 0;
 }
 
 /// <summary>Temporary files for "double-click to open" and drag-out. Removed when the app exits.</summary>

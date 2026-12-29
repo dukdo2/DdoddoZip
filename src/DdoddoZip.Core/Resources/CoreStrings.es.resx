@@ -206,4 +206,15 @@ Pon todas las partes en la misma carpeta y abre el primer archivo, {2}.</value>
   <data name="Core_SplitUnreadable" xml:space="preserve">
     <value>No se pudo abrir este archivo dividido ({0} partes). Puede que falte la última parte o que alguna esté dañada.</value>
   </data>
+  <data name="Core_SplitMissingZip" xml:space="preserve">
+    <value>Al archivo dividido ({0} partes en total) le faltan partes: {1}
+Pon todas las partes en la misma carpeta y abre {2}.</value>
+  </data>
+  <data name="Core_SplitOpenZip" xml:space="preserve">
+    <value>Esta es una parte de un archivo dividido ({0} partes en total). Abre {1}. Todas las partes deben estar en la misma carpeta.</value>
+  </data>
+  <data name="Core_SplitVolumeNotFound" xml:space="preserve">
+    <value>A este archivo dividido le faltan partes: {0}
+Pon todas las partes en la misma carpeta y abre {1}.</value>
+  </data>
 </root>

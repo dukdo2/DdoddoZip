@@ -13,6 +13,7 @@ public sealed class ArchiveSession : IDisposable
 
     private IInArchive? _archive;
     private InStreamWrapper? _stream;
+    private OpenCallback? _openCallback; // owns the further pieces of a split ZIP or RAR
     private string? _tempInnerTar;
     private string? _password;
 
@@ -26,6 +27,9 @@ public sealed class ArchiveSession : IDisposable
 
     /// <summary>Numbered pieces read as one archive; empty for an ordinary file.</summary>
     private IReadOnlyList<string> _volumes = [];
+
+    /// <summary>A split ZIP's pieces (".z01"…".zip") in file order; empty otherwise.</summary>
+    private IReadOnlyList<string> _zipPieces = [];
 
     /// <summary>Size on disk: the file, or all pieces of a split archive together.</summary>
     public long ArchiveBytes { get; private set; }
@@ -74,19 +78,23 @@ public sealed class ArchiveSession : IDisposable
             session._logicalPath = stem;
             session._volumes = Enumerable.Range(1, split.PartCount).Select(i => VolumeSplitter.VolumePath(stem, i)).ToList();
         }
+        else if (split is { Kind: SplitArchiveKind.ZipVolumes })
+        {
+            session._zipPieces = SplitArchiveSet.ZipPiecePaths(split);
+        }
         try
         {
             session.ArchiveBytes = session._volumes.Count > 0
                 ? session._volumes.Sum(v => new FileInfo(v).Length)
-                : new FileInfo(path).Length;
+                : new FileInfo(path).Length; // OpenCore adds the ZIP/RAR pieces 7-Zip goes on to read
             session.OpenCore(options, interaction, ct, progress);
             return session;
         }
-        catch (ArchiveException e) when (e.Kind == ArchiveErrorKind.NotArchive && session._volumes.Count > 1)
+        catch (ArchiveException e) when (e.Kind == ArchiveErrorKind.NotArchive && split is { PartCount: > 1 })
         {
             // All numbers up to the highest one are there, so the set ends early or a piece is bad.
             session.Dispose();
-            throw new ArchiveException(ArchiveErrorKind.SplitArchive, CoreStrings.S("Core_SplitUnreadable", session._volumes.Count), e);
+            throw new ArchiveException(ArchiveErrorKind.SplitArchive, CoreStrings.S("Core_SplitUnreadable", split.PartCount), e);
         }
         catch
         {
@@ -105,9 +113,11 @@ public sealed class ArchiveSession : IDisposable
     private void OpenCore(ArchiveOpenOptions options, IArchiveInteraction? interaction, CancellationToken ct, IProgress<ArchiveProgress>? progress)
     {
         var lib = SevenZipLibrary.Instance;
-        var (archive, stream, format) = OpenWithLibrary(lib, _logicalPath, options, interaction, ct, volumes: _volumes);
+        var (archive, stream, callback, format) = OpenWithLibrary(lib, _logicalPath, options, interaction, ct, volumes: _volumes);
         _archive = archive;
         _stream = stream;
+        _openCallback = callback;
+        ArchiveBytes += callback.VolumeBytes;
         FormatName = DisplayFormat(format.Name);
         if (!format.Name.Equals("zip", StringComparison.OrdinalIgnoreCase))
             NameEncoding = null; // ZIP was only tried on the way to the real format
@@ -118,16 +128,17 @@ public sealed class ArchiveSession : IDisposable
             var temp = ExtractSingleStreamToTemp(archive, ct, progress);
             Close();
             _tempInnerTar = temp;
-            var (tarArchive, tarStream, _) = OpenWithLibrary(lib, temp, new ArchiveOpenOptions(), null, ct, onlyFormat: "tar");
+            var (tarArchive, tarStream, tarCallback, _) = OpenWithLibrary(lib, temp, new ArchiveOpenOptions(), null, ct, onlyFormat: "tar");
             _archive = tarArchive;
             _stream = tarStream;
+            _openCallback = tarCallback;
             FormatName = "TAR." + DisplayFormat(format.Name);
         }
 
         Entries = ReadEntries(_archive!);
     }
 
-    private (IInArchive Archive, InStreamWrapper Stream, FormatEntry Format) OpenWithLibrary(
+    private (IInArchive Archive, InStreamWrapper Stream, OpenCallback Callback, FormatEntry Format) OpenWithLibrary(
         SevenZipLibrary lib,
         string path,
         ArchiveOpenOptions options,
@@ -141,7 +152,15 @@ public sealed class ArchiveSession : IDisposable
             : new FileStream(path, FileMode.Open, FileAccess.Read,
                 FileShare.ReadWrite | FileShare.Delete, 1 << 16, FileOptions.RandomAccess);
 
+        // ZIP and RAR sets: 7-Zip reads the first file and asks the callback for the other pieces.
+        var volumeBase = onlyFormat is null && volumes is not { Count: > 0 } &&
+            (path.EndsWith(".zip", StringComparison.OrdinalIgnoreCase) || path.EndsWith(".rar", StringComparison.OrdinalIgnoreCase))
+            ? path : null;
+        // A split ZIP's file list can begin in an earlier piece, so name detection reads them joined.
+        Stream OpenNames() => volumeBase is not null && _zipPieces.Count > 0 ? new VolumeStream(_zipPieces) : OpenData();
+
         var stream = new InStreamWrapper(OpenData());
+        OpenCallback? callback = null;
         try
         {
             var candidates = onlyFormat is null ? lib.GetOpenCandidates(path) : [lib.GetFormat(onlyFormat)];
@@ -155,20 +174,23 @@ public sealed class ArchiveSession : IDisposable
 
                     if (format.Name.Equals("zip", StringComparison.OrdinalIgnoreCase))
                     {
-                        NameEncoding ??= EncodingDetector.DetectZip(OpenData);
+                        NameEncoding ??= EncodingDetector.DetectZip(OpenNames);
                         if ((options.CodePage ?? NameEncoding.CodePage) is int cp)
                             SevenZipLibrary.SetProperties(archive, [("cp", PropVariant.FromUInt32((uint)cp))]);
                     }
 
                     stream.Seek(0, 0, IntPtr.Zero);
-                    var callback = new OpenCallback(volumes is { Count: > 0 } ? ArchivePath : path, _password, wrongBefore, interaction, ct);
+                    callback?.Dispose();
+                    callback = new OpenCallback(volumes is { Count: > 0 } ? ArchivePath : path,
+                        _password, wrongBefore, interaction, ct, volumeBase);
                     ulong maxCheckStart = 1 << 22;
                     int hr = archive.Open(stream, ref maxCheckStart, callback);
 
-                    if (hr == HResult.S_OK)
+                    // 7-Zip can report success with only part of the list when a piece is absent.
+                    if (hr == HResult.S_OK && callback.MissingVolumes.Count == 0)
                     {
                         _password = callback.Password ?? _password;
-                        return (archive, stream, format);
+                        return (archive, stream, callback, format);
                     }
 
                     archive.Close();
@@ -176,8 +198,11 @@ public sealed class ArchiveSession : IDisposable
 
                     if (callback.UserCancelled || ct.IsCancellationRequested)
                         throw new OperationCanceledException(ct);
-                    if (stream.Error is { } readError)
+                    if ((stream.Error ?? callback.VolumeError) is { } readError)
                         throw new ArchiveException(ArchiveErrorKind.Io, CoreStrings.S("Core_FileReadFail", readError.Message), readError);
+                    if (callback.MissingVolumes.Count > 0)
+                        throw new ArchiveException(ArchiveErrorKind.SplitArchive, CoreStrings.S("Core_SplitVolumeNotFound",
+                            string.Join(", ", callback.MissingVolumes), Path.GetFileName(path)));
 
                     // Encrypted file names (7Z): a wrong password makes Open fail. Ask again.
                     if (callback.PasswordRequested)
@@ -194,10 +219,12 @@ public sealed class ArchiveSession : IDisposable
         }
         catch
         {
+            callback?.Dispose();
             stream.Dispose();
             throw;
         }
 
+        callback?.Dispose();
         stream.Dispose();
         throw new ArchiveException(ArchiveErrorKind.NotArchive, CoreStrings.S("Core_NotArchive"));
     }
@@ -442,6 +469,8 @@ public sealed class ArchiveSession : IDisposable
         }
         _stream?.Dispose();
         _stream = null;
+        _openCallback?.Dispose(); // after the archive is closed: 7-Zip reads the pieces until then
+        _openCallback = null;
     }
 
     public void Dispose()
