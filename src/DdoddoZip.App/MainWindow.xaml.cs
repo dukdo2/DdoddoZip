@@ -57,6 +57,10 @@ public partial class MainWindow : Window
         ToolSupport.Visibility = support;
         EmptySupport.Visibility = support;
         Loaded += async (_, _) => await StartupUpdateCheckAsync();
+        StateChanged += (_, _) =>
+        {
+            if (WindowState == WindowState.Minimized) ReleaseIdleMemory();
+        };
     }
 
     // ───────────────────────── update (F20) ─────────────────────────
@@ -240,6 +244,8 @@ public partial class MainWindow : Window
     private void Show(Opened opened, int? codePage)
     {
         var old = _session;
+        if (old is not null) ReleaseArchiveReferences();
+        _folderIcon ??= ShellNative.GetTypeInfo("folder", isFolder: true).Icon;
         _session = opened.Session;
         _codePage = codePage;
         if (old is not null) _ = Task.Run(old.Dispose);
@@ -531,6 +537,29 @@ public partial class MainWindow : Window
         PreviewImage.Source = null;
         PreviewMessage.Text = message;
         SetPreview(name, image: false, text: false);
+    }
+
+    private void ReleaseArchiveReferences()
+    {
+        ++_previewGen;
+        _previewTimer?.Stop();
+        ShowPreviewMessage(null, LocalizationManager.S("Preview_Hint"));
+        FileList.SelectedItems.Clear();
+        FileList.ItemsSource = null;
+        FolderTree.ItemsSource = null;
+        _root = null;
+        _current = null;
+        _back.Clear();
+        _folderIcon = null;
+        ShellNative.ClearIconCache();
+        GC.Collect(GC.MaxGeneration, GCCollectionMode.Optimized, blocking: false);
+    }
+
+    private void ReleaseIdleMemory()
+    {
+        ShowPreviewMessage(null, LocalizationManager.S("Preview_Hint"));
+        ShellNative.ClearIconCache();
+        GC.Collect(GC.MaxGeneration, GCCollectionMode.Optimized, blocking: false);
     }
 
     private void SetPreview(string? name, bool image, bool text)
@@ -928,8 +957,11 @@ public partial class MainWindow : Window
 
     protected override void OnClosed(EventArgs e)
     {
+        var session = _session;
+        ReleaseArchiveReferences();
+        _session = null;
         base.OnClosed(e);
-        if (_session is { } s) Task.Run(s.Dispose).Wait(2000);
+        if (session is not null) Task.Run(session.Dispose).Wait(2000);
     }
 
     private static T? FindParent<T>(DependencyObject child) where T : DependencyObject

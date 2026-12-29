@@ -193,13 +193,32 @@ public static class ShellNative
     [DllImport("shell32.dll")]
     private static extern void SHChangeNotify(int eventId, uint flags, IntPtr item1, IntPtr item2);
 
+    public const int IconCacheCapacity = 128;
     private static readonly Dictionary<string, (ImageSource? Icon, string TypeName)> Cache = new(StringComparer.OrdinalIgnoreCase);
+    private static readonly LinkedList<string> CacheLru = new();
+    private static readonly Dictionary<string, LinkedListNode<string>> CacheNodes = new(StringComparer.OrdinalIgnoreCase);
+
+    /// <summary>Number of cached file type icons. UI thread only.</summary>
+    public static int CachedIconCount => Cache.Count;
+
+    /// <summary>Releases cached shell icons. UI thread only.</summary>
+    public static void ClearIconCache()
+    {
+        Cache.Clear();
+        CacheNodes.Clear();
+        CacheLru.Clear();
+    }
 
     /// <summary>Icon and type name for a file name (by extension) or a folder. UI thread only.</summary>
     public static (ImageSource? Icon, string TypeName) GetTypeInfo(string name, bool isFolder)
     {
         var key = isFolder ? "<folder>" : Path.GetExtension(name);
-        if (Cache.TryGetValue(key, out var cached)) return cached;
+        if (Cache.TryGetValue(key, out var cached))
+        {
+            CacheLru.Remove(CacheNodes[key]);
+            CacheLru.AddLast(CacheNodes[key]);
+            return cached;
+        }
 
         var info = new SHFILEINFO();
         var probe = isFolder ? "folder" : "file" + key;
@@ -216,7 +235,17 @@ public static class ShellNative
         var typeName = string.IsNullOrEmpty(info.szTypeName)
             ? (isFolder ? LocalizationManager.S("Main_FileFolder") : LocalizationManager.S("Fmt_FileType", key.TrimStart('.').ToUpperInvariant()))
             : info.szTypeName;
-        return Cache[key] = (icon, typeName);
+        var result = (icon, typeName);
+        Cache[key] = result;
+        CacheNodes[key] = CacheLru.AddLast(key);
+        if (Cache.Count > IconCacheCapacity)
+        {
+            var oldest = CacheLru.First!;
+            CacheLru.RemoveFirst();
+            CacheNodes.Remove(oldest.Value);
+            Cache.Remove(oldest.Value);
+        }
+        return result;
     }
 
     /// <summary>Opens the folder in Explorer with the file selected (reuses an open window when possible).</summary>
