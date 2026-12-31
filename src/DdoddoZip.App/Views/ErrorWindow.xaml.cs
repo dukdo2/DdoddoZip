@@ -63,6 +63,28 @@ public partial class ErrorWindow : Window
         Show(owner, title, headline, sb.ToString(), advice);
     }
 
+    /// <summary>Summary of a batch extraction in which at least one archive failed.</summary>
+    public static void ShowBatch(Window? owner, BatchExtractResult r)
+    {
+        var (headline, advice, details) = BatchSummary(r);
+        Show(owner, LocalizationManager.S("Batch_ResultTitle"), headline, details, advice);
+    }
+
+    internal static (string Headline, string Advice, string Details) BatchSummary(BatchExtractResult r)
+    {
+        const int Listed = 8; // the rest are in the details box, which scrolls
+        var lines = r.Failures.Take(Listed).Select(f => $"• {Path.GetFileName(f.ArchivePath)}: {f.Reason}").ToList();
+        if (r.Failures.Count > Listed)
+            lines.Add(LocalizationManager.S("Batch_More", (r.Failures.Count - Listed).ToString("N0")));
+
+        var details = new StringBuilder();
+        foreach (var f in r.Failures)
+            details.AppendLine(f.ArchivePath).AppendLine(f.Details).AppendLine();
+
+        return (LocalizationManager.S("Batch_Summary", r.Succeeded.ToString("N0"), r.Failures.Count.ToString("N0")),
+            string.Join(Environment.NewLine, lines), details.ToString());
+    }
+
     private void Details_Click(object sender, RoutedEventArgs e)
     {
         bool show = Details.Visibility != Visibility.Visible;

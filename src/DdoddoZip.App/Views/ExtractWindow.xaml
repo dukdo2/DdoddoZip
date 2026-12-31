@@ -28,7 +28,20 @@
         </Border>
 
         <Border Style="{StaticResource Note}" Margin="0,14,0,0">
-            <TextBlock x:Name="SummaryText" Style="{StaticResource SubText}" />
+            <StackPanel>
+                <TextBlock x:Name="SummaryText" Style="{StaticResource SubText}" TextWrapping="Wrap" />
+                <!-- batch extraction: the archives, in the order they are extracted -->
+                <ScrollViewer x:Name="ArchiveListScroll" Visibility="Collapsed" MaxHeight="120" Margin="0,4,0,0"
+                              VerticalScrollBarVisibility="Auto">
+                    <ItemsControl x:Name="ArchiveList">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding}" Style="{StaticResource SubText}" TextTrimming="CharacterEllipsis" />
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </StackPanel>
         </Border>
 
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0">

@@ -8,8 +8,9 @@ using DdoddoZip.Core;
 namespace DdoddoZip.App.Views;
 
 /// <summary>S5: progress, speed, time left, cancel. Report() may be called from any thread.</summary>
-public partial class ProgressWindow : Window, IProgress<ArchiveProgress>
+public partial class ProgressWindow : Window, IProgress<ArchiveProgress>, IProgress<BatchProgress>
 {
+    private BatchProgress? _batch;
     private readonly string _title;
     private readonly DispatcherTimer _timer;
     private readonly Stopwatch _clock = Stopwatch.StartNew();
@@ -48,14 +49,34 @@ public partial class ProgressWindow : Window, IProgress<ArchiveProgress>
         }
     }
 
+    public void Report(BatchProgress value)
+    {
+        lock (_lock)
+        {
+            _batch = value;
+            _latest = new ArchiveProgress(value.CompletedBytes, value.TotalBytes, value.Item.CurrentItem);
+            _hasNew = true;
+        }
+    }
+
     private void Refresh()
     {
         ArchiveProgress p;
+        BatchProgress? batch;
         lock (_lock)
         {
             if (!_hasNew) return;
             p = _latest;
+            batch = _batch;
             _hasNew = false;
+        }
+
+        if (batch is { } b)
+        {
+            BatchText.Text = $"{b.Index} / {b.Count} · {b.ArchiveName}";
+            BatchText.Visibility = Visibility.Visible;
+            if (string.IsNullOrEmpty(p.CurrentItem))
+                CurrentItem.Text = LocalizationManager.S("Prog_Preparing"); // not the previous archive's file
         }
 
         var percent = p.Fraction * 100;
@@ -64,10 +85,13 @@ public partial class ProgressWindow : Window, IProgress<ArchiveProgress>
         Taskbar.ProgressValue = p.Fraction;
         if (!string.IsNullOrEmpty(p.CurrentItem))
             CurrentItem.Text = Path.GetFileName(p.CurrentItem);
-        SizeText.Text = p.TotalBytes > 0 ? $"{Fmt.Bytes(p.CompletedBytes)} / {Fmt.Bytes(p.TotalBytes)}" : "";
+        // In a batch the bar is weighted by archive sizes, so its byte counts and speed are not file
+        // bytes: show the current archive's own amounts and leave the speed out.
+        var amounts = batch?.Item ?? p;
+        SizeText.Text = amounts.TotalBytes > 0 ? $"{Fmt.Bytes(amounts.CompletedBytes)} / {Fmt.Bytes(amounts.TotalBytes)}" : "";
 
         var left = _eta.Update(_clock.Elapsed.TotalSeconds, p.CompletedBytes, p.TotalBytes);
-        if (_eta.BytesPerSecond is { } speed)
+        if (batch is null && _eta.BytesPerSecond is { } speed)
             SpeedText.Text = LocalizationManager.S("Prog_Speed", Fmt.Bytes((ulong)speed));
 
         // "37% · about 1m 20s left"; nothing is promised before there is a speed to base it on.

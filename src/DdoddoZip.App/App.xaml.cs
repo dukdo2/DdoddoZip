@@ -10,6 +10,7 @@ namespace DdoddoZip.App;
 /// Start-up routes:
 ///   DdoddoZip.exe                          → main window (S1)
 ///   DdoddoZip.exe &lt;archive&gt;                → open it (S2)
+///   DdoddoZip.exe &lt;archives...&gt;            → batch extract (split pieces count as one)
 ///   DdoddoZip.exe &lt;files...&gt;               → compress window (S3)
 ///   DdoddoZip.exe --quickzip --list &lt;file&gt;  → right-click commands, see ShellCommandRunner
 ///   DdoddoZip.exe --register-shell / --unregister-shell [--user]   (default: all users, needs admin)
@@ -62,10 +63,8 @@ public partial class App : Application
         main.Show();
 
         var paths = args.Where(a => File.Exists(a) || Directory.Exists(a)).ToList();
-        if (paths.Count == 1 && ArchiveTypes.LooksLikeArchive(paths[0]))
-            main.OpenArchive(paths[0]);
-        else if (paths.Count > 0)
-            main.StartCompress(paths);
+        if (paths.Count > 0)
+            main.HandlePaths(paths);
     }
 
     private async void RunShellCommand(string command, string[] args)

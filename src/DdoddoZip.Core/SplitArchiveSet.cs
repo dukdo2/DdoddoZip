@@ -98,8 +98,16 @@ public static class SplitArchiveSet
         var numbers = NumbersOf(dir, baseName, new Regex(@"^\.part(?<n>\d+)\.rar$", RegexOptions.IgnoreCase), 1);
         numbers.Add(int.Parse(RarPart.Match(selectedName).Groups["n"].Value, CultureInfo.InvariantCulture));
         int count = numbers.Max();
-        // Keep the zero padding the set uses ("part01" vs "part1").
-        int width = RarPart.Match(selectedName).Groups["n"].Value.Length;
+        // Keep the zero padding the set uses ("part01" vs "part1"). The first piece on disk tells it
+        // best: picking "part10" of an unpadded set must still point at "part1", not "part01".
+        var picked = RarPart.Match(selectedName).Groups["n"].Value;
+        int width = picked.Length;
+        for (int w = 1; w <= picked.Length; w++)
+        {
+            if (!File.Exists(Path.Combine(dir, $"{baseName}.part{1.ToString("D" + w, CultureInfo.InvariantCulture)}.rar"))) continue;
+            width = w;
+            break;
+        }
         string Make(int i) => $"{baseName}.part{i.ToString("D" + width, CultureInfo.InvariantCulture)}.rar";
         var missing = Enumerable.Range(1, count).Where(i => !numbers.Contains(i)).ToList();
         return new SplitArchiveInfo(SplitArchiveKind.RarParts, full, Path.Combine(dir, Make(1)), count,
@@ -123,6 +131,35 @@ public static class SplitArchiveSet
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException) { }
         return found;
+    }
+
+    /// <summary>Full paths of the set's pieces that are on disk (for sizing a whole set before opening it).</summary>
+    public static IReadOnlyList<string> ExistingPieces(SplitArchiveInfo info)
+    {
+        var first = info.FirstPartPath;
+        IEnumerable<string> paths = info.Kind switch
+        {
+            SplitArchiveKind.ZipVolumes => ZipPiecePaths(info),
+            SplitArchiveKind.Numbered => Enumerable.Range(1, info.PartCount)
+                .Select(i => VolumeSplitter.VolumePath(first[..first.LastIndexOf('.')], i)),
+            _ => RarPieces(first),
+        };
+        return paths.Where(File.Exists).ToList();
+    }
+
+    private static IEnumerable<string> RarPieces(string firstPart)
+    {
+        var dir = Path.GetDirectoryName(firstPart)!;
+        if (RarPart.Match(Path.GetFileName(firstPart)) is not { Success: true } m) return [firstPart];
+        var baseName = m.Groups["base"].Value;
+        try
+        {
+            return Directory.EnumerateFiles(dir, baseName + ".part*.rar")
+                .Where(f => RarPart.Match(Path.GetFileName(f)) is { Success: true } p &&
+                    p.Groups["base"].Value.Equals(baseName, StringComparison.OrdinalIgnoreCase))
+                .ToList();
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { return [firstPart]; }
     }
 
     /// <summary>Full paths of a ZIP volume set in file order: ".z01", ".z02"..., then the ".zip".</summary>

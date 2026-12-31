@@ -630,9 +630,6 @@
   <data name="Upd_DownloadFailNet" xml:space="preserve">
     <value>更新をダウンロードできませんでした。インターネット接続を確認してください。</value>
   </data>
-  <data name="ShellCmd_ExtractingBatch" xml:space="preserve">
-    <value>({0}/{1}) {2} を解凍中</value>
-  </data>
   <data name="ShellCmd_ExtractFailNamed" xml:space="preserve">
     <value>{0}: 解凍を完了できませんでした</value>
   </data>
@@ -643,10 +640,10 @@
     <value>新しいバージョンが出ると自動的にインストールされます。</value>
   </data>
   <data name="Main_SearchHint" xml:space="preserve">
-    <value>検索</value>
+    <value>名前または *.拡張子（例: *.pdf）</value>
   </data>
   <data name="Main_SearchTip" xml:space="preserve">
-    <value>このフォルダー内で名前で検索</value>
+    <value>圧縮ファイル内を検索 (Ctrl+F)</value>
   </data>
   <data name="About_MorePrograms" xml:space="preserve">
     <value>ほかのプログラム</value>
@@ -769,5 +766,50 @@
   <data name="Comp_SplitOverwriteSingle" xml:space="preserve">
     <value>{0} はすでに存在します。
 結果が 1 つに収まる場合は上書きし、分割される場合はこのファイルを残します。続けますか？</value>
+  </data>
+  <data name="Main_Search" xml:space="preserve">
+    <value>検索</value>
+  </data>
+  <data name="Main_SearchCloseTip" xml:space="preserve">
+    <value>検索を閉じる (Esc)</value>
+  </data>
+  <data name="Main_SearchCount" xml:space="preserve">
+    <value>{0} 件見つかりました</value>
+  </data>
+  <data name="Main_SearchNone" xml:space="preserve">
+    <value>一致するファイルやフォルダーはありません。</value>
+  </data>
+  <data name="Main_ColLocation" xml:space="preserve">
+    <value>場所</value>
+  </data>
+  <data name="Ext_BatchTitle" xml:space="preserve">
+    <value>複数の圧縮ファイルを展開</value>
+  </data>
+  <data name="Ext_EachFolder" xml:space="preserve">
+    <value>圧縮ファイルごとにフォルダーを作成</value>
+  </data>
+  <data name="Ext_BatchSummary" xml:space="preserve">
+    <value>{0} 個の圧縮ファイルを順に展開します</value>
+  </data>
+  <data name="Batch_Extracting" xml:space="preserve">
+    <value>{0} 個の圧縮ファイルを展開中</value>
+  </data>
+  <data name="Batch_ResultTitle" xml:space="preserve">
+    <value>展開の結果</value>
+  </data>
+  <data name="Batch_Summary" xml:space="preserve">
+    <value>成功 {0} 件、失敗 {1} 件</value>
+  </data>
+  <data name="Batch_AllDone" xml:space="preserve">
+    <value>{0} 個の圧縮ファイルをすべて展開しました。</value>
+  </data>
+  <data name="Batch_SomeFailed" xml:space="preserve">
+    <value>{0} 個のファイルを展開できませんでした。</value>
+  </data>
+  <data name="Batch_NoPassword" xml:space="preserve">
+    <value>パスワードが入力されませんでした。</value>
+  </data>
+  <data name="Batch_More" xml:space="preserve">
+    <value>ほか {0} 件（詳細を参照）</value>
   </data>
 </root>

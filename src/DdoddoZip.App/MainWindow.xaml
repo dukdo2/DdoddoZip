@@ -6,7 +6,7 @@
         Style="{StaticResource AppWindow}"
         Title="{loc:Str Common_Brand}" Width="1040" Height="620" MinWidth="760" MinHeight="440"
         WindowStartupLocation="CenterScreen" AllowDrop="True"
-        DragOver="Window_DragOver" Drop="Window_Drop">
+        DragOver="Window_DragOver" Drop="Window_Drop" PreviewKeyDown="Window_PreviewKeyDown">
     <Window.InputBindings>
         <KeyBinding Key="O" Modifiers="Control" Command="{x:Static ApplicationCommands.Open}" />
         <KeyBinding Key="F" Modifiers="Control" Command="{x:Static ApplicationCommands.Find}" />
@@ -144,10 +144,34 @@
                 <DockPanel>
                     <Button x:Name="BackButton" Style="{StaticResource ToolButton}" Padding="8,2" Content="←" Click="Back_Click" ToolTip="{loc:Str Main_BackTip}" />
                     <Button x:Name="UpButton" Style="{StaticResource ToolButton}" Padding="8,2" Content="↑" Click="Up_Click" ToolTip="{loc:Str Main_UpTip}" />
-                    <Grid DockPanel.Dock="Right" Width="200" Margin="10,0,0,0">
-                        <TextBox x:Name="SearchBox" Padding="24,4,6,4" TextChanged="Search_TextChanged" PreviewKeyDown="SearchBox_PreviewKeyDown" ToolTip="{loc:Str Main_SearchTip}" />
-                        <TextBlock Text="🔍" FontSize="11" Foreground="{DynamicResource Sub}" Margin="8,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False" />
-                        <TextBlock Text="{loc:Str Main_SearchHint}" Foreground="{DynamicResource Sub}" Margin="26,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False">
+                    <Button x:Name="SearchButton" DockPanel.Dock="Right" Style="{StaticResource ToolButton}" Padding="8,3" Margin="6,0,0,0"
+                            Click="Search_Click" ToolTip="{loc:Str Main_SearchTip}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE721;" FontFamily="Segoe MDL2 Assets" FontSize="12" Foreground="{DynamicResource AccentDark}"
+                                       VerticalAlignment="Center" Margin="0,0,6,0" />
+                            <TextBlock Text="{loc:Str Main_Search}" />
+                        </StackPanel>
+                    </Button>
+                    <Border BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="6" Padding="8,3" Margin="6,0,0,0">
+                        <TextBlock x:Name="AddressText" TextTrimming="CharacterEllipsis" />
+                    </Border>
+                </DockPanel>
+            </Border>
+
+            <!-- search bar (Ctrl+F): searches the whole archive -->
+            <Border x:Name="SearchBar" DockPanel.Dock="Top" Visibility="Collapsed" Background="{DynamicResource Pane}"
+                    BorderBrush="{DynamicResource Line}" BorderThickness="0,0,0,1" Padding="10,5">
+                <DockPanel>
+                    <Button DockPanel.Dock="Right" Style="{StaticResource ToolButton}" Padding="8,2" Margin="6,0,0,0" Content="✕"
+                            Foreground="{DynamicResource Sub}" Click="SearchClose_Click" ToolTip="{loc:Str Main_SearchCloseTip}" />
+                    <Border x:Name="SearchCountBadge" DockPanel.Dock="Right" Visibility="Collapsed" Background="{DynamicResource AccentLight}"
+                            CornerRadius="10" Padding="10,2" Margin="8,0,0,0" VerticalAlignment="Center">
+                        <TextBlock x:Name="SearchCountText" Foreground="{DynamicResource AccentDark}" FontSize="12" />
+                    </Border>
+                    <Grid>
+                        <TextBox x:Name="SearchBox" TextChanged="Search_TextChanged" PreviewKeyDown="SearchBox_PreviewKeyDown" />
+                        <TextBlock Text="{loc:Str Main_SearchHint}" Foreground="{DynamicResource Sub}" Margin="10,0,0,0"
+                                   VerticalAlignment="Center" IsHitTestVisible="False" TextTrimming="CharacterEllipsis">
                             <TextBlock.Style>
                                 <Style TargetType="TextBlock">
                                     <Setter Property="Visibility" Value="Collapsed" />
@@ -160,9 +184,6 @@
                             </TextBlock.Style>
                         </TextBlock>
                     </Grid>
-                    <Border BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="6" Padding="8,3" Margin="6,0,0,0">
-                        <TextBlock x:Name="AddressText" TextTrimming="CharacterEllipsis" />
-                    </Border>
                 </DockPanel>
             </Border>
 
@@ -225,11 +246,17 @@
                                 </DataTemplate>
                             </DataGridTemplateColumn.CellTemplate>
                         </DataGridTemplateColumn>
+                        <!-- search results only: the folder each match is in -->
+                        <DataGridTextColumn x:Name="LocationColumn" Header="{loc:Str Main_ColLocation}" Width="*" MinWidth="120"
+                                            Binding="{Binding Location}" SortMemberPath="Location" Visibility="Collapsed" />
                         <DataGridTextColumn Header="{loc:Str Main_ColSize}" Width="80" Binding="{Binding SizeText}" SortMemberPath="Size" ElementStyle="{StaticResource RightCell}" />
-                        <DataGridTextColumn Header="{loc:Str Main_ColPacked}" Width="80" Binding="{Binding PackedText}" SortMemberPath="PackedSize" ElementStyle="{StaticResource RightCell}" />
+                        <DataGridTextColumn x:Name="PackedColumn" Header="{loc:Str Main_ColPacked}" Width="80" Binding="{Binding PackedText}" SortMemberPath="PackedSize" ElementStyle="{StaticResource RightCell}" />
                         <DataGridTextColumn Header="{loc:Str Main_ColModified}" Width="140" Binding="{Binding ModifiedText}" SortMemberPath="Modified" />
                     </DataGrid.Columns>
                 </DataGrid>
+                <TextBlock x:Name="SearchEmptyText" Grid.Column="2" Visibility="Collapsed" Text="{loc:Str Main_SearchNone}"
+                           Foreground="{DynamicResource Sub}" Margin="16,48,16,16" HorizontalAlignment="Center" VerticalAlignment="Top"
+                           TextWrapping="Wrap" TextAlignment="Center" IsHitTestVisible="False" />
                 <GridSplitter Grid.Column="3" Width="1" Background="{DynamicResource Line}" HorizontalAlignment="Stretch" />
                 <!-- preview pane (F16): image or text of the selected file -->
                 <Border Grid.Column="4" Background="{DynamicResource Pane}">

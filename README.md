@@ -28,7 +28,8 @@
 - **광고·번들 설치 없음.** 설치 파일 하나면 끝이에요.
 - **한글 파일명 자동 처리.** 다른 곳에서 열어도 이름이 깨질 걱정을 줄여요. 옛 윈도우(CP949)나 맥에서 만든 ZIP도 자동으로 맞추고, 필요하면 직접 바꿀 수도 있어요.
 - **탐색기 우클릭 메뉴.** 파일이나 폴더를 우클릭하면 6가지 메뉴로 바로 압축하고 풀어요. "○○.zip으로 압축", "여기에 풀기", "○○\ 에 풀기" 등이 "더 많은 옵션 표시"에 나오고, 설정에서 켜고 끌 수 있어요.
-- **검색과 미리보기.** 압축을 풀기 전에 안에서 검색하고(Ctrl+F) 그림·글 파일 내용을 미리 봐요.
+- **검색과 미리보기.** 압축을 풀기 전에 안에서 검색하고(Ctrl+F) 그림·글 파일 내용을 미리 봐요. 모든 폴더를 한 번에 찾고 `*.pdf`처럼 확장자로도 찾을 수 있으며, 결과에서 바로 골라 풀 수 있어요. (v1.7.0)
+- **여러 압축 파일 한 번에 풀기.** 압축 파일 여러 개를 창에 끌어다 놓거나 탐색기에서 함께 골라 풀면 차례로 풀어요. 나뉜 조각은 하나로 묶어 다루고, 하나가 실패해도 나머지를 계속 푼 뒤 결과를 알려 줘요. (v1.7.0)
 - **안전한 풀기.** 압축 파일 밖으로 파일을 쓰려는 공격(Zip Slip), 윈도우 예약 이름, 260자 넘는 긴 경로를 처리해요.
 - **암호 압축.** 중요한 파일은 AES-256 암호를 걸어 압축해요. 7Z는 파일 이름까지 숨길 수 있어요.
 - **무결성 검사.** 풀지 않고 파일이 손상되지 않았는지 확인해요.
@@ -113,6 +114,7 @@ DdoddoZip is a free, ad-free file archiver for Windows 10/11 (64-bit). Its inter
 - Fixes garbled Korean file names in ZIP files made on older Windows or macOS.
 - Compress and extract from the Explorer right-click menu.
 - AES-256 encryption for ZIP and 7Z, integrity test, and the `ddz` command-line tool.
+- New in v1.7.0: search every folder inside an archive with Ctrl+F (part of a name, or `*.pdf`) and extract straight from the results; drop several archives at once to extract them one after another, with split pieces counted as one and a summary of any that failed.
 - New in v1.6.2: open and extract split ZIP (`.z01` + `.zip`, open the `.zip`) and split RAR (`.part1.rar`, `.part2.rar`, ..., open part 1).
 - New in v1.6.0: split a new archive into volumes (10 MB, 25 MB, 100 MB, 700 MB, 4 GB or your own size in MB), such as `photos.zip.001`, `.002`. Keep all pieces in one folder and open the `.001` file to extract.
 - New in v1.5.0: drag a folder from the left folder tree straight into Explorer to extract just that folder, show or hide the tree from the toolbar, and check SHA-256 / MD5 of a file inside an archive (right-click, copy, or paste a hash to compare).

@@ -9,6 +9,8 @@
         <TaskbarItemInfo x:Name="Taskbar" ProgressState="Normal" />
     </Window.TaskbarItemInfo>
     <StackPanel Margin="20,16,20,16">
+        <!-- batch extraction: "2 / 5 · b.7z" above the file being written -->
+        <TextBlock x:Name="BatchText" Visibility="Collapsed" FontWeight="SemiBold" Margin="0,0,0,4" TextTrimming="CharacterEllipsis" />
         <TextBlock x:Name="CurrentItem" Text="{loc:Str Prog_Preparing}" TextTrimming="CharacterEllipsis" />
         <TextBlock x:Name="PercentText" Margin="0,8,0,0" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
         <ProgressBar x:Name="Bar" Height="6" Margin="0,6,0,8" Maximum="1000"

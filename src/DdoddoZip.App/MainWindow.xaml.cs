@@ -30,7 +30,10 @@ public partial class MainWindow : Window
     private readonly Stack<FolderNode> _back = new();
     private int? _codePage;
     private ImageSource? _folderIcon;
-    private string _filter = "";
+
+    // Ctrl+F: while there is a query the list shows matches from the whole archive.
+    private DispatcherTimer? _searchTimer;
+    private bool _showingResults;
 
     // In-archive preview (F16): a light, debounced peek at the selected image or text file.
     private DispatcherTimer? _previewTimer;
@@ -259,8 +262,7 @@ public partial class MainWindow : Window
         var session = _session!;
         var archiveName = Path.GetFileName(session.ArchivePath);
         _root = root;
-        _filter = "";
-        SearchBox.Text = "";
+        ResetSearchBar();
         FolderTree.ItemsSource = new[] { _root };
         _back.Clear();
         _current = null;
@@ -296,43 +298,59 @@ public partial class MainWindow : Window
 
     private void Navigate(FolderNode node, bool push)
     {
+        CloseSearch(); // going to a folder leaves the search results
         if (ReferenceEquals(node, _current)) return;
         if (push && _current is not null) _back.Push(_current);
         _current = node;
 
         for (var p = node.Parent; p is not null; p = p.Parent) p.IsExpanded = true;
         node.IsSelected = true;
+        ShowFolder(node);
+    }
 
+    private void ShowFolder(FolderNode node)
+    {
         var rows = new List<ItemRow>(node.Children.Count + node.Files.Count);
-        foreach (var f in node.Children)
-        {
-            rows.Add(new ItemRow
-            {
-                Name = f.Name, IsFolder = true, Icon = _folderIcon, TypeName = LocalizationManager.S("Main_FileFolder"),
-                Modified = f.Entry?.Modified, Folder = f, Entry = f.Entry,
-            });
-        }
-        foreach (var e in node.Files)
-        {
-            var (icon, type) = ShellNative.GetTypeInfo(e.Name, isFolder: false);
-            rows.Add(new ItemRow
-            {
-                Name = e.Name, IsFolder = false, Icon = icon, TypeName = type, Size = e.Size,
-                PackedSize = e.PackedSize, Modified = e.Modified, IsEncrypted = e.IsEncrypted, Entry = e,
-            });
-        }
-
-        var view = new ListCollectionView(rows) { CustomSort = new RowComparer("Name", ListSortDirection.Ascending) };
-        ApplyFilter(view);
-        FileList.ItemsSource = view;
-        foreach (var c in FileList.Columns) c.SortDirection = null;
-        FileList.Columns[0].SortDirection = ListSortDirection.Ascending;
+        foreach (var f in node.Children) rows.Add(FolderRow(f, ""));
+        foreach (var e in node.Files) rows.Add(FileRow(e, ""));
+        ShowRows(rows, searching: false);
 
         var parts = new List<string>();
         for (var p = node; p is not null; p = p.Parent) parts.Insert(0, p.Name);
         AddressText.Text = string.Join("  ›  ", parts);
         BackButton.IsEnabled = _back.Count > 0;
         UpButton.IsEnabled = node.Parent is not null;
+    }
+
+    private ItemRow FolderRow(FolderNode f, string location) => new()
+    {
+        Name = f.Name, IsFolder = true, Icon = _folderIcon, TypeName = LocalizationManager.S("Main_FileFolder"),
+        Modified = f.Entry?.Modified, Folder = f, Entry = f.Entry, Location = location,
+    };
+
+    private static ItemRow FileRow(ArchiveEntry e, string location)
+    {
+        var (icon, type) = ShellNative.GetTypeInfo(e.Name, isFolder: false);
+        return new ItemRow
+        {
+            Name = e.Name, IsFolder = false, Icon = icon, TypeName = type, Size = e.Size,
+            PackedSize = e.PackedSize, Modified = e.Modified, IsEncrypted = e.IsEncrypted, Entry = e,
+            Location = location,
+        };
+    }
+
+    private void ShowRows(List<ItemRow> rows, bool searching)
+    {
+        _showingResults = searching;
+        LocationColumn.Visibility = searching ? Visibility.Visible : Visibility.Collapsed;
+        PackedColumn.Visibility = searching ? Visibility.Collapsed : Visibility.Visible; // room for the location
+        SearchCountBadge.Visibility = searching ? Visibility.Visible : Visibility.Collapsed;
+        SearchEmptyText.Visibility = searching && rows.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+        if (searching) SearchCountText.Text = LocalizationManager.S("Main_SearchCount", rows.Count.ToString("N0"));
+
+        FileList.ItemsSource = new ListCollectionView(rows) { CustomSort = new RowComparer("Name", ListSortDirection.Ascending) };
+        foreach (var c in FileList.Columns) c.SortDirection = null;
+        FileList.Columns[0].SortDirection = ListSortDirection.Ascending;
         UpdateSelectionText();
         ShowPreviewMessage(null, LocalizationManager.S("Preview_Hint"));
     }
@@ -345,6 +363,12 @@ public partial class MainWindow : Window
 
     private void Back_Click(object sender, RoutedEventArgs e)
     {
+        if (SearchBar.Visibility == Visibility.Visible)
+        {
+            // Backspace in an already empty search box must not close the bar.
+            if (!SearchBox.IsKeyboardFocused) CloseSearch();
+            return;
+        }
         if (_back.Count > 0) Navigate(_back.Pop(), push: false);
     }
 
@@ -353,37 +377,102 @@ public partial class MainWindow : Window
         if (_current?.Parent is { } parent) Navigate(parent, push: true);
     }
 
-    private void Search_TextChanged(object sender, TextChangedEventArgs e)
-    {
-        _filter = SearchBox.Text.Trim();
-        if (FileList.ItemsSource is ListCollectionView view) ApplyFilter(view);
-    }
+    // ───────────────────────── search (Ctrl+F) ─────────────────────────
 
-    // Ctrl+F: jump straight to the search box and select what is there.
-    private void Find_Executed(object sender, ExecutedRoutedEventArgs e)
+    // Ctrl+F or the toolbar button: show the search bar and type into it.
+    private void Find_Executed(object sender, ExecutedRoutedEventArgs e) => OpenSearch();
+
+    private void Search_Click(object sender, RoutedEventArgs e) => OpenSearch();
+
+    private void OpenSearch()
     {
+        if (_root is null) return;
+        SearchBar.Visibility = Visibility.Visible;
+        BackButton.IsEnabled = true; // "back" now means back to the folder
+        SearchBar.UpdateLayout();    // a box that was just shown cannot take the focus before this
         SearchBox.Focus();
         SearchBox.SelectAll();
     }
 
-    private void SearchBox_PreviewKeyDown(object sender, KeyEventArgs e)
+    private void SearchClose_Click(object sender, RoutedEventArgs e) => CloseSearch();
+
+    /// <summary>Hides the search bar and returns to the folder that was shown before.</summary>
+    private void CloseSearch()
     {
-        if (e.Key == Key.Escape && SearchBox.Text.Length > 0)
-        {
-            SearchBox.Clear();
-            e.Handled = true;
-        }
+        if (SearchBar.Visibility != Visibility.Visible) return;
+        bool hadResults = _showingResults;
+        // Keep the keyboard on the list, but do not pull it away from the folder tree.
+        bool refocus = SearchBar.IsKeyboardFocusWithin || FileList.IsKeyboardFocusWithin;
+        ResetSearchBar();
+        if (hadResults && _current is not null) ShowFolder(_current);
+        else BackButton.IsEnabled = _back.Count > 0;
+        if (refocus) FileList.Focus();
     }
 
-    // Keeps only the current folder's rows whose name contains the search text.
-    private void ApplyFilter(ListCollectionView view)
+    private void ResetSearchBar()
     {
-        if (_filter.Length == 0)
-            view.Filter = null;
-        else
+        SearchBar.Visibility = Visibility.Collapsed; // first: clearing the text must not redraw the list
+        SearchBox.Text = "";
+        _searchTimer?.Stop();
+    }
+
+    // Wait for a pause in typing: a search over hundreds of thousands of names should not run per key.
+    private void Search_TextChanged(object sender, TextChangedEventArgs e)
+    {
+        if (SearchBar.Visibility != Visibility.Visible) return;
+        if (_searchTimer is null)
         {
-            var q = _filter;
-            view.Filter = o => o is ItemRow r && r.Name.Contains(q, StringComparison.OrdinalIgnoreCase);
+            _searchTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(150) };
+            _searchTimer.Tick += (_, _) => RunSearch();
+        }
+        _searchTimer.Stop();
+        _searchTimer.Start();
+    }
+
+    private void RunSearch()
+    {
+        _searchTimer?.Stop();
+        if (_root is null || _current is null || SearchBar.Visibility != Visibility.Visible) return;
+
+        var query = SearchBox.Text.Trim();
+        if (query.Length == 0)
+        {
+            if (!_showingResults) return;
+            ShowFolder(_current);
+            BackButton.IsEnabled = true;
+            return;
+        }
+
+        var hits = ArchiveSearch.Find(_root, query);
+        var rows = new List<ItemRow>(hits.Count);
+        foreach (var hit in hits)
+            rows.Add(hit.Folder is { } folder ? FolderRow(folder, hit.Location) : FileRow(hit.Entry!, hit.Location));
+        ShowRows(rows, searching: true);
+    }
+
+    private void Window_PreviewKeyDown(object sender, KeyEventArgs e)
+    {
+        if (e.Key != Key.Escape || SearchBar.Visibility != Visibility.Visible) return;
+        CloseSearch();
+        e.Handled = true;
+    }
+
+    // Enter or ↓ in the box: move on to the first result.
+    private void SearchBox_PreviewKeyDown(object sender, KeyEventArgs e)
+    {
+        if (e.Key is not (Key.Enter or Key.Down)) return;
+        e.Handled = true;
+        RunSearch(); // do not wait for the pause
+        if (FileList.Items.Count == 0) return;
+        var first = FileList.Items[0];
+        FileList.SelectedItems.Clear();
+        FileList.SelectedItem = first;
+        FileList.ScrollIntoView(first);
+        FileList.UpdateLayout();
+        if (FileList.ItemContainerGenerator.ContainerFromItem(first) is DataGridRow row)
+        {
+            FileList.CurrentCell = new DataGridCellInfo(first, FileList.Columns[0]);
+            row.MoveFocus(new TraversalRequest(FocusNavigationDirection.First));
         }
     }
 
@@ -543,6 +632,8 @@ public partial class MainWindow : Window
     {
         ++_previewGen;
         _previewTimer?.Stop();
+        ResetSearchBar();
+        _showingResults = false;
         ShowPreviewMessage(null, LocalizationManager.S("Preview_Hint"));
         FileList.SelectedItems.Clear();
         FileList.ItemsSource = null;
@@ -581,12 +672,25 @@ public partial class MainWindow : Window
             return;
         }
         ulong size = 0;
+        // Search results can hold a folder and something inside it: its size is already in the folder's.
+        var folders = _showingResults ? rows.Where(r => r.Folder is not null).Select(r => r.Folder!).ToHashSet() : null;
         foreach (var r in rows)
         {
+            if (folders is { Count: > 0 } && IsInside(r, folders)) continue;
             if (r.IsFolder && r.Folder is not null) size += r.Folder.TotalSize; // pre-summed in FolderNode.Build
             else if (r.Entry is not null) size += r.Entry.Size;
         }
         SelectionText.Text = LocalizationManager.S("Main_SelectionCount", rows.Count.ToString("N0"), Fmt.Bytes(size));
+    }
+
+    private static bool IsInside(ItemRow row, HashSet<FolderNode> folders)
+    {
+        var path = PathOf(row);
+        foreach (var folder in folders)
+            if (path.Length > folder.Path.Length && path[folder.Path.Length] == '\\' &&
+                path.StartsWith(folder.Path, StringComparison.OrdinalIgnoreCase))
+                return true;
+        return false;
     }
 
     private void FileList_Sorting(object sender, DataGridSortingEventArgs e)
@@ -670,8 +774,19 @@ public partial class MainWindow : Window
         var rows = SelectedRows();
         if (rows.Count == 0) return (null, null, [.. _session!.Entries]);
         var entries = CollectEntries(rows);
-        return (entries.Select(x => x.Index).ToList(), _current?.Path, entries);
+        // Search results can hold a folder and a file inside it: count each entry once.
+        if (_showingResults) entries = entries.DistinctBy(x => x.Index).ToList();
+        return (entries.Select(x => x.Index).ToList(), BaseFolderOf(rows), entries);
     }
+
+    /// <summary>
+    /// The archive folder the selected rows are extracted relative to: the folder shown, or for
+    /// search results (which can be anywhere) the deepest folder that holds all of them.
+    /// </summary>
+    private string? BaseFolderOf(IReadOnlyList<ItemRow> rows) =>
+        _showingResults ? ArchiveSearch.CommonBaseFolder(rows.Select(PathOf)) : _current?.Path;
+
+    private static string PathOf(ItemRow row) => row.Folder?.Path ?? row.Entry!.Path;
 
     private async void RunExtract(ExtractOptions options, bool openAfter)
     {
@@ -731,8 +846,11 @@ public partial class MainWindow : Window
         var rows = SelectedRows();
         if (rows.Count == 0) return;
 
-        await DragOutAsync(FileList, CollectEntries(rows), _current?.Path,
-            rows.Select(r => r.Name).ToList(), rows.Count(r => r.IsFolder));
+        var baseFolder = BaseFolderOf(rows);
+        // What lands at the top of the temporary folder: the first step below the base folder.
+        int skip = string.IsNullOrEmpty(baseFolder) ? 0 : baseFolder.Length + 1;
+        var topNames = rows.Select(r => PathOf(r)[skip..].Split('\\')[0]).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+        await DragOutAsync(FileList, CollectEntries(rows), baseFolder, topNames, rows.Count(r => r.IsFolder));
     }
 
     /// <summary>
@@ -883,10 +1001,32 @@ public partial class MainWindow : Window
     private void Window_Drop(object sender, DragEventArgs e)
     {
         if (_draggingOut || e.Data.GetData(DataFormats.FileDrop) is not string[] { Length: > 0 } files) return;
-        if (files.Length == 1 && ArchiveTypes.LooksLikeArchive(files[0]))
-            OpenArchive(files[0]);
-        else
-            StartCompress(files);
+        // Return to Explorer first: a dialog opened here would hold up the window the files came from.
+        Dispatcher.BeginInvoke(() => HandlePaths(files));
+    }
+
+    /// <summary>
+    /// Files dropped on the window or passed on the command line: one archive (or the pieces of one
+    /// split set) opens, several archives are extracted as a batch, anything else is compressed.
+    /// </summary>
+    public async void HandlePaths(IReadOnlyList<string> paths)
+    {
+        if (paths.Count == 1)
+        {
+            if (ArchiveTypes.LooksLikeArchive(paths[0])) OpenArchive(paths[0]);
+            else StartCompress(paths);
+            return;
+        }
+
+        if (!paths.All(BatchExtract.IsArchiveOrPiece))
+        {
+            StartCompress(paths);
+            return;
+        }
+
+        var archives = BatchExtract.Group(paths);
+        if (archives.Count == 1) OpenArchive(archives[0]);
+        else await ShellCommandRunner.ExtractBatchWithDialog(this, archives);
     }
 
     private void NewArchive_Click(object sender, RoutedEventArgs e)
@@ -985,6 +1125,7 @@ public partial class MainWindow : Window
                 "PackedSize" => Nullable.Compare(a.PackedSize, b.PackedSize),
                 "TypeName" => string.Compare(a.TypeName, b.TypeName, StringComparison.CurrentCultureIgnoreCase),
                 "Modified" => Nullable.Compare(a.Modified, b.Modified),
+                "Location" => ShellNative.CompareNames(a.Location, b.Location),
                 _ => 0,
             };
             if (r == 0) r = ShellNative.CompareNames(a.Name, b.Name);

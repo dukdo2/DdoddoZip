@@ -1,6 +1,8 @@
 using System.Collections.ObjectModel;
 using System.ComponentModel;
+using System.IO.Enumeration;
 using System.Runtime.CompilerServices;
+using System.Text;
 using System.Windows.Media;
 using DdoddoZip.App.Services;
 using DdoddoZip.Core;
@@ -132,9 +134,84 @@ public sealed class FolderNode : Bindable
     }
 }
 
+/// <summary>One match of a search over the whole archive: a folder or a file.</summary>
+/// <param name="Location">Path of the folder that holds it ("" for the top level).</param>
+public readonly record struct SearchHit(FolderNode? Folder, ArchiveEntry? Entry, string Location);
+
+/// <summary>Search over every folder and file of an archive (Ctrl+F). Names only, no UI.</summary>
+public static class ArchiveSearch
+{
+    /// <summary>
+    /// A matcher for one query, ignoring case. With "*" or "?" the whole name must fit the pattern
+    /// ("*.pdf"); otherwise the query may appear anywhere in the name. A blank query matches nothing.
+    /// </summary>
+    public static Func<string, bool> Matcher(string query)
+    {
+        var q = Composed(query.Trim());
+        if (q.Length == 0) return static _ => false;
+        if (q.AsSpan().IndexOfAny('*', '?') >= 0)
+            return name => FileSystemName.MatchesSimpleExpression(q, Composed(name), ignoreCase: true);
+        return name => Composed(name).Contains(q, StringComparison.OrdinalIgnoreCase);
+    }
+
+    /// <summary>Every match below <paramref name="root"/> (never the root itself). The list's count is the number found.</summary>
+    public static List<SearchHit> Find(FolderNode root, string query)
+    {
+        var matches = Matcher(query);
+        var hits = new List<SearchHit>();
+        if (string.IsNullOrWhiteSpace(query)) return hits;
+        foreach (var folder in root.SelfAndDescendants())
+        {
+            if (folder.Parent is { } parent && matches(folder.Name))
+                hits.Add(new SearchHit(folder, folder.Entry, parent.Path));
+            foreach (var file in folder.Files)
+                if (matches(file.Name))
+                    hits.Add(new SearchHit(null, file, folder.Path));
+        }
+        return hits;
+    }
+
+    /// <summary>
+    /// The deepest folder that holds all the given items (paths inside the archive), "" for the top
+    /// level. Extracting search results from here keeps same-named files of different folders apart.
+    /// </summary>
+    public static string CommonBaseFolder(IEnumerable<string> itemPaths)
+    {
+        string[]? common = null;
+        int length = 0;
+        foreach (var path in itemPaths)
+        {
+            var parts = path.Split('\\');
+            var folders = parts.Length - 1;
+            if (common is null)
+            {
+                common = parts;
+                length = folders;
+                continue;
+            }
+            int same = 0;
+            while (same < length && same < folders && common[same].Equals(parts[same], StringComparison.OrdinalIgnoreCase))
+                same++;
+            length = same;
+        }
+        return common is null ? "" : string.Join('\\', common, 0, length);
+    }
+
+    // ZIPs made on macOS store Korean names decomposed (NFD); what people type is composed (NFC).
+    private static string Composed(string s)
+    {
+        if (Ascii.IsValid(s)) return s;
+        try { return s.IsNormalized() ? s : s.Normalize(); }
+        catch (ArgumentException) { return s; } // unpaired surrogate in a broken name
+    }
+}
+
 /// <summary>One row of the right-hand list: a folder or a file.</summary>
 public sealed class ItemRow
 {
+    /// <summary>Folder that holds the item; shown only in search results.</summary>
+    public string Location { get; init; } = "";
+
     public required string Name { get; init; }
     public required bool IsFolder { get; init; }
     public ImageSource? Icon { get; init; }

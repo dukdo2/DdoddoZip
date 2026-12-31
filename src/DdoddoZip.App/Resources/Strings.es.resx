@@ -630,9 +630,6 @@ Archivo recibido: {1}</value>
   <data name="Upd_DownloadFailNet" xml:space="preserve">
     <value>No se pudo descargar la actualización. Revisa tu conexión a internet.</value>
   </data>
-  <data name="ShellCmd_ExtractingBatch" xml:space="preserve">
-    <value>({0}/{1}) Extrayendo {2}</value>
-  </data>
   <data name="ShellCmd_ExtractFailNamed" xml:space="preserve">
     <value>{0}: no se pudo completar la extracción</value>
   </data>
@@ -643,10 +640,10 @@ Archivo recibido: {1}</value>
     <value>Las nuevas versiones se instalan automáticamente.</value>
   </data>
   <data name="Main_SearchHint" xml:space="preserve">
-    <value>Buscar</value>
+    <value>Nombre o *.extensión (p. ej. *.pdf)</value>
   </data>
   <data name="Main_SearchTip" xml:space="preserve">
-    <value>Buscar por nombre en esta carpeta</value>
+    <value>Buscar en este archivo (Ctrl+F)</value>
   </data>
   <data name="About_MorePrograms" xml:space="preserve">
     <value>Más programas</value>
@@ -769,5 +766,50 @@ El nuevo archivo dividido las reemplazará. ¿Continuar?</value>
   <data name="Comp_SplitOverwriteSingle" xml:space="preserve">
     <value>{0} ya existe.
 Se sobrescribe si el resultado cabe en una parte y se conserva si se divide. ¿Continuar?</value>
+  </data>
+  <data name="Main_Search" xml:space="preserve">
+    <value>Buscar</value>
+  </data>
+  <data name="Main_SearchCloseTip" xml:space="preserve">
+    <value>Cerrar la búsqueda (Esc)</value>
+  </data>
+  <data name="Main_SearchCount" xml:space="preserve">
+    <value>{0} encontrados</value>
+  </data>
+  <data name="Main_SearchNone" xml:space="preserve">
+    <value>Ningún archivo ni carpeta coincide.</value>
+  </data>
+  <data name="Main_ColLocation" xml:space="preserve">
+    <value>Ubicación</value>
+  </data>
+  <data name="Ext_BatchTitle" xml:space="preserve">
+    <value>Extraer varios archivos</value>
+  </data>
+  <data name="Ext_EachFolder" xml:space="preserve">
+    <value>Crear una carpeta para cada archivo</value>
+  </data>
+  <data name="Ext_BatchSummary" xml:space="preserve">
+    <value>Se extraerán {0} archivos uno por uno</value>
+  </data>
+  <data name="Batch_Extracting" xml:space="preserve">
+    <value>Extrayendo {0} archivos</value>
+  </data>
+  <data name="Batch_ResultTitle" xml:space="preserve">
+    <value>Resultado de la extracción</value>
+  </data>
+  <data name="Batch_Summary" xml:space="preserve">
+    <value>Correctos: {0}, con error: {1}</value>
+  </data>
+  <data name="Batch_AllDone" xml:space="preserve">
+    <value>Se extrajeron los {0} archivos.</value>
+  </data>
+  <data name="Batch_SomeFailed" xml:space="preserve">
+    <value>No se pudieron extraer {0} archivos.</value>
+  </data>
+  <data name="Batch_NoPassword" xml:space="preserve">
+    <value>No se introdujo la contraseña.</value>
+  </data>
+  <data name="Batch_More" xml:space="preserve">
+    <value>{0} más (ver Detalles)</value>
   </data>
 </root>

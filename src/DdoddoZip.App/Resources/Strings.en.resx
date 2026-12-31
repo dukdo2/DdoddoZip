@@ -630,9 +630,6 @@ Received file:    {1}</value>
   <data name="Upd_DownloadFailNet" xml:space="preserve">
     <value>Couldn't download the update. Check your internet connection.</value>
   </data>
-  <data name="ShellCmd_ExtractingBatch" xml:space="preserve">
-    <value>({0}/{1}) Extracting {2}</value>
-  </data>
   <data name="ShellCmd_ExtractFailNamed" xml:space="preserve">
     <value>{0}: couldn't finish extracting</value>
   </data>
@@ -643,10 +640,10 @@ Received file:    {1}</value>
     <value>New versions are installed automatically.</value>
   </data>
   <data name="Main_SearchHint" xml:space="preserve">
-    <value>Search</value>
+    <value>Name or *.extension (e.g. *.pdf)</value>
   </data>
   <data name="Main_SearchTip" xml:space="preserve">
-    <value>Find by name in this folder</value>
+    <value>Search in this archive (Ctrl+F)</value>
   </data>
   <data name="About_MorePrograms" xml:space="preserve">
     <value>More programs</value>
@@ -769,5 +766,50 @@ A new split archive will replace them. Continue?</value>
   <data name="Comp_SplitOverwriteSingle" xml:space="preserve">
     <value>{0} already exists.
 It is replaced if the result fits in one piece, and kept if the result is split. Continue?</value>
+  </data>
+  <data name="Main_Search" xml:space="preserve">
+    <value>Search</value>
+  </data>
+  <data name="Main_SearchCloseTip" xml:space="preserve">
+    <value>Close search (Esc)</value>
+  </data>
+  <data name="Main_SearchCount" xml:space="preserve">
+    <value>{0} found</value>
+  </data>
+  <data name="Main_SearchNone" xml:space="preserve">
+    <value>No files or folders match.</value>
+  </data>
+  <data name="Main_ColLocation" xml:space="preserve">
+    <value>Location</value>
+  </data>
+  <data name="Ext_BatchTitle" xml:space="preserve">
+    <value>Extract several archives</value>
+  </data>
+  <data name="Ext_EachFolder" xml:space="preserve">
+    <value>Create a folder for each archive</value>
+  </data>
+  <data name="Ext_BatchSummary" xml:space="preserve">
+    <value>{0} archives will be extracted one by one</value>
+  </data>
+  <data name="Batch_Extracting" xml:space="preserve">
+    <value>Extracting {0} archives</value>
+  </data>
+  <data name="Batch_ResultTitle" xml:space="preserve">
+    <value>Extraction results</value>
+  </data>
+  <data name="Batch_Summary" xml:space="preserve">
+    <value>Succeeded: {0}, failed: {1}</value>
+  </data>
+  <data name="Batch_AllDone" xml:space="preserve">
+    <value>All {0} archives were extracted.</value>
+  </data>
+  <data name="Batch_SomeFailed" xml:space="preserve">
+    <value>Could not extract {0} file(s).</value>
+  </data>
+  <data name="Batch_NoPassword" xml:space="preserve">
+    <value>No password was entered.</value>
+  </data>
+  <data name="Batch_More" xml:space="preserve">
+    <value>{0} more (see Details)</value>
   </data>
 </root>
